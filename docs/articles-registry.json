@@ -1,13 +1,13 @@
 {
   "_readme": "Check this list before planning a new article (docs/CONTENT_GUIDELINES.md). Rebuild: npx tsx scripts/build-articles-registry.ts",
-  "generated_at": "2026-11-21T04:17:27.064Z",
+  "generated_at": "2026-12-23T01:29:11.030Z",
   "counts": {
     "Active": {
-      "Phrases": 54,
+      "Phrases": 60,
       "Basics": 37,
       "Explore Korea": 53,
-      "Food": 77,
-      "Life": 62
+      "Food": 81,
+      "Life": 66
     },
     "Planned": {
       "Explore Korea": 1,
@@ -20,6 +20,138 @@
     }
   },
   "articles": [
+    {
+      "id": "8076d993-b855-4ce7-b850-f3bb57c340dc",
+      "category": "Phrases",
+      "title": "\"Let's Grab a Meal Sometime\": Why 언제 밥 한번 먹자 Isn't a Real Plan in Korean",
+      "slug": "korean-lets-eat-sometime-eonje-bap-hanbeon-meokja",
+      "url": "/blog/en/k-patto/korean-lets-eat-sometime-eonje-bap-hanbeon-meokja",
+      "target_keywords": [
+        "Korean phrases",
+        "Korean greetings",
+        "banmal",
+        "Korean culture",
+        "everyday Korean"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-02",
+      "summary": "What Koreans really mean by 언제 밥 한번 먹자 (Let's grab a meal sometime), why it works like \"See you around,\" how to tell a real invitation from a polite goodbye, and the casual and polite versions for friends and coworkers.",
+      "db_category": "Real-Life Korean",
+      "overhauled": false,
+      "subCategories": [
+        "phrases/social"
+      ]
+    },
+    {
+      "id": "6699cf2e-decb-48a8-8d02-461226fa41e3",
+      "category": "Phrases",
+      "title": "Never Trust \"하나도 안 매워요\": Korean Spice Talk and the Slang 맵찔이",
+      "slug": "korean-not-spicy-at-all-maepjjiri",
+      "url": "/blog/en/k-patto/korean-not-spicy-at-all-maepjjiri",
+      "target_keywords": [
+        "Korean phrases",
+        "Korean slang",
+        "spicy food Korean",
+        "tteokbokki",
+        "eating out"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-02",
+      "summary": "Why \"하나도 안 매워요\" (It's not spicy at all) from a Korean friend is a warning, what the teasing slang 맵찔이 means, and how to ask about spice levels, say \"water, please,\" and order it milder in Korean.",
+      "db_category": "Real-Life Korean",
+      "overhauled": false,
+      "subCategories": [
+        "phrases/survival"
+      ]
+    },
+    {
+      "id": "f7a0d870-0420-43d6-bbef-06610ab5ea23",
+      "category": "Phrases",
+      "title": "얼죽아: Why Koreans Drink Iced Americano at -10°C (and the Slang Behind It)",
+      "slug": "korean-eoljuga-iced-americano-winter",
+      "url": "/blog/en/k-patto/korean-eoljuga-iced-americano-winter",
+      "target_keywords": [
+        "Korean phrases",
+        "Korean slang",
+        "Korean cafe",
+        "winter in Korea",
+        "everyday Korean"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-02",
+      "summary": "What 얼죽아 (iced Americano even if I freeze) means, the café shorthand 아아 and 뜨아, how to talk about the cold with 영하 10도, and the casual and polite lines for ordering coffee with a friend in a Korean winter.",
+      "db_category": "Real-Life Korean",
+      "overhauled": false,
+      "subCategories": [
+        "phrases/survival"
+      ]
+    },
+    {
+      "id": "15360ab3-29a5-4ea2-9bb1-07d8446d4feb",
+      "category": "Phrases",
+      "title": "Leaving Your Laptop on the Table? Korean Café Trust and \"화장실 좀 갔다 올게\"",
+      "slug": "korean-cafe-leave-laptop-restroom",
+      "url": "/blog/en/k-patto/korean-cafe-leave-laptop-restroom",
+      "target_keywords": [
+        "Korean phrases",
+        "Korean cafe",
+        "Korean culture",
+        "culture shock Korea",
+        "everyday Korean"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-02",
+      "summary": "Why people in Korea leave laptops, phones and bags on café tables while they step away, plus the everyday Korean for \"I'm going to the restroom,\" \"Just leave it here,\" and saving your seat, in casual and polite forms.",
+      "db_category": "Real-Life Korean",
+      "overhauled": false,
+      "subCategories": [
+        "phrases/survival"
+      ]
+    },
+    {
+      "id": "0786c6fc-550e-4b87-8a9f-488f767f3d38",
+      "category": "Phrases",
+      "title": "한강라면: Eating Instant Ramyeon by the Han River (Korean Phrases Included)",
+      "slug": "hangang-ramyeon-han-river-korean",
+      "url": "/blog/en/k-patto/hangang-ramyeon-han-river-korean",
+      "target_keywords": [
+        "Korean phrases",
+        "Han River",
+        "Seoul travel",
+        "convenience store Korean",
+        "everyday Korean"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-02",
+      "summary": "How Han River ramyeon (한강라면) works, from the convenience-store ramyeon machines to fried chicken delivery to the park, with the casual Korean for \"Let's go to the Han River,\" \"Can we get chicken delivered?\" and more.",
+      "db_category": "Real-Life Korean",
+      "overhauled": false,
+      "subCategories": [
+        "phrases/social"
+      ]
+    },
+    {
+      "id": "d194c639-0b2a-4cc3-8e31-8934ebc5d5af",
+      "category": "Phrases",
+      "title": "\"야구는 역시 치맥이지!\": Korean Phrases for a Baseball Game and Chimaek",
+      "slug": "korean-baseball-game-chimaek-phrases",
+      "url": "/blog/en/k-patto/korean-baseball-game-chimaek-phrases",
+      "target_keywords": [
+        "Korean phrases",
+        "Korean baseball",
+        "chimaek",
+        "Korean culture",
+        "everyday Korean"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-02",
+      "summary": "Going to a KBO baseball game in Korea? Learn how to invite a friend, set a time, and why fried chicken and beer (치맥) is the stadium classic, with the casual and polite Korean you'll actually use at the ballpark.",
+      "db_category": "Real-Life Korean",
+      "overhauled": false,
+      "subCategories": [
+        "phrases/social"
+      ]
+    },
     {
       "id": "2ca29da9-c432-433b-9cef-542c74869c1e",
       "category": "Phrases",
@@ -3106,6 +3238,92 @@
       ]
     },
     {
+      "id": "197af795-a164-4849-8366-5ab155f0214c",
+      "category": "Food",
+      "title": "Why Korean Kimchi Jjigae Tastes Better with Old Kimchi (The Fermentation Science)",
+      "slug": "why-old-kimchi-makes-better-kimchi-jjigae",
+      "url": "/blog/en/k-pantry/why-old-kimchi-makes-better-kimchi-jjigae",
+      "target_keywords": [
+        "old kimchi",
+        "kimchi jjigae",
+        "mugeunji",
+        "kimchi fermentation"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-23",
+      "summary": "Old, sour kimchi gives kimchi jjigae its tang, savory depth and body. Here's what fermentation changes, plus five realistic fixes when your kimchi is too fresh.",
+      "db_category": "Cooking Basics",
+      "overhauled": true,
+      "subCategories": [
+        "food/dishes",
+        "food/culture"
+      ]
+    },
+    {
+      "id": "4e4d0594-7535-4590-a6f9-3082e9b0a509",
+      "category": "Food",
+      "title": "Gochujang vs. Gochugaru vs. Ssamjang: Which Korean Chili Paste Do You Actually Need?",
+      "slug": "gochujang-vs-gochugaru-vs-ssamjang",
+      "url": "/blog/en/k-pantry/gochujang-vs-gochugaru-vs-ssamjang",
+      "target_keywords": [
+        "ssamjang",
+        "gochujang vs ssamjang",
+        "gochugaru",
+        "korean chili paste"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-23",
+      "summary": "Gochujang is for cooking, gochugaru is for heat and color, ssamjang is for dipping. How each one tastes, behaves in a hot pan, and which to buy first.",
+      "db_category": "Ingredients & Pantry",
+      "overhauled": true,
+      "subCategories": [
+        "food/culture"
+      ]
+    },
+    {
+      "id": "6331dc0b-ca5b-4dd4-9ea1-d56da86182b4",
+      "category": "Food",
+      "title": "Best Substitutes for Anchovy Stock (Myeolchi Yuksu) in Korean Soups",
+      "slug": "anchovy-stock-substitutes-korean-soups",
+      "url": "/blog/en/k-pantry/anchovy-stock-substitutes-korean-soups",
+      "target_keywords": [
+        "anchovy stock substitute",
+        "vegan korean soup",
+        "dashima",
+        "korean stock coins"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-23",
+      "summary": "No dried anchovies? Compare kelp and shiitake, bonito dashi, Korean stock coins, fish sauce and more, with ratios for each soup and vegan-safe options.",
+      "db_category": "Ingredients & Pantry",
+      "overhauled": true,
+      "subCategories": [
+        "food/culture"
+      ]
+    },
+    {
+      "id": "1e5b98e3-1e52-47e3-9232-fc5cc7989adb",
+      "category": "Food",
+      "title": "Why Koreans Always Serve Cold Water at Restaurants (Even in Winter)",
+      "slug": "why-korean-restaurants-serve-cold-water",
+      "url": "/blog/en/k-pantry/why-korean-restaurants-serve-cold-water",
+      "target_keywords": [
+        "korean restaurant water",
+        "barley tea",
+        "boricha",
+        "korean dining culture"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-23",
+      "summary": "Cold water lands on Korean tables even in January. The reasons: boiling-hot food, free purifier water and a fridge habit that began with barley tea.",
+      "db_category": "Cooking Basics",
+      "overhauled": true,
+      "subCategories": [
+        "food/culture",
+        "life/etiquette"
+      ]
+    },
+    {
       "id": "5f3cf24a-612c-493e-b417-add91a5d809c",
       "category": "Food",
       "title": "Bingsu and Beyond: A Guide to Korean Desserts",
@@ -4736,6 +4954,92 @@
       ]
     },
     {
+      "id": "2bdfdea3-8407-4c7e-bb1e-c6b91f1f5221",
+      "category": "Life",
+      "title": "Korean Subway Etiquette: 7 Unspoken Rules Tourists Always Miss",
+      "slug": "korean-subway-unspoken-rules",
+      "url": "/blog/en/k-patto/korean-subway-unspoken-rules",
+      "target_keywords": [
+        "korean subway etiquette",
+        "seoul subway rules",
+        "pregnant seat korea",
+        "korean travel phrases"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-23",
+      "summary": "The Korean subway manners nobody explains: the empty pink seat, quiet calls, front backpacks, door etiquette and the car-number transfer trick, with phrases.",
+      "db_category": "Korean Culture",
+      "overhauled": true,
+      "subCategories": [
+        "life/etiquette",
+        "life/getting-around"
+      ]
+    },
+    {
+      "id": "11dd290f-20e1-4d46-88bb-9afc75f7ad4b",
+      "category": "Life",
+      "title": "Why Koreans Say \"Fighting!\" (화이팅) and Other Konglish Expressions",
+      "slug": "why-koreans-say-fighting-konglish",
+      "url": "/blog/en/k-patto/why-koreans-say-fighting-konglish",
+      "target_keywords": [
+        "fighting meaning korean",
+        "hwaiting",
+        "konglish expressions",
+        "skinship meaning"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-23",
+      "summary": "\"Fighting!\" is a cheer, \"service\" is free food and \"cunning\" is cheating. What these Konglish expressions really mean, with real dialogues and audio.",
+      "db_category": "Korean Culture",
+      "overhauled": true,
+      "subCategories": [
+        "life/etiquette"
+      ]
+    },
+    {
+      "id": "35dc58a3-5256-4aba-a8b2-04b64cec84d5",
+      "category": "Life",
+      "title": "Jeolla vs. Gyeongsang vs. Seoul Accent: How to Spot Korean Dialects in K-Dramas",
+      "slug": "korean-dialects-in-k-dramas",
+      "url": "/blog/en/k-patto/korean-dialects-in-k-dramas",
+      "target_keywords": [
+        "korean dialects",
+        "jeolla dialect",
+        "gyeongsang dialect",
+        "k-drama korean"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-23",
+      "summary": "Tell Jeolla, Gyeongsang and Seoul speech apart by ear: the sentence endings, melody and giveaway words to listen for in K-dramas, with audio examples.",
+      "db_category": "Korean Culture",
+      "overhauled": true,
+      "subCategories": [
+        "life/etiquette"
+      ]
+    },
+    {
+      "id": "6519d0f3-e7cc-4b51-be01-4ead88bb756d",
+      "category": "Life",
+      "title": "How to Use a Korean Convenience Store (CU, GS25, 7-Eleven) Like a Local",
+      "slug": "how-to-use-korean-convenience-store",
+      "url": "/blog/en/k-patto/how-to-use-korean-convenience-store",
+      "target_keywords": [
+        "korean convenience store",
+        "cu gs25",
+        "triangle gimbap",
+        "ice cup coffee korea"
+      ],
+      "status": "Active",
+      "last_updated": "2026-12-23",
+      "summary": "A step-by-step first visit: reading 1+1 tags, opening and heating triangle gimbap, making a pouch coffee with an ice cup, and answering the cashier.",
+      "db_category": "Korean Culture",
+      "overhauled": true,
+      "subCategories": [
+        "life/essentials",
+        "food/street"
+      ]
+    },
+    {
       "id": "cb875a40-fb0c-425c-a027-ba4f0e20c150",
       "category": "Life",
       "title": "How Foreigners Can Buy K-Pop Concert Tickets in Korea: Interpark Global, Yes24, Melon & Weverse Guide",
@@ -6077,7 +6381,7 @@
       "summary": "How hanbok rental works near Gyeongbokgung, free palace entry in hanbok, and etiquette.",
       "url": null,
       "status": "Planned",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-12-23"
     },
     {
       "id": "planned-myeongdong-shopping",
@@ -6092,7 +6396,7 @@
       "summary": "Where to shop, exchange money and claim tax refunds in Myeongdong.",
       "url": null,
       "status": "Planned",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-12-23"
     },
     {
       "id": "planned-ikseon-dong",
@@ -6107,7 +6411,7 @@
       "summary": "A short guide to Ikseon-dong hanok alleys, cafes and crowd-free timing.",
       "url": null,
       "status": "Planned",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-12-23"
     },
     {
       "id": "fa61cba4-8869-43ac-b205-62a3c1ecd534",
@@ -7659,26 +7963,6 @@
       ]
     },
     {
-      "id": "d8434a80-91d0-48f5-8d8c-0ba495cb44ab",
-      "category": "Uncategorized",
-      "title": "Korean Fan Culture Language: How Fandoms Talk",
-      "slug": "korean-fan-culture-language-how-fandoms-talk",
-      "url": null,
-      "target_keywords": [
-        "fandom",
-        "vocabulary",
-        "korean-culture"
-      ],
-      "status": "Deprecated",
-      "last_updated": "2026-08-17",
-      "summary": "Korean Fan Culture Language: How Fandoms Talk — explore the intersection of Korean language and culture, with vocabulary and context you won't find in textbooks.",
-      "db_category": null,
-      "overhauled": false,
-      "subCategories": [
-        "basics/grammar"
-      ]
-    },
-    {
       "id": "cbdfc98a-7808-4b34-9c4f-6e0484243d4c",
       "category": "Uncategorized",
       "title": "Budae-Jjigae: Army Stew and Its Fascinating History",
@@ -7692,6 +7976,26 @@
       "status": "Deprecated",
       "last_updated": "2026-08-17",
       "summary": "A complete step-by-step guide to making Budae-Jjigae — Army Stew and Its Fascinating History at home.",
+      "db_category": null,
+      "overhauled": false,
+      "subCategories": [
+        "basics/grammar"
+      ]
+    },
+    {
+      "id": "d8434a80-91d0-48f5-8d8c-0ba495cb44ab",
+      "category": "Uncategorized",
+      "title": "Korean Fan Culture Language: How Fandoms Talk",
+      "slug": "korean-fan-culture-language-how-fandoms-talk",
+      "url": null,
+      "target_keywords": [
+        "fandom",
+        "vocabulary",
+        "korean-culture"
+      ],
+      "status": "Deprecated",
+      "last_updated": "2026-08-17",
+      "summary": "Korean Fan Culture Language: How Fandoms Talk — explore the intersection of Korean language and culture, with vocabulary and context you won't find in textbooks.",
       "db_category": null,
       "overhauled": false,
       "subCategories": [
@@ -8979,26 +9283,6 @@
       ]
     },
     {
-      "id": "b0505474-e28b-466f-b796-ccdbdd55fdb0",
-      "category": "Uncategorized",
-      "title": "Korean Holiday Foods: What Koreans Eat on Chuseok and Seollal",
-      "slug": "korean-holiday-foods-guide",
-      "url": null,
-      "target_keywords": [
-        "korean-food",
-        "culture",
-        "holiday"
-      ],
-      "status": "Deprecated",
-      "last_updated": "2026-08-11",
-      "summary": "An inside look at korean holiday foods: what koreans eat on chuseok and seollal and what it reveals about Korean society and identity.",
-      "db_category": null,
-      "overhauled": false,
-      "subCategories": [
-        "basics/grammar"
-      ]
-    },
-    {
       "id": "b1aff418-b485-4950-9713-6866df9140ed",
       "category": "Uncategorized",
       "title": "Sagol-Guk: Bone Broth Soup Korean Style",
@@ -9012,6 +9296,26 @@
       "status": "Deprecated",
       "last_updated": "2026-08-11",
       "summary": "A complete step-by-step guide to making Sagol-Guk — Bone Broth Soup Korean Style at home.",
+      "db_category": null,
+      "overhauled": false,
+      "subCategories": [
+        "basics/grammar"
+      ]
+    },
+    {
+      "id": "b0505474-e28b-466f-b796-ccdbdd55fdb0",
+      "category": "Uncategorized",
+      "title": "Korean Holiday Foods: What Koreans Eat on Chuseok and Seollal",
+      "slug": "korean-holiday-foods-guide",
+      "url": null,
+      "target_keywords": [
+        "korean-food",
+        "culture",
+        "holiday"
+      ],
+      "status": "Deprecated",
+      "last_updated": "2026-08-11",
+      "summary": "An inside look at korean holiday foods: what koreans eat on chuseok and seollal and what it reveals about Korean society and identity.",
       "db_category": null,
       "overhauled": false,
       "subCategories": [
