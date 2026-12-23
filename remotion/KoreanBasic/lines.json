@@ -1512,5 +1512,153 @@
    "file": "audio/korean-basic/lines/korean-never-say-dangsin-neo/scene-correct.mp3",
    "src": "typecast"
   }
+ ],
+ "korean-subway-unspoken-rules": [
+  {
+   "id": "ex-1",
+   "kind": "example",
+   "ko": "내릴게요.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-subway-unspoken-rules/ex-1.mp3"
+  },
+  {
+   "id": "ex-2",
+   "kind": "example",
+   "ko": "잠시만요.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-subway-unspoken-rules/ex-2.mp3"
+  },
+  {
+   "id": "ex-3",
+   "kind": "example",
+   "ko": "여기 앉으세요.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-subway-unspoken-rules/ex-3.mp3"
+  },
+  {
+   "id": "ex-4",
+   "kind": "example",
+   "ko": "저 곧 내려요.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-subway-unspoken-rules/ex-4.mp3"
+  },
+  {
+   "id": "ex-5",
+   "kind": "example",
+   "ko": "이 자리 비었어요?",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-subway-unspoken-rules/ex-5.mp3"
+  }
+ ],
+ "why-koreans-say-fighting-konglish": [
+  {
+   "id": "ex-1",
+   "kind": "example",
+   "ko": "화이팅!",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/why-koreans-say-fighting-konglish/ex-1.mp3"
+  },
+  {
+   "id": "ex-2",
+   "kind": "example",
+   "ko": "이건 서비스예요.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/why-koreans-say-fighting-konglish/ex-2.mp3"
+  },
+  {
+   "id": "ex-3",
+   "kind": "example",
+   "ko": "이거 원플러스원이에요?",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/why-koreans-say-fighting-konglish/ex-3.mp3"
+  },
+  {
+   "id": "ex-4",
+   "kind": "example",
+   "ko": "완전 멘붕이야.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/why-koreans-say-fighting-konglish/ex-4.mp3"
+  }
+ ],
+ "korean-dialects-in-k-dramas": [
+  {
+   "id": "ex-1",
+   "kind": "example",
+   "ko": "아니랑께!",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-dialects-in-k-dramas/ex-1.mp3"
+  },
+  {
+   "id": "ex-2",
+   "kind": "example",
+   "ko": "거시기",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-dialects-in-k-dramas/ex-2.mp3"
+  },
+  {
+   "id": "ex-3",
+   "kind": "example",
+   "ko": "이게 뭐꼬?",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-dialects-in-k-dramas/ex-3.mp3"
+  },
+  {
+   "id": "ex-4",
+   "kind": "example",
+   "ko": "퍼뜩 온나.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-dialects-in-k-dramas/ex-4.mp3"
+  },
+  {
+   "id": "ex-5",
+   "kind": "example",
+   "ko": "나두 갈래.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/korean-dialects-in-k-dramas/ex-5.mp3"
+  }
+ ],
+ "how-to-use-korean-convenience-store": [
+  {
+   "id": "ex-1",
+   "kind": "example",
+   "ko": "봉투 주세요.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/how-to-use-korean-convenience-store/ex-1.mp3"
+  },
+  {
+   "id": "ex-2",
+   "kind": "example",
+   "ko": "봉투 괜찮아요.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/how-to-use-korean-convenience-store/ex-2.mp3"
+  },
+  {
+   "id": "ex-3",
+   "kind": "example",
+   "ko": "이거 데워도 돼요?",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/how-to-use-korean-convenience-store/ex-3.mp3"
+  },
+  {
+   "id": "ex-4",
+   "kind": "example",
+   "ko": "빨대 있어요?",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/how-to-use-korean-convenience-store/ex-4.mp3"
+  },
+  {
+   "id": "ex-5",
+   "kind": "example",
+   "ko": "여기서 먹어도 돼요?",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/how-to-use-korean-convenience-store/ex-5.mp3"
+  },
+  {
+   "id": "ex-6",
+   "kind": "example",
+   "ko": "교통카드 충전해 주세요.",
+   "src": "typecast",
+   "file": "audio/korean-basic/lines/how-to-use-korean-convenience-store/ex-6.mp3"
+  }
  ]
 }

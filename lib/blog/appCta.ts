@@ -78,6 +78,9 @@ export const COOK_AT_HOME_SLUGS: ReadonlySet<string> = new Set([
   'easy-korean-dishes-for-beginners',
   'korean-dishes-with-kimchi-rice-and-eggs',
   'instant-ramyeon-upgrade-guide',
+  'why-old-kimchi-makes-better-kimchi-jjigae',
+  'gochujang-vs-gochugaru-vs-ssamjang',
+  'anchovy-stock-substitutes-korean-soups',
 ])
 
 /** 기본값 — patto 글은 한국어권 독자라 문구도 한국어로 낸다 */
