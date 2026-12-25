@@ -10,7 +10,7 @@
  * MDX 에서는 {#id} 같은 명시 문법을 쓸 수 없다(중괄호가 JS 식이 된다). 그래서 제목 글자에서만 만든다.
  * 화면은 달라지지 않는다. 이미 id 가 있는 제목은 건드리지 않는다.
  */
-type Node = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: Node[] }
+type Node = { type: string; tagName?: string; name?: string; attributes?: { name?: string; value?: unknown }[]; value?: string; properties?: Record<string, unknown>; children?: Node[] }
 
 const textOf = (n: Node): string => n.type === 'text' ? (n.value ?? '') : (n.children ?? []).map(textOf).join('')
 
@@ -40,5 +40,34 @@ export function rehypeHeadingIds() {
       n.children?.forEach(walk)
     }
     walk(tree)
+  }
+}
+
+/** 목차를 붙이는 최소 절(h2) 수 · 읽는 시간(분) — 짧은 글에는 목차가 오히려 자리만 차지한다 */
+const TOC_MIN_HEADINGS = 4
+export const TOC_MIN_MINUTES = 5
+
+/**
+ * 본문 앞쪽에 <ArticleToc> 를 끼워 넣는 rehype 플러그인. rehypeHeadingIds 뒤에 둔다 —
+ * 거기서 붙은 id 를 그대로 읽으므로 링크와 앵커가 어긋나지 않는다.
+ * 제휴 고지(post-disclosure)와 글 맨 앞 영상은 목차보다 먼저 나온다.
+ */
+const staysOnTop = (n: Node) =>
+  (n.type === 'text' && !n.value?.trim())
+  || /Video$|^YouTube$|^Instagram$/.test(n.name ?? '')
+  || !!n.attributes?.some(a => a.name === 'className' && String(a.value).includes('post-disclosure'))
+
+export function rehypeToc({ label }: { label: string }) {
+  return (tree: Node) => {
+    const items = (tree.children ?? [])
+      .filter(n => n.type === 'element' && n.tagName === 'h2' && n.properties?.id)
+      .map(n => ({ id: String(n.properties!.id), text: textOf(n).trim() }))
+    if (items.length < TOC_MIN_HEADINGS) return
+    const attr = (name: string, value: string) => ({ type: 'mdxJsxAttribute', name, value })
+    const at = tree.children!.findIndex(n => !staysOnTop(n))
+    tree.children!.splice(at, 0, {
+      type: 'mdxJsxFlowElement', name: 'ArticleToc', children: [],
+      attributes: [attr('items', JSON.stringify(items)), attr('label', label)],
+    } as Node)
   }
 }

@@ -1,7 +1,7 @@
 import { createPublicSupabase } from '@/lib/kpantry/publicSupabase'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
-import { rehypeHeadingIds } from '@/lib/blog/rehypeHeadingIds'
+import { rehypeHeadingIds, rehypeToc, TOC_MIN_MINUTES } from '@/lib/blog/rehypeHeadingIds'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { blogMdxComponents } from '@/components/blog/mdxComponents'
@@ -257,7 +257,7 @@ export default async function BlogPostPage({
           <MDXRemote
             source={post.content}
             components={blogMdxComponents}
-            options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeHeadingIds] } }}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeHeadingIds, ...(readMinutes(post.content) >= TOC_MIN_MINUTES ? [[rehypeToc, { label: locale === 'ko' ? '목차' : 'On this page' }] as [typeof rehypeToc, { label: string }]] : [])] } }}
           />
         </article>
 

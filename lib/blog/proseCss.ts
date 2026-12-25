@@ -43,6 +43,23 @@ export function proseCss(bodyFont: string): string {
         .blog-prose > h2:first-child { margin-top: 0; }
         /* 제목 앵커(#bulguksa-temple 등, lib/blog/rehypeHeadingIds)로 들어왔을 때 고정 헤더에 가리지 않게 */
         .blog-prose h2, .blog-prose h3 { scroll-margin-top: 88px; }
+        /* 접이식 목차(components/blog/ArticleToc) — 닫힌 상태는 한 줄(48px) */
+        .blog-prose .art-toc { margin: 0 0 24px; border: 1px solid #E5E1DC; border-radius: 6px; background: #fff; font-family: ${BODY}; }
+        .blog-prose .art-toc summary {
+          display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px;
+          font-size: 15px; font-weight: 600; color: #111; cursor: pointer; list-style: none;
+        }
+        .blog-prose .art-toc summary::-webkit-details-marker { display: none; }
+        .blog-prose .art-toc summary:focus-visible { outline: 2px solid #C8102E; outline-offset: 2px; border-radius: 6px; }
+        .blog-prose .art-toc svg { flex: none; color: #78716C; transition: transform .2s; }
+        .blog-prose .art-toc details[open] svg { transform: rotate(180deg); }
+        .blog-prose .art-toc ul { list-style: none; margin: 0; padding: 4px 16px 8px; border-top: 1px solid #F0EEEB; }
+        .blog-prose .art-toc li { margin: 0; font-size: 15px; line-height: 1.4; }
+        .blog-prose .art-toc li + li { border-top: 1px solid #F0EEEB; }
+        .blog-prose .art-toc a { display: block; padding: 11px 0; color: #334155; text-decoration: none; }
+        .blog-prose .art-toc a:hover { color: #C8102E; }
+        .blog-prose > .art-toc + h2 { margin-top: 0; }
+        @media (prefers-reduced-motion: reduce) { .blog-prose .art-toc svg { transition: none; } }
         .blog-prose h3 {
           font-family: ${BODY}; font-size: 19px; font-weight: 600;
           color: #222; margin: 28px 0 10px; line-height: 1.35;
