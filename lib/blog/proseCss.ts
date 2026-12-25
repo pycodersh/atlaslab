@@ -171,7 +171,7 @@ export function proseCss(bodyFont: string): string {
         }
         /* 원본 비율 유지판(MDX 의 className="post-figure post-figure-auto") — 16:9 로 자르지 않는다.
            폭은 그대로 본문 100%, 높이는 원본 비율대로 auto. 세로·파노라마 사진에 쓴다. */
-        .blog-prose .post-figure-auto img { aspect-ratio: auto; object-fit: fill; height: auto; }
+        .blog-prose .post-figure-auto img { aspect-ratio: var(--ar, auto); object-fit: fill; height: auto; }
         /* 세로로 긴 사진(콜라주·옷 사진)은 본문 폭으로 키우면 한 화면을 넘어서 폭을 줄여 가운데 둔다. */
         .blog-prose .post-figure-narrow { max-width: 520px; margin-left: auto; margin-right: auto; }
 
@@ -183,7 +183,7 @@ export function proseCss(bodyFont: string): string {
         .blog-prose .post-gallery .post-figure figcaption { font-size: 12.5px; line-height: 1.4; margin-top: 6px; }
         /* 원본 비율 묶음(className="post-gallery post-gallery-auto") — 세로 콜라주처럼 4:3 으로 자르면 내용이 잘리는 사진.
            같은 비율끼리 묶어야 칸 높이가 맞는다. */
-        .blog-prose .post-gallery-auto .post-figure img { aspect-ratio: auto; object-fit: fill; height: auto; }
+        .blog-prose .post-gallery-auto .post-figure img { aspect-ratio: var(--ar, auto); object-fit: fill; height: auto; }
         @media (max-width: 560px) {
           .blog-prose .post-gallery { gap: 8px; }
           .blog-prose .post-gallery .post-figure figcaption { font-size: 11.5px; }

@@ -1,4 +1,5 @@
 import { ArticleToc } from '@/components/blog/ArticleToc'
+import { ArticleImage } from './ArticleImage'
 import { YouTube } from './YouTube'
 import { Instagram } from './Instagram'
 import { ReelVideo } from './ReelVideo'
@@ -31,6 +32,8 @@ function LegacyPlainText({ children }: { children?: ReactNode }): JSX.Element {
 export const blogMdxComponents = {
   /** 원고에 쓰지 않는다 — 긴 글에 rehypeToc 가 넣는다 */
   ArticleToc,
+  /** 마크다운 사진은 img 로, 원고에 쓴 <img> 태그는 rehypeArticleImages 가 이름을 바꿔 여기로 온다 */
+  img: ArticleImage, ArticleImage,
   YouTube, Instagram, ReelVideo, blockquote: Blockquote, code: NoTranslateCode, pre: NoTranslatePre,
   td: KoreanTd, th: KoreanTh, strong: KoreanStrong, em: KoreanEm,
   KeyTakeaways, Dialogue, Line, DoDont, Do, Dont, Callout, KpattoCta,

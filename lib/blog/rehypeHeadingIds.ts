@@ -71,3 +71,14 @@ export function rehypeToc({ label }: { label: string }) {
     } as Node)
   }
 }
+
+/** 원고에 HTML 로 쓴 <img> 를 <ArticleImage> 로 바꾼다 — MDX 는 직접 쓴 태그를 components 로 갈아 끼우지 않는다 */
+export function rehypeArticleImages() {
+  return (tree: Node) => {
+    const walk = (n: Node) => {
+      if ((n.type === 'mdxJsxFlowElement' || n.type === 'mdxJsxTextElement') && n.name === 'img') n.name = 'ArticleImage'
+      n.children?.forEach(walk)
+    }
+    walk(tree)
+  }
+}
