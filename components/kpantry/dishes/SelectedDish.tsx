@@ -2,6 +2,7 @@
 import { BookOpen, Camera, ChartNoAxesColumn, ChefHat, Clock, Lightbulb, ShoppingBasket } from 'lucide-react'
 import { META_ICON } from '@/components/kpantry/ui/icon'
 import { useRouter } from 'next/navigation'
+import { pantryImg } from '@/lib/kpantry/image'
 
 const DISH_EMOJIS: Record<string, string> = {
   'Kimchi Fried Rice': '🍳', 'Bulgogi': '🥩', 'Kimchi Jjigae': '🍲',
@@ -59,7 +60,7 @@ export default function SelectedDish({ dish, onChange }: Props) {
           overflow: 'hidden',
         }}>
           {dish.heroImageUrl ? (
-            <img src={dish.heroImageUrl} alt={dish.nameEn}
+            <img {...pantryImg(dish.heroImageUrl, 56)} alt={dish.nameEn}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           ) : emoji}
         </div>

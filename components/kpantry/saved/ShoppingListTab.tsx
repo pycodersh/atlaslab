@@ -4,6 +4,7 @@ import { PLACEHOLDER_ICON } from '@/components/kpantry/ui/icon'
 import MarketFinder from '@/components/kpantry/buy/MarketFinder'
 import { useState } from 'react'
 import { toggleShoppingItem, deleteShoppingItem, clearCheckedItems } from '@/lib/kpantry/saved'
+import { pantryImg } from '@/lib/kpantry/image'
 
 const INGREDIENT_EMOJIS: Record<string, string> = {
   Kimchi: '🥬', Egg: '🥚', Rice: '🍚', 'Green Onion': '🌿',
@@ -167,7 +168,7 @@ export default function ShoppingListTab({ items, userId, onRefresh }: Props) {
                 overflow: 'hidden',
               }}>
                 {ing.image_url ? (
-                  <img src={ing.image_url} alt={ing.name}
+                  <img {...pantryImg(ing.image_url, 44)} alt={ing.name}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : emoji}
               </div>

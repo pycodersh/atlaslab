@@ -14,6 +14,7 @@ import PageBanner from '@/components/kpantry/layout/PageBanner'
 import UnlockModal from '@/components/kpantry/paywall/UnlockModal'
 import { canOpenRecipe, FREE_RECIPE_SLUGS, RECIPE_LOCK_ENABLED, TOTAL_RECIPES } from '@/lib/kpantry/access'
 import { useUnlocked } from '@/lib/kpantry/useUnlocked'
+import { pantryImg } from '@/lib/kpantry/image'
 
 type Sort = 'popular' | 'name'
 
@@ -245,7 +246,7 @@ export default function ExploreView() {
                     justifyContent: 'center',
                   }}>
                     {r.hero_image_url ? (
-                      <img src={r.hero_image_url} alt="" loading="lazy" width={72} height={72}
+                      <img {...pantryImg(r.hero_image_url, 72)} alt="" loading="lazy" width={72} height={72}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
                       <UtensilsCrossed size={24} {...PLACEHOLDER_ICON} />

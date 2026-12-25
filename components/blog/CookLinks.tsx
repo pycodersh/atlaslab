@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { CookLinkData } from '@/lib/blog/articleLinks'
+import { pantryImg } from '@/lib/kpantry/image'
 
 /** 글 하단 — 이 글에 나온 음식의 K-Pantry 레시피와 재료 가이드 링크(서버 렌더링) */
 export function CookLinks({ recipes, ingredients }: CookLinkData) {
@@ -24,7 +25,7 @@ export function CookLinks({ recipes, ingredients }: CookLinkData) {
           {recipes.map(r => (
             <li key={r.href}>
               <Link href={r.href} prefetch={false}>
-                {r.image && <img src={r.image} alt="" loading="lazy" decoding="async" width={64} height={48} />}
+                {r.image && <img {...pantryImg(r.image, 64)} alt="" loading="lazy" decoding="async" width={64} height={48} />}
                 <span className="art-cook-name">
                   {r.name} recipe
                   {r.minutes ? <span className="art-cook-min">{r.minutes} min</span> : null}

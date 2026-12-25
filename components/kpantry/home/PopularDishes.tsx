@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { getPopularRecipes } from '@/lib/kpantry/recipes'
 import { PLACEHOLDER_ICON } from '@/components/kpantry/ui/icon'
 import SectionHeader, { SectionButton, sectionStyle } from './SectionHeader'
+import { pantryImg } from '@/lib/kpantry/image'
 
 /**
  * 375px 에서 카드 약 2.3장이 보이는 폭 — 스크롤 띠가 화면 오른쪽 끝까지 뻗어서(아래 margin -16px)
@@ -72,7 +73,7 @@ export default function PopularDishes({ recipeCount }: { recipeCount: number | n
               justifyContent: 'center',
             }}>
               {dish.hero_image_url ? (
-                <img src={dish.hero_image_url} alt="" loading="lazy"
+                <img {...pantryImg(dish.hero_image_url, 144)} alt="" loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
                 <UtensilsCrossed size={28} {...PLACEHOLDER_ICON} />

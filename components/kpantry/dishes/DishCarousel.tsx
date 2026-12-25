@@ -2,6 +2,7 @@
 import { ChefHat, Clock, Flame, Heart } from 'lucide-react'
 import { META_ICON } from '@/components/kpantry/ui/icon'
 import { useState, useRef } from 'react'
+import { pantryImg } from '@/lib/kpantry/image'
 
 const DISH_EMOJIS: Record<string, string> = {
   'Kimchi Fried Rice': '🍳', 'Bulgogi': '🥩', 'Kimchi Jjigae': '🍲',
@@ -142,7 +143,7 @@ export default function DishCarousel({ dishes, onSelect }: DishCarouselProps) {
                   overflow: 'hidden',
                 }}>
                   {dish.hero_image_url ? (
-                    <img src={dish.hero_image_url} alt={dish.name_en}
+                    <img {...pantryImg(dish.hero_image_url, 200)} alt={dish.name_en}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : <span>{emoji}</span>}
 

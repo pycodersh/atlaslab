@@ -2,6 +2,7 @@
 import { ChefHat, Clock, Flame, UtensilsCrossed } from 'lucide-react'
 import { META_ICON, PLACEHOLDER_ICON } from '@/components/kpantry/ui/icon'
 import { useRouter } from 'next/navigation'
+import { pantryImg } from '@/lib/kpantry/image'
 
 interface RecipeCardProps {
   slug: string
@@ -33,7 +34,7 @@ function ImageBox({ heroImageUrl, size, fallbackColor = 'var(--kp-surface-muted)
       flexShrink: 0,
     }}>
       {heroImageUrl ? (
-        <img src={heroImageUrl} alt=""
+        <img {...pantryImg(heroImageUrl, typeof size.width === 'number' ? size.width : 160)} alt=""
           style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       ) : (
         <UtensilsCrossed size={Math.round(size.height * 0.32)} {...PLACEHOLDER_ICON} />

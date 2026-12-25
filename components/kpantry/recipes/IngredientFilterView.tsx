@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import RecipeCard from './RecipeCard'
 import { getRecipesByIngredient } from '@/lib/kpantry/recipes'
 import { getIngredientById } from '@/lib/kpantry/ingredients'
+import { pantryImg } from '@/lib/kpantry/image'
 
 interface Props {
   ingredientId: string
@@ -73,7 +74,7 @@ export default function IngredientFilterView({ ingredientId }: Props) {
             flexShrink: 0,
           }}>
             <img
-              src={ingredient.image_url}
+              {...pantryImg(ingredient.image_url, 40)}
               alt={ingredient.name}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />

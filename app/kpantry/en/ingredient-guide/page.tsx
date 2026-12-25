@@ -6,6 +6,7 @@ import MarketFinder from '@/components/kpantry/buy/MarketFinder'
 import { BuyStyles } from '@/components/kpantry/buy/BuyStyles'
 import { DEFAULT_OPEN_GRAPH } from '@/lib/seo/site'
 import { GUIDE_BASE, getGuideIngredients, guideHref, type BuyInfo, type StoreLevel } from '@/lib/kpantry/buyInfo'
+import { pantryImg } from '@/lib/kpantry/image'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.atlaslabstudios.com').replace(/^﻿/, '')
 
@@ -73,7 +74,7 @@ export default async function IngredientGuidePage() {
                 <li key={ing.id} style={{ borderTop: '1px solid var(--kp-buy-rule)' }}>
                   <Link href={guideHref(ing.slug)} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', textDecoration: 'none' }}>
                     {ing.image_url ? (
-                      <img src={ing.image_url} alt="" width={40} height={40} loading="lazy" className="kpb-thumb" />
+                      <img {...pantryImg(ing.image_url, 40)} alt="" width={40} height={40} loading="lazy" className="kpb-thumb" />
                     ) : <span className="kpb-thumb" />}
                     <span style={{ minWidth: 0 }}>
                       <span style={{ display: 'block', fontFamily: 'Inter, sans-serif', fontSize: 15, fontWeight: 600, color: '#1C1917' }}>

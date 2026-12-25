@@ -4,6 +4,7 @@ import IngredientPopover, { type PopoverIngredient } from '@/components/kpantry/
 import { BuyStyles } from '@/components/kpantry/buy/BuyStyles'
 import { trackIngredientPopoverOpen } from '@/lib/kpantry/analytics'
 import type { PriceTier, StoreLevel } from '@/lib/kpantry/buyInfo'
+import { pantryImg } from '@/lib/kpantry/image'
 
 interface Ingredient {
   id: string
@@ -190,7 +191,7 @@ export default function IngredientsSection({
                 position: 'relative',
               }}>
                 {ing.image_url ? (
-                  <img src={ing.image_url} alt={ing.name}
+                  <img {...pantryImg(ing.image_url, 64)} alt={ing.name}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 14 }} />
                 ) : (
                   <span>{emoji}</span>

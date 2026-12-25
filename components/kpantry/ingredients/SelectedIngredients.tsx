@@ -1,5 +1,6 @@
 'use client'
 import { ingredientEmoji } from '@/lib/kpantry/ingredientEmoji'
+import { pantryImg } from '@/lib/kpantry/image'
 
 interface Ingredient {
   id: string
@@ -75,7 +76,7 @@ export default function SelectedIngredients({ selectedIngredients, onRemove }: P
                   overflow: 'hidden',
                 }}>
                   {ing.image_url ? (
-                    <img src={ing.image_url} alt={ing.name}
+                    <img {...pantryImg(ing.image_url, 52)} alt={ing.name}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : emoji}
                 </div>

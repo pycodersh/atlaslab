@@ -2,6 +2,7 @@
 import { BookOpen, Bookmark, ChefHat, Clock, Heart, Lock, UtensilsCrossed } from 'lucide-react'
 import { META_ICON, PLACEHOLDER_ICON } from '@/components/kpantry/ui/icon'
 import { useRouter } from 'next/navigation'
+import { pantryImg } from '@/lib/kpantry/image'
 
 const DISH_EMOJIS: Record<string, string> = {
   'Kimchi Fried Rice': '🍳', 'Bulgogi': '🥩', 'Kimchi Jjigae': '🍲',
@@ -162,7 +163,7 @@ export default function SavedRecipesTab({ savedRecipes, onUnsave, plan = 'free',
                 overflow: 'hidden',
               }}>
                 {recipe.hero_image_url ? (
-                  <img src={recipe.hero_image_url} alt={recipe.name_en}
+                  <img {...pantryImg(recipe.hero_image_url, 240)} alt={recipe.name_en}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : <span>{emoji}</span>}
 

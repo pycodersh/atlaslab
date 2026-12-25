@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { HomeIngredient } from '@/lib/kpantry/home'
 import { guideHref } from '@/lib/kpantry/buyInfo'
 import SectionHeader, { SectionButton, sectionStyle } from './SectionHeader'
+import { pantryImg } from '@/lib/kpantry/image'
 
 const CSS = `
 .kp-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -34,7 +35,7 @@ export default function KoreanPantrySection({ tiles }: { tiles: HomeIngredient[]
           <li key={t.id}>
             <Link href={guideHref(t.slug!)} className="kp-tile">
               <span className="kp-tile-top">
-                {t.image_url ? <img src={t.image_url} alt="" className="kp-tile-img" loading="lazy" /> : <span className="kp-tile-img" />}
+                {t.image_url ? <img {...pantryImg(t.image_url, 32)} alt="" className="kp-tile-img" loading="lazy" /> : <span className="kp-tile-img" />}
                 <span className="kp-tile-name">{t.name}</span>
               </span>
               <span className="kp-tile-n">{t.recipes}<small>{t.recipes === 1 ? 'recipe' : 'recipes'}</small></span>

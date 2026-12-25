@@ -10,6 +10,7 @@ import { DEFAULT_OPEN_GRAPH } from '@/lib/seo/site'
 import { articlesForIngredient } from '@/lib/blog/foodLinks'
 import { getArticles } from '@/lib/blog/articleLinks'
 import ReadMore from '@/components/kpantry/ReadMore'
+import { pantryImg } from '@/lib/kpantry/image'
 import {
   FRESH_TEXT, GUIDE_BASE, firstSentence, getGuideIngredient, getGuideIngredients, guideHref,
 } from '@/lib/kpantry/buyInfo'
@@ -90,7 +91,7 @@ export default async function IngredientGuideDetailPage({ params }: PageProps) {
         {/* 1. 이미지 + 이름 */}
         <header style={{ display: 'flex', gap: 16, alignItems: 'center', padding: '20px 0 16px' }}>
           {info.image_url && (
-            <img src={info.image_url} alt={info.name} width={96} height={96} style={{ width: 96, height: 96, borderRadius: 20, objectFit: 'cover', flexShrink: 0, border: '1px solid var(--kp-rule)' }} />
+            <img {...pantryImg(info.image_url, 96)} alt={info.name} width={96} height={96} style={{ width: 96, height: 96, borderRadius: 20, objectFit: 'cover', flexShrink: 0, border: '1px solid var(--kp-rule)' }} />
           )}
           <div style={{ minWidth: 0 }}>
             <h1 className="kpb-h" style={{ fontSize: 30, lineHeight: 1.15 }}>{info.name}</h1>
@@ -185,7 +186,7 @@ export default async function IngredientGuideDetailPage({ params }: PageProps) {
                   <li key={r.slug}>
                     <Link href={`/kpantry/en/recipes/${r.slug}`} style={{ display: 'block', textDecoration: 'none' }}>
                       {r.hero_image_url ? (
-                        <img src={r.hero_image_url} alt="" loading="lazy" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block', borderRadius: 12 }} />
+                        <img {...pantryImg(r.hero_image_url, 180)} alt="" loading="lazy" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block', borderRadius: 12 }} />
                       ) : <span style={{ display: 'block', aspectRatio: '4 / 3', background: 'var(--kp-surface-muted)', borderRadius: 12 }} />}
                       <span style={{ display: 'block', paddingTop: 8 }}>
                         <span style={{ display: 'block', fontFamily: 'Inter, sans-serif', fontSize: 13, fontWeight: 600, color: '#1C1917', lineHeight: 1.3 }}>{r.name_en}</span>

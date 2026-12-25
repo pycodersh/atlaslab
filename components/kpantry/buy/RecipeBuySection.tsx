@@ -6,6 +6,7 @@ import { FRESH_TEXT, STORE_GROUPS, guideHref, type PriceTier, type StoreLevel } 
 import BuyLinks, { AffiliateDisclosure } from './BuyButtons'
 import MarketFinder from './MarketFinder'
 import { BuyStyles } from './BuyStyles'
+import { pantryImg } from '@/lib/kpantry/image'
 
 export interface RecipeBuyIngredient {
   id: string
@@ -47,7 +48,7 @@ export default function RecipeBuyContent({ ingredients, recipeSlug }: { ingredie
             {g.items.map(i => (
               <li key={i.id} className="kpb-row">
                 {i.image_url
-                  ? <img src={i.image_url} alt="" width={40} height={40} className="kpb-thumb" />
+                  ? <img {...pantryImg(i.image_url, 40)} alt="" width={40} height={40} className="kpb-thumb" />
                   : <span className="kpb-thumb" />}
                 {/* 이름 줄과 링크가 한 줄에 안 들어가면(375px) 링크가 다음 줄로 내려간다 — 한국어 이름을 쪼개지 않는다 */}
                 <div className="kpb-row-main">

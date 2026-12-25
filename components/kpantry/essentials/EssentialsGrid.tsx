@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { getPantryEssentials } from '@/lib/kpantry/ingredients'
 import { getRecipeCountsByIngredient } from '@/lib/kpantry/recipes'
+import { pantryImg } from '@/lib/kpantry/image'
 
 /**
  * 한국 요리 필수 양념·재료 고정 8개(2열 × 4행).
@@ -73,7 +74,7 @@ export default function EssentialsGrid() {
                 justifyContent: 'center',
               }}>
                 {item.imageUrl ? (
-                  <img src={item.imageUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                  <img {...pantryImg(item.imageUrl, 40)} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 ) : (
                   <span aria-hidden="true" style={{ fontSize: 26, lineHeight: 1 }}>{item.emoji}</span>
                 )}
