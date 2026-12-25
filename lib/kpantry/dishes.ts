@@ -1,27 +1,34 @@
-const SELECTED_DISH_KEY = 'kpantry-selected-dish'
-
-export interface SelectedDish {
+export interface Dish {
   id: string
   slug: string
-  nameEn: string
-  nameKo: string
-  cookingTimeMin: number
-  difficulty: string
-  description: string
-  heroImageUrl?: string
+  name_en: string
+  name_ko: string | null
+  description: string | null
+  category: string
+  cooking_time_min: number | null
+  difficulty: string | null
+  hero_image_url: string | null
+  is_popular: boolean | null
 }
 
-export function getSelectedDish(): SelectedDish | null {
-  if (typeof window === 'undefined') return null
-  const raw = localStorage.getItem(SELECTED_DISH_KEY)
-  if (!raw) return null
-  try { return JSON.parse(raw) } catch { return null }
-}
+/**
+ * 외국인에게 익숙한 순서 — 요리 고르기 화면(/kpantry/en/dishes) 맨 앞. 조회수 같은 숫자 컬럼이 없어 직접 정한다.
+ * 슬러그가 DB 에서 사라지면 그 자리만 빠진다.
+ */
+const FAMILIAR = [
+  'kimchi-jjigae', 'bibimbap', 'bulgogi', 'tteokbokki',
+  'japchae', 'gimbap', 'kimchi-fried-rice', 'samgyeopsal',
+  'dak-gangjeong', 'jjajangmyeon', 'sundubu-jjigae', 'haemul-pajeon',
+]
 
-export function saveSelectedDish(dish: SelectedDish) {
-  localStorage.setItem(SELECTED_DISH_KEY, JSON.stringify(dish))
-}
+/** 'Popular Korean dishes' 묶음에 들어가는 수 — 2 · 3 · 4열 어디서나 줄이 꽉 찬다 */
+export const FAMILIAR_COUNT = FAMILIAR.length
 
-export function clearSelectedDish() {
-  localStorage.removeItem(SELECTED_DISH_KEY)
+/** 익숙한 순 → is_popular → 이름순 */
+export function orderDishes(dishes: Dish[]): Dish[] {
+  const rank = (d: Dish) => {
+    const i = FAMILIAR.indexOf(d.slug)
+    return i >= 0 ? i : FAMILIAR.length + (d.is_popular ? 0 : 1)
+  }
+  return [...dishes].sort((a, b) => rank(a) - rank(b) || a.name_en.localeCompare(b.name_en))
 }

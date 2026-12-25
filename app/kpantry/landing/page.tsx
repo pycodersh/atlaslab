@@ -286,14 +286,14 @@ export default function KPantryLandingPage() {
                 ingredient list and a step-by-step cooking guide with photos.
               </p>
               <ul className="lp-points">
-                <li>Search or swipe through dishes — bulgogi, tteokbokki, japchae and more</li>
+                <li>Popular dishes first — kimchi jjigae, bibimbap, bulgogi and more</li>
                 <li>Every ingredient with its amount</li>
                 <li>Numbered steps with a photo for each stage</li>
               </ul>
             </div>
             <Phones
               a="app-want-to-cook" altA="K-Pantry 'I Want to Cook' card with Bulgogi selected and a View Recipe button"
-              b="app-dishes" altB="K-Pantry dish picker: search box, category tabs and a swipeable card for Altang with time and calories"
+              b="app-dishes" altB="K-Pantry dish picker: search box, category tabs and a photo grid of popular Korean dishes"
             />
           </div>
 
