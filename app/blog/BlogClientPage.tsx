@@ -216,6 +216,10 @@ export function BlogClientPage({
           transition: color 0.15s, border-color 0.15s;
           flex-shrink: 0;
         }
+        .bl-tab:last-child { margin-right: 0; }
+        /* 세 탭(Explore Korea · Korean Food · Life in Korea)이 작은 폰에서도 스크롤 없이 한 줄에 들어온다 */
+        @media (max-width: 400px) { .bl-tab { margin-right: 20px; } }
+        @media (max-width: 350px) { .bl-tab { margin-right: 14px; font-size: 13px; } }
         .bl-tab:hover { color: #111; border-bottom-color: rgba(200,16,46,0.35); }
         .bl-tab.active { color: #111; font-weight: 700; border-bottom-color: #C8102E; }
 

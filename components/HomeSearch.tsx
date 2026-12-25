@@ -4,14 +4,19 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 /**
  * 홈 히어로 검색창 — 글 제목 · 태그 · 분류를 브라우저에서 바로 거른다(서버 호출 없음).
- * 색인은 홈이 이미 받아 온 글 목록에서 만들어 넘긴다(app/page.tsx). 결과는 입력 바로 아래 드롭다운으로 최대 8편.
+ * 색인은 lib/blog/searchDocs 가 만든다 — 홈은 페이지에 실어 넘기고, 헤더 메뉴(tone="light")는 열 때 받아 넘긴다. 결과는 입력 바로 아래 드롭다운으로 최대 8편.
  *   ↑ ↓ 로 고르고 Enter 로 이동, Esc 로 닫는다. 낱말을 여러 개 치면 모두 들어 있는 글만 남긴다.
  */
 export type SearchDoc = { title: string; href: string; group: string; tags: string[] }
 
 const MAX = 8
 
-export function HomeSearch({ docs }: { docs: SearchDoc[] }) {
+export function HomeSearch({ docs, tone = 'dark', status = 'ready', placeholder = 'Search topics, food, cafe, subway, phrases...' }: {
+  docs: SearchDoc[]
+  tone?: 'dark' | 'light'
+  status?: 'loading' | 'ready' | 'error'
+  placeholder?: string
+}) {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const [cursor, setCursor] = useState(0)
@@ -46,7 +51,8 @@ export function HomeSearch({ docs }: { docs: SearchDoc[] }) {
   const showPanel = open && q.trim().length > 0
 
   const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Escape') { setOpen(false); return }
+    // 결과가 열려 있으면 Esc 는 결과만 닫는다(메뉴까지 닫히지 않게)
+    if (e.key === 'Escape') { if (showPanel) { e.stopPropagation(); setOpen(false) } return }
     if (!shown.length) return
     if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setCursor(c => (c + 1) % shown.length) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setCursor(c => (c - 1 + shown.length) % shown.length) }
@@ -54,7 +60,7 @@ export function HomeSearch({ docs }: { docs: SearchDoc[] }) {
   }
 
   return (
-    <div className="hsearch" ref={boxRef}>
+    <div className={`hsearch${tone === 'light' ? ' hsearch--light' : ''}`} ref={boxRef}>
       <style>{`
         .hsearch { position: relative; max-width: 560px; margin-top: 24px; }
         .hsearch-field {
@@ -90,6 +96,13 @@ export function HomeSearch({ docs }: { docs: SearchDoc[] }) {
         .hsearch-title { font-family: "DM Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: #111; line-height: 1.35; }
         .hsearch-foot { padding: 9px 14px; font-family: "DM Sans", system-ui, sans-serif; font-size: 12px; color: #7A7670; background: #FAF9F7; }
         @media (max-width: 700px) { .hsearch { margin-top: 20px; } .hsearch-input { font-size: 16px; } }
+        .hsearch--light { max-width: none; margin-top: 0; }
+        .hsearch--light .hsearch-field { background: #F7F5F2; border-color: #E5E1DC; }
+        .hsearch--light .hsearch-field:focus-within { background: #fff; border-color: #1C1917; }
+        .hsearch--light .hsearch-field svg { stroke: #1C1917; }
+        .hsearch--light .hsearch-input { font-size: 16px; color: #1C1917; }
+        .hsearch--light .hsearch-input::placeholder { color: #78716C; }
+        .hsearch--light .hsearch-clear { color: #57534E; }
       `}</style>
       <div className="hsearch-field">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -98,8 +111,8 @@ export function HomeSearch({ docs }: { docs: SearchDoc[] }) {
         <input
           type="search"
           className="hsearch-input"
-          placeholder="Search topics, food, cafe, subway, phrases..."
-          aria-label="Search articles"
+          placeholder={placeholder}
+          aria-label="Search guides and tools"
           role="combobox"
           aria-expanded={showPanel}
           aria-controls={listId}
@@ -122,11 +135,11 @@ export function HomeSearch({ docs }: { docs: SearchDoc[] }) {
             </a>
           ))}
           <div className="hsearch-foot">
-            {results.length === 0
-              ? `No articles match “${q.trim()}”. Try a shorter word like “cafe” or “bus”.`
+            {status === 'loading' ? 'Loading…' : status === 'error' ? 'Search is not available right now. Please try again.' : results.length === 0
+              ? `Nothing matches “${q.trim()}”. Try a shorter word like “cafe” or “bus”.`
               : results.length > MAX
-                ? `Showing ${MAX} of ${results.length} articles — add a word to narrow it down.`
-                : `${results.length} article${results.length > 1 ? 's' : ''}`}
+                ? `Showing ${MAX} of ${results.length} results — add a word to narrow it down.`
+                : `${results.length} result${results.length > 1 ? 's' : ''}`}
           </div>
         </div>
       )}

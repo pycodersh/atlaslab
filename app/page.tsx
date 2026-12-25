@@ -5,13 +5,10 @@ import { SectionHeader } from '@/components/SectionHeader'
 import { GatewaySection, type GatewayCard } from '@/components/home/GatewaySection'
 import { ToolsHubBanner } from '@/components/home/ToolsHubBanner'
 import { HomeCategoryBar, type HomeTab } from '@/components/HomeCategoryBar'
-import { HomeSearch, type SearchDoc } from '@/components/HomeSearch'
+import { HomeSearch } from '@/components/HomeSearch'
+import { buildSearchDocs } from '@/lib/blog/searchDocs'
 import { LeadMagnetBanner } from '@/components/LeadMagnetBanner'
-import {
-  AXIS_LABELS,
-  BLOG_GROUPS,
-  groupKeyOf,
-} from '@/lib/blog/sections'
+import { AXIS_LABELS, tabLabel } from '@/lib/blog/sections'
 import { cardThumbnailForPost } from '@/lib/blog/thumbnail'
 import { HomePanorama } from '@/components/home/HomePanorama'
 import type { Metadata } from 'next'
@@ -169,12 +166,12 @@ export default async function AtlasLabHome() {
   }
   const learnCards: GatewayCard[] = [
     {
-      key: 'phrases', title: 'Real-Life Phrases',
+      key: 'phrases', title: tabLabel('phrases'),
       desc: 'Master useful Korean phrases for cafes, restaurants, and daily life.',
       href: '/learn-korean/phrases', thumb: thumbOf('giving-seat-elderly-korea-bus'), thumbAlt: 'K-Patto webtoon scene of a student giving up his bus seat to an elderly woman in Seoul',
     },
     {
-      key: 'basics', title: 'Korean Basics',
+      key: 'basics', title: tabLabel('basics'),
       desc: 'Essential Hangul, pronunciation, and core grammar rules made easy.',
       // 글라스 3D 한글 타일(Figma AI, 2026-11-17). 예전 코드 일러스트는 components/home/KoreanBasicsArt 에 그대로 있다
       href: '/learn-korean/basics', thumb: { kind: 'image', src: '/images/home/korean-basics-glass.webp' },
@@ -184,17 +181,17 @@ export default async function AtlasLabHome() {
   // Travel & Life 는 목록 탭 순서(Explore Korea → Food → Life)와 같게 둔다
   const guideCards: GatewayCard[] = [
     {
-      key: 'explore', title: 'Explore Korea',
+      key: 'explore', title: tabLabel('explore-korea'),
       desc: 'Curated itineraries, must-visit spots, and city travel guides.',
       href: '/travel', thumb: thumbOf('seoul-itinerary-first-timers-3-4-5-days'), thumbAlt: 'Seoul skyline with N Seoul Tower',
     },
     {
-      key: 'food', title: 'Korean Food',
+      key: 'food', title: tabLabel('food'),
       desc: 'Must-try dishes, menu reading, and dining culture tips.',
       href: '/food', thumb: thumbOf('how-to-read-korean-restaurant-menu'), thumbAlt: 'Korean table spread',
     },
     {
-      key: 'life', title: 'Korea Life',
+      key: 'life', title: tabLabel('life'),
       desc: 'Subway navigation, T-Money, and everyday survival tips.',
       href: '/life', thumb: { kind: 'image', src: '/images/home/korea-life.webp' },
       thumbAlt: 'Illustration of a Korean palace gate with N Seoul Tower, cherry blossoms, bibimbap and a hanbok',
@@ -205,14 +202,10 @@ export default async function AtlasLabHome() {
     { id: 'resources', label: AXIS_LABELS.apps },
     { id: 'learn-korean', label: AXIS_LABELS.korean },
     { id: 'travel-life', label: AXIS_LABELS.guides },
-    { id: 'tools', label: 'Travel Tools' },
+    { id: 'tools', label: AXIS_LABELS.tools },
   ]
   // 히어로 검색 색인 — 주제 섹션에 드는 글만(본문은 빼고 제목 · 태그 · 그룹 이름). 브라우저가 이것만으로 거른다.
-  const groupTitle = new Map<string, string>(BLOG_GROUPS.map(g => [g.key, g.title]))
-  const searchDocs: SearchDoc[] = (allPosts ?? []).flatMap(p => {
-    const g = groupKeyOf(p.app, p.category)
-    return g ? [{ title: p.title, href: `/blog/${p.locale}/${p.app}/${p.slug}`, group: groupTitle.get(g) ?? '', tags: p.tags ?? [] }] : []
-  })
+  const searchDocs = buildSearchDocs(allPosts ?? [])
 
   return (
     <>

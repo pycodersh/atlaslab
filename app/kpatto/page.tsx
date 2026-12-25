@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 /**
  * /kpatto — K-PATTO 판매 랜딩.
  * 순서: 짧은 히어로 → TOPIK 단계 → 실제 웹툰 화면 → 실제 PDF 페이지 → 무료 체험·무료 샘플 → 가격 3종 → 보장.
- * 버튼은 히어로에 몰지 않고, 무엇을 받는지 보여 준 뒤 그 자리에 둔다.
+ * 첫 화면에는 무료 체험 · 가격 두 버튼만 둔다(2026-12-25). 구매 버튼은 무엇을 받는지 보여 준 뒤 그 자리에 둔다.
  *
  * 이미지는 전부 실물이다(public/kpatto/landing):
  *  - webtoon-ep01-a/b.webp  실제 앱 EP01 화면 캡처(390px, 2x)
@@ -73,6 +73,8 @@ export default function KPattoLandingPage() {
     <div className="lp" style={{ background: '#F9F8F6', color: INK, fontFamily: BODY, minHeight: '100vh' }}>
       <style>{`
         .lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
+        /* 한국어로 번역해 볼 때 단어 중간에서 줄이 끊기지 않게 */
+        .lp :is(h1, h2, h3, p, li):lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
         html { scroll-behavior: smooth; }
         #${PRICING_ANCHOR}, #inside { scroll-margin-top: 72px; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -108,6 +110,10 @@ export default function KPattoLandingPage() {
         .lp-btn-primary:hover { background: var(--brand-red-dark, #A30D25); border-color: var(--brand-red-dark, #A30D25); }
         .lp-btn-outline { background: transparent; border-color: ${INK}; color: ${INK}; }
         .lp-btn-outline:hover { background: ${INK}; color: #fff; }
+        /* 어두운 히어로 위 */
+        .lp-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .lp-btn-light { border-color: rgba(255,255,255,.5); color: #fff; }
+        .lp-btn-light:hover { background: #fff; border-color: #fff; color: ${INK}; }
 
         /* TOPIK 프로그레스: 트랙 + 1~3급까지 채워진 은은한 레드 + 같은 폭의 옅은 배경 */
         .lp-track { position: relative; height: 8px; background: ${RULE}; margin-bottom: 14px; }
@@ -207,7 +213,7 @@ export default function KPattoLandingPage() {
 
       <SiteNav />
 
-      {/* ── Hero — 핵심 가치 한 문장(버튼 없이) ── */}
+      {/* ── Hero — 핵심 가치 한 문장 + 무료 체험 · 가격 ── */}
       <section style={{ background: '#121212' }}>
         <div className="lp-wrap" style={{ paddingTop: 'clamp(48px, 8vw, 88px)', paddingBottom: 'clamp(52px, 8vw, 88px)' }}>
           <p className="lp-kicker" translate="no">K-PATTO</p>
@@ -218,6 +224,12 @@ export default function KPattoLandingPage() {
             Master practical, everyday Korean through 100 slice-of-life webtoon episodes with synchronized native audio, smart quizzes,
             and a comprehensive {EBOOK_PAGES}-page eBook.
           </p>
+          <div className="lp-hero-cta">
+            <a href={TRY_APP_PATH} target="_blank" rel="noopener noreferrer" className="lp-btn lp-btn-primary">
+              <Play size={16} fill="currentColor" aria-hidden="true" /><span>{`Read ${FREE_EPISODES} Episodes Free`}</span>
+            </a>
+            <a href={`#${PRICING_ANCHOR}`} className="lp-btn lp-btn-light">See Pricing</a>
+          </div>
         </div>
       </section>
 

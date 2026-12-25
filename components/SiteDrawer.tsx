@@ -3,9 +3,11 @@
 /**
  * 헤더 우측 햄버거(≡) → 오른쪽에서 밀려 나오는 사이드 드로어. SiteNav 가 언어 선택 바로 오른쪽에 둔다.
  *
+ *   검색           글 · 여행 도구(색인 /search-index.json 은 메뉴를 처음 열 때 받는다)
  *   Our Apps       K-Patto · K-Pantry
- *   Learn Korean   Phrases ▸ (All Phrases + 상황별 7개) · Basics ▸ (All Basics + 4개 소분류)
- *   Travel & Life  Explore Korea ▸ · Food & Dining ▸ · Living in Korea ▸ (All + 소분류)
+ *   Learn Korean   Korean Phrases ▸ · Korean Basics ▸ (All + 소분류)
+ *   Travel & Life  Explore Korea ▸ · Korean Food ▸ · Life in Korea ▸ (All + 소분류)
+ *   Travel Tools   자주 여는 도구 3개 · 전체 보기
  *
  * 대분류 이름과 순서는 sections.ts 의 AXIS_LABELS(홈 바로가기 바 · /blog 키커 · 푸터와 같은 값)를 쓴다.
  * 기본은 2단계까지 보이고, 소분류가 있는 항목은 눌러야 3단계가 펼쳐진다(한 번에 하나만 열린다).
@@ -19,16 +21,18 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { subcategoriesFor } from '@/lib/blog/subcategories'
-import { AXIS_LABELS } from '@/lib/blog/sections'
+import { AXIS_LABELS, tabLabel } from '@/lib/blog/sections'
+import { HUB_ORDER, TOOLS, toolHref } from '@/app/tools/toolList'
+import { HomeSearch, type SearchDoc } from '@/components/HomeSearch'
 
 type Leaf = { label: string; href: string }
 type Branch = { label: string; href?: string; children?: Leaf[] }
 type Group = { label: string; items: Branch[] }
 
 /** 그룹의 'All' + 소분류 링크 — /blog?tab=<group>&sub=<key> */
-function withSubs(group: string, allLabel = 'All'): Leaf[] {
+function withSubs(group: string): Leaf[] {
   return [
-    { label: allLabel, href: `/blog?tab=${group}` },
+    { label: 'All', href: `/blog?tab=${group}` },
     ...subcategoriesFor(group).map(s => ({ label: s.label, href: `/blog?tab=${group}&sub=${s.key}` })),
   ]
 }
@@ -45,16 +49,23 @@ const TREE: Group[] = [
   {
     label: AXIS_LABELS.korean,
     items: [
-      { label: 'Phrases', children: withSubs('phrases', 'All Phrases') },
-      { label: 'Basics', children: withSubs('basics', 'All Basics') },
+      { label: tabLabel('phrases'), children: withSubs('phrases') },
+      { label: tabLabel('basics'), children: withSubs('basics') },
     ],
   },
   {
     label: AXIS_LABELS.guides,
     items: [
-      { label: 'Explore Korea', children: withSubs('explore-korea') },
-      { label: 'Food & Dining', children: withSubs('food') },
-      { label: 'Living in Korea', children: withSubs('life') },
+      { label: tabLabel('explore-korea'), children: withSubs('explore-korea') },
+      { label: tabLabel('food'), children: withSubs('food') },
+      { label: tabLabel('life'), children: withSubs('life') },
+    ],
+  },
+  {
+    label: AXIS_LABELS.tools,
+    items: [
+      ...HUB_ORDER.slice(0, 3).map(id => ({ label: TOOLS.find(t => t.id === id)!.title, href: toolHref(id) })),
+      { label: `All ${TOOLS.length} Tools`, href: '/tools' },
     ],
   },
 ]
@@ -70,6 +81,20 @@ export function SiteDrawer() {
   const closeRef = useRef<HTMLButtonElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const id = useId()
+  const [docs, setDocs] = useState<SearchDoc[] | null>(null)
+  const [searchFailed, setSearchFailed] = useState(false)
+
+  // 검색 색인은 메뉴를 처음 열 때 한 번만 받는다(실패하면 다음에 열 때 다시)
+  useEffect(() => {
+    if (!open || docs) return
+    let alive = true
+    setSearchFailed(false)
+    fetch('/search-index.json')
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
+      .then((d: SearchDoc[]) => { if (alive) setDocs(d) })
+      .catch(() => { if (alive) setSearchFailed(true) })
+    return () => { alive = false }
+  }, [open, docs])
 
   // 열려 있는 동안 본문 스크롤 잠금 + Esc 로 닫기. 닫히면 햄버거 버튼으로 포커스를 돌려준다
   useEffect(() => {
@@ -122,15 +147,17 @@ export function SiteDrawer() {
         .sd-x:hover { background: #F5F5F4; }
         .sd-x:focus-visible, .sd-link:focus-visible, .sd-branch:focus-visible { outline: 2px solid #C8102E; outline-offset: -2px; }
 
-        .sd-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 0 32px; }
-        .sd-group { padding: 16px 0 4px; }
+        .sd-search { padding: 12px 16px; border-bottom: 1px solid #F0EEEB; }
+        .sd-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+        /* 375×812 폰에서 접힌 메뉴가 스크롤 없이 다 보이는 높이(줄 44px) */
+        .sd-group { padding: 14px 0 4px; }
         .sd-group + .sd-group { border-top: 1px solid #F0EEEB; }
         .sd-glabel { margin: 0 0 4px; padding: 0 24px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #C8102E; }
         .sd-list { list-style: none; margin: 0; padding: 0; }
 
         .sd-link, .sd-branch {
           display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box;
-          min-height: 48px; padding: 0 24px; font: inherit; font-size: 16px; font-weight: 600; color: #1C1917;
+          min-height: 44px; padding: 0 24px; font: inherit; font-size: 16px; font-weight: 600; color: #1C1917;
           text-decoration: none; text-align: left; background: none; border: 0; cursor: pointer;
         }
         .sd-link:hover, .sd-branch:hover { background: #FAF8F5; }
@@ -173,6 +200,10 @@ export function SiteDrawer() {
                 <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </button>
+          </div>
+
+          <div className="sd-search">
+            <HomeSearch tone="light" docs={docs ?? []} status={docs ? 'ready' : searchFailed ? 'error' : 'loading'} placeholder="Search guides and tools" />
           </div>
 
           <nav className="sd-body" aria-label="Site sections">

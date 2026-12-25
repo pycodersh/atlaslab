@@ -2,6 +2,7 @@ import { SectionHeader } from '@/components/SectionHeader'
 import { TOOLS, toolHref, type ToolId } from '@/app/tools/toolList'
 import { TOOL_IMAGE } from '@/app/tools/toolImages'
 import { ToolIcon } from '@/app/tools/toolIcons'
+import { AXIS_LABELS } from '@/lib/blog/sections'
 
 const FEATURED: { id: ToolId; title: string; desc: string }[] = [
   {
@@ -77,7 +78,7 @@ export function ToolsHubBanner() {
         }
       `}</style>
 
-      <SectionHeader id="gw-tools" axis="Travel Tools" desc="Field-tested tools to solve everyday trip questions on the go." />
+      <SectionHeader id="gw-tools" axis={AXIS_LABELS.tools} desc="Field-tested tools to solve everyday trip questions on the go." />
 
       <div className="thb-grid">
         {FEATURED.map(tool => (

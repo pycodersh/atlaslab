@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { AtlasLabStrip } from '@/components/AtlasLabStrip'
 import KPantryFooter from '@/components/kpantry/layout/KPantryFooter'
 import { KP_THEME_CSS } from '@/components/kpantry/ui/theme'
 import { KPantryInstallPromptCatcher } from '@/components/kpantry/InstallAppButton'
@@ -32,6 +33,7 @@ export default function KPantryLayout({
       <style>{KP_THEME_CSS}</style>
       {/* PC 에서 K-PATTO 와 같은 표준 폭(768px)까지만 — 모든 K-Pantry 화면이 이 안에서 가운데 정렬된다 */}
       <div style={{ maxWidth: APP_MAX_WIDTH, margin: '0 auto' }}>
+      <AtlasLabStrip />
       {children}
       {/* 맨 아래 설치 버튼 · 약관 — 홈에서는 빠진다(설정 화면에 있다) */}
       <KPantryFooter />

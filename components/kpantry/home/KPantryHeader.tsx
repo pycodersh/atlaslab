@@ -14,6 +14,8 @@ import { useUnlocked } from '@/lib/kpantry/useUnlocked'
 
 const CSS = `
 .kph { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 28px 4px 16px; }
+/* 브라우저에서는 위에 '← Atlas Lab' 줄(AtlasLabStrip)이 있어 윗여백을 줄인다 */
+@media (display-mode: browser) { .kph { padding-top: 8px; } }
 .kph-word { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; line-height: 1.1; color: #1C1917; margin: 0; }
 .kph-word b { color: #C8102E; font-weight: 700; }
 .kph-saved { position: relative; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; border: 1px solid rgba(231,229,228,.8);

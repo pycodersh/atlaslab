@@ -1,5 +1,6 @@
 'use client'
 import { usePathname } from 'next/navigation'
+import { AtlasLabStrip } from '@/components/AtlasLabStrip'
 import { APP_MAX_WIDTH } from '@/lib/appLayout'
 
 /**
@@ -12,5 +13,5 @@ const FULL_BLEED = (path: string) => path === '/kpatto' || path === '/kpatto/' |
 export function KPattoAppWidth({ children }: { children: React.ReactNode }) {
   const path = usePathname() ?? ''
   if (FULL_BLEED(path)) return <>{children}</>
-  return <div data-kpatto-app-width style={{ maxWidth: APP_MAX_WIDTH, margin: '0 auto' }}>{children}</div>
+  return <div data-kpatto-app-width style={{ maxWidth: APP_MAX_WIDTH, margin: '0 auto' }}><AtlasLabStrip />{children}</div>
 }

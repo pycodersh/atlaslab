@@ -97,20 +97,22 @@ export const MIN_POSTS_TO_SHOW_SECTION = 2
 
 /**
  * 1차 대분류 이름 — 홈 바로가기 바 · 홈 섹션 뱃지 · /blog 탭 바 위 키커 · 헤더 드로어 · 푸터가 모두 이 값을 쓴다.
- * 순서도 이 순서다(Our Apps → Learn Korean → Travel & Life). 화면마다 따로 적으면 이름이 어긋난다.
+ * 순서도 이 순서다(Our Apps → Learn Korean → Travel & Life → Travel Tools). 화면마다 따로 적으면 이름이 어긋난다.
  * 자동 번역에서 빼서 보여 준다(notranslate) — 'Korean' 이 '한국인'이 되는 식으로 뜻이 바뀐다.
  */
 export const AXIS_LABELS = {
   apps: 'Our Apps',
   korean: 'Learn Korean',
   guides: 'Travel & Life',
+  tools: 'Travel Tools',
 } as const
 
+// 그룹 이름(title)은 홈 카드 · 헤더 드로어 · 목록 탭 · 검색 결과가 모두 tabLabel 로 읽는다 — 화면에 따로 적지 않는다
 // ── 그룹: 상단 메뉴·홈·목록 탭 ─────────────────────────────────────────────────
 export const BLOG_GROUPS = [
   {
     key: 'phrases',
-    title: 'Phrases',
+    title: 'Korean Phrases',
     desc: 'What to actually say in cafes, restaurants and shops.',
     sections: ['phrases'],
     layout: 'grid',
@@ -118,7 +120,7 @@ export const BLOG_GROUPS = [
   },
   {
     key: 'basics',
-    title: 'Basics',
+    title: 'Korean Basics',
     desc: 'Hangul, pronunciation and the grammar that trips people up.',
     sections: ['basics'],
     // 영상 스틸 표지가 있어 카드 격자(lib/blog/thumbnail 의 cardThumbnailForPost)
@@ -136,7 +138,7 @@ export const BLOG_GROUPS = [
   },
   {
     key: 'food',
-    title: 'Food',
+    title: 'Korean Food',
     desc: 'Ingredients, substitutes and regional dishes.',
     sections: ['food'],
     layout: 'grid',
@@ -144,7 +146,7 @@ export const BLOG_GROUPS = [
   },
   {
     key: 'life',
-    title: 'Life',
+    title: 'Life in Korea',
     desc: 'How things work here, and why they work that way.',
     sections: ['life'],
     layout: 'grid',
@@ -178,8 +180,8 @@ export const KOREAN_TAB = {
   key: 'korean',
   label: AXIS_LABELS.korean,
   sections: [
-    { group: 'basics', title: 'Basics', desc: 'Hangul, basic pronunciation and beginner guides.', limit: 3 },
-    { group: 'phrases', title: 'Phrases', desc: 'Real-life conversations and the webtoon Shorts dialogue series.', limit: 20 },
+    { group: 'basics', title: 'Korean Basics', desc: 'Hangul, basic pronunciation and beginner guides.', limit: 3 },
+    { group: 'phrases', title: 'Korean Phrases', desc: 'Real-life conversations and the webtoon Shorts dialogue series.', limit: 20 },
   ],
 } as const
 export const DEFAULT_TAB = KOREAN_TAB.key
