@@ -6,6 +6,9 @@ import { getRecipeForPage, getRecipeSlugs, type RecipePageData } from '@/lib/kpa
 import { LOCKED_STEPS_CLASS, RECIPE_LOCK_ENABLED, isFreeRecipe } from '@/lib/kpantry/access'
 import { firstSentence } from '@/lib/kpantry/buyInfo'
 import { DEFAULT_OPEN_GRAPH } from '@/lib/seo/site'
+import { articlesForRecipe } from '@/lib/blog/foodLinks'
+import { getArticles } from '@/lib/blog/articleLinks'
+import ReadMore from '@/components/kpantry/ReadMore'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.atlaslabstudios.com').replace(/^﻿/, '')
 
@@ -120,13 +123,22 @@ export default async function RecipeDetailPage({ params }: PageProps) {
   // 잠긴 레시피는 공개 키 조회라 단계가 원래 비어 있다 — 혹시라도 섞이면 HTML 에 넣지 않는다
   const forPage = isLockedForAll(slug) ? { ...recipe, pantry_recipe_steps: [] } : recipe
 
+  // 이 레시피를 다루는 글 → 핵심 재료를 다루는 글 (연결표: lib/blog/foodLinks)
+  const essentials = (recipe.pantry_recipe_ingredients ?? [])
+    .filter((ri: any) => ri.type === 'essential')
+    .map((ri: any) => ri.pantry_ingredients?.slug)
+    .filter(Boolean)
+  const articles = await getArticles(articlesForRecipe(slug, essentials))
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(recipeJsonLd(forPage)).replace(/</g, '\\u003c') }}
       />
-      <RecipeDetailClient initialRecipe={forPage} />
+      <RecipeDetailClient initialRecipe={forPage}>
+        <ReadMore articles={articles} style={{ margin: '4px 16px 24px' }} />
+      </RecipeDetailClient>
     </>
   )
 }

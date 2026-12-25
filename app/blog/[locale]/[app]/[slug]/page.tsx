@@ -9,7 +9,7 @@ import type { Metadata } from 'next'
 import { proseCss, PROSE_FONT } from '@/lib/blog/proseCss'
 import { ArticleAppBanner } from '@/components/blog/ArticleAppBanner'
 import { COOK_AT_HOME_SLUGS } from '@/lib/blog/appCta'
-import { groupKeyOf, topicSectionKey } from '@/lib/blog/sections'
+import { groupKeyOf, topicSectionKey, TOPIC_APPS } from '@/lib/blog/sections'
 import { KlookBanner } from '@/components/affiliate/KlookBanner'
 import { ItalkiBanner } from '@/components/blog/ItalkiBanner'
 import { SaveActions } from '@/components/SaveActions'
@@ -19,6 +19,8 @@ import { DEFAULT_OPEN_GRAPH, DEFAULT_TWITTER, ogImageForPost } from '@/lib/seo/s
 import { readMinutes } from '@/lib/blog/readTime'
 import { ArticleJsonLd } from '@/components/blog/ArticleJsonLd'
 import { ArticleStickyCta } from '@/components/blog/ArticleStickyCta'
+import { relatedPostsFor, cookLinksFor } from '@/lib/blog/articleLinks'
+import { CookLinks } from '@/components/blog/CookLinks'
 
 /** Klook 배너를 붙이는 주제 그룹(lib/blog/sections) — 여행 Explore Korea · 음식 Food · 생활 Life */
 const KLOOK_GROUPS = new Set<string>(['explore-korea', 'food', 'life'])
@@ -222,16 +224,8 @@ export default async function AppBlogPostPage({
   // 집에서 요리하는 독자용 Food 글 — 글 끝 CTA 를 K-PATTO 대신 K-Pantry 로
   const cookAtHome = COOK_AT_HOME_SLUGS.has(slug)
 
-  const { data: related } = await supabase
-    .from('blog_posts')
-    .select('slug, title, description, published_at')
-    .eq('locale', locale)
-    .eq('app', app)
-    .eq('is_paused', false)
-    .lte('published_at', new Date().toISOString())
-    .neq('slug', slug)
-    .order('published_at', { ascending: false })
-    .limit(5)
+  const related = await relatedPostsFor(locale, app, slug)
+  const cookLinks = locale === 'en' ? await cookLinksFor(slug, post.content) : null
 
   // 본문 글꼴은 locale 과 무관하게 Pretendard 하나로 간다 — 한 문단 안에
   // 영문과 한글이 섞여도 글꼴이 갈리지 않는다(예전엔 ko/en 이 달랐다).
@@ -444,14 +438,17 @@ export default async function AppBlogPostPage({
             )}
           */}
 
-          {/* Related posts */}
-          {related && related.length > 0 && (
+          {/* 이 글의 음식을 만드는 레시피 · 재료 가이드(연결표: lib/blog/foodLinks) */}
+          {cookLinks && <CookLinks {...cookLinks} />}
+
+          {/* 주제가 가까운 글(lib/blog/relatedPosts) — K-Patto · K-Pantry 글이 섞여 나오므로 링크는 글마다의 app 으로 */}
+          {related.length > 0 && (
             <div className="art-related">
-              <p className="art-related-label">More from {info.blogLabel}</p>
+              <p className="art-related-label">{TOPIC_APPS.some(a => a === app) ? 'Related guides' : `More from ${info.blogLabel}`}</p>
               {related.map(r => (
                 <Link
                   key={r.slug}
-                  href={`/blog/${locale}/${app}/${r.slug}`}
+                  href={`/blog/${locale}/${r.app}/${r.slug}`}
                   className="art-related-item"
                 >
                   <span className="art-related-title">{r.title}</span>

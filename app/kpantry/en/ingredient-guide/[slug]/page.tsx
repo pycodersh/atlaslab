@@ -7,6 +7,9 @@ import BuyLinks, { AffiliateDisclosure } from '@/components/kpantry/buy/BuyButto
 import MarketFinder from '@/components/kpantry/buy/MarketFinder'
 import { BuyStyles } from '@/components/kpantry/buy/BuyStyles'
 import { DEFAULT_OPEN_GRAPH } from '@/lib/seo/site'
+import { articlesForIngredient } from '@/lib/blog/foodLinks'
+import { getArticles } from '@/lib/blog/articleLinks'
+import ReadMore from '@/components/kpantry/ReadMore'
 import {
   FRESH_TEXT, GUIDE_BASE, firstSentence, getGuideIngredient, getGuideIngredients, guideHref,
 } from '@/lib/kpantry/buyInfo'
@@ -52,6 +55,7 @@ export default async function IngredientGuideDetailPage({ params }: PageProps) {
   const data = await getGuideIngredient(slug)
   if (!data) notFound()
   const { info, recipes } = data
+  const articles = await getArticles(articlesForIngredient(info.slug).slice(0, 3))
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -166,6 +170,9 @@ export default async function IngredientGuideDetailPage({ params }: PageProps) {
               <MarketFinder placement="ingredient_page" />
             </div>
           )}
+
+          {/* 이 재료를 다루는 글 */}
+          <ReadMore articles={articles} style={SECTION} headingStyle={{ fontFamily: "'Playfair Display', serif", fontSize: SECTION_H.fontSize, color: 'var(--kp-buy-ink)' }} />
 
           {/* 9. 이 재료를 쓰는 레시피 */}
           {recipes.length > 0 && (

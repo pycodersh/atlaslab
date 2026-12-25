@@ -31,9 +31,11 @@ import { APP_MAX_WIDTH } from '@/lib/appLayout'
 interface Props {
   /** 서버(app/kpantry/en/recipes/[slug]/page.tsx)가 읽어 온 레시피 — 재료 전부, 조리 단계는 무료 레시피만(RLS) */
   initialRecipe: RecipePageData
+  /** 조리 단계 아래에 놓는 서버 렌더링 영역(관련 글 링크) */
+  children?: React.ReactNode
 }
 
-export default function RecipeDetailClient({ initialRecipe }: Props) {
+export default function RecipeDetailClient({ initialRecipe, children }: Props) {
   const router = useRouter()
   const slug = initialRecipe.slug
 
@@ -202,6 +204,8 @@ export default function RecipeDetailClient({ initialRecipe }: Props) {
         ) : (
           <p style={{ padding: '0 16px 20px', fontFamily: 'Inter, sans-serif', fontSize: 13, color: '#9E9E9E' }}>Loading steps…</p>
         )}
+
+        {children}
       </div>
 
       {/* 상세 화면은 이 액션 바가 하단을 차지한다 — 전역 BottomNav 는 두지 않는다(둘 다 bottom:0 고정이라 겹쳤다).
