@@ -18,6 +18,7 @@ import type { Metadata } from 'next'
 import { ORGANIZATION_JSON_LD, WEBSITE_JSON_LD, DEFAULT_OPEN_GRAPH, SITE_TITLE, SITE_DESC, SITE_URL } from '@/lib/seo/site'
 
 export const metadata: Metadata = {
+  alternates: { canonical: SITE_URL },
   openGraph: { ...DEFAULT_OPEN_GRAPH, title: SITE_TITLE, description: SITE_DESC, url: SITE_URL },
 }
 

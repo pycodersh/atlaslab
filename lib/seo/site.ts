@@ -46,6 +46,15 @@ export function ogImageForPost(
   return { url: thumb.src, alt: thumb.alt ?? title }
 }
 
+/**
+ * 글의 <title> — 뒤에 앱 이름만 짧게 붙인다('… | K-Patto'). 붙여서 60자를 넘으면 글 제목만 쓴다:
+ * 검색 결과는 60자 안팎에서 잘리고 사이트 이름은 따로 보여 주므로, 꼬리말이 제목 글자를 밀어내지 않게 한다.
+ */
+export function articleTitle(title: string, appLabel: string): string {
+  const full = `${title} | ${appLabel}`
+  return full.length <= 60 ? full : title
+}
+
 /** 글 상세의 빵부스러기 경로 — Home › Articles › 탭(Phrases · Basics · Explore Korea · Food · Life) › 글 */
 export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {

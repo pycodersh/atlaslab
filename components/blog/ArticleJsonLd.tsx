@@ -13,6 +13,7 @@ export function ArticleJsonLd({
   headline,
   description,
   datePublished,
+  dateModified,
   url,
   content,
   image,
@@ -21,6 +22,8 @@ export function ArticleJsonLd({
   headline: string
   description?: string | null
   datePublished: string
+  /** blog_posts.updated_at — 본문이 바뀐 적 없으면 null. 발행일보다 이르면 발행일을 쓴다 */
+  dateModified?: string | null
   url: string
   content?: string | null
   /** 공유 이미지와 같은 대표 이미지(상대 경로면 사이트 주소를 붙인다) */
@@ -29,13 +32,16 @@ export function ArticleJsonLd({
   group?: string | null
 }) {
   const abs = (u: string) => (u.startsWith('http') ? u : `${SITE_URL}${u}`)
+  const published = new Date(datePublished)
+  const modified = dateModified ? new Date(dateModified) : published
   const json = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline,
     ...(description ? { description } : {}),
     ...(image ? { image: [abs(image)] } : {}),
-    datePublished: new Date(datePublished).toISOString(),
+    datePublished: published.toISOString(),
+    dateModified: (modified > published ? modified : published).toISOString(),
     mainEntityOfPage: url,
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/apple-touch-icon.png` } },

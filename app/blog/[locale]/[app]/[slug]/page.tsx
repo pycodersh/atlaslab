@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+import { createPublicSupabase } from '@/lib/kpantry/publicSupabase'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import { rehypeHeadingIds } from '@/lib/blog/rehypeHeadingIds'
@@ -15,7 +15,7 @@ import { ItalkiBanner } from '@/components/blog/ItalkiBanner'
 import { SaveActions } from '@/components/SaveActions'
 import { BlogThumb } from '@/components/blog/BlogThumb'
 import { thumbnailForPost, cardThumbnailForPost } from '@/lib/blog/thumbnail'
-import { DEFAULT_OPEN_GRAPH, DEFAULT_TWITTER, ogImageForPost } from '@/lib/seo/site'
+import { DEFAULT_OPEN_GRAPH, DEFAULT_TWITTER, articleTitle, ogImageForPost } from '@/lib/seo/site'
 import { readMinutes } from '@/lib/blog/readTime'
 import { ArticleJsonLd } from '@/components/blog/ArticleJsonLd'
 import { ArticleStickyCta } from '@/components/blog/ArticleStickyCta'
@@ -52,10 +52,8 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.atlaslabstudios.co
 const SERIF = '"Playfair Display", Georgia, serif'
 const BODY  = '"DM Sans", "Inter", system-ui, sans-serif'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
-)
+// 응답을 캐시하지 않는 클라이언트 — 기본 fetch 는 Next 데이터 캐시에 남아, DB 를 고치고 새로 빌드해도 옛 본문이 구워진다(2026-12-25 실측)
+const supabase = createPublicSupabase()
 
 export async function generateStaticParams() {
   const { data } = await supabase
@@ -172,7 +170,7 @@ export async function generateMetadata({
   const hasCross = (crossPost?.length ?? 0) > 0
 
   return {
-    title: `${post.title} — ${info.blogLabel}`,
+    title: articleTitle(post.title, info.label),
     description: post.description,
     // openGraph · twitter 는 루트 값을 통째로 덮어쓰므로 사이트 이름 · 종류 · 이미지까지 전부 적는다
     openGraph: {
@@ -248,6 +246,7 @@ export default async function AppBlogPostPage({
         headline={post.title}
         description={post.description}
         datePublished={post.published_at}
+        dateModified={post.updated_at}
         url={`${BASE}/blog/${locale}/${app}/${slug}`}
         content={post.content}
         image={ogImageForPost(cardThumbnailForPost(post.slug, post.content, post.thumbnail), post.title).url}
