@@ -25,7 +25,7 @@ const CSS = `
 .kp-rko { font-size: 12px; line-height: 1.3; color: #78716C; }
 .kp-rdesc { font-size: 12px; line-height: 1.4; color: #57534E; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .kp-rmeta { font-size: 12px; color: #78716C; margin-top: 2px; }
-.kp-rfree { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #ECFDF3; color: #15803D; font-size: 11px; font-weight: 600; }
+.kp-rfree { position: absolute; top: 10px; left: 8px; padding: 4px 9px; border-radius: 999px; background: #ECFDF3; color: #15803D; font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; line-height: 16px; }
 .kp-rsave { position: absolute; top: 0; right: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; cursor: pointer; }
 .kp-rsave span { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: rgba(255,255,255,.94); }
 `
@@ -65,6 +65,7 @@ export default function RecipeGrid({ groups, showLocks, savedIds, onToggleSave, 
                         ? <img {...pantryImg(d.hero_image_url, 180)} alt="" loading={gi === 0 && i < 4 ? 'eager' : 'lazy'} />
                         : <UtensilsCrossed size={28} {...PLACEHOLDER_ICON} />}
                       {locked && <span className="kp-rlock"><Lock size={14} strokeWidth={2.25} color="#1C1917" aria-hidden="true" /></span>}
+                      {showLocks && !locked && <span className="kp-rfree">Free</span>}
                     </span>
                     <span className="kp-rbody">
                       <span className="kp-rname">{d.name_en}</span>
@@ -73,7 +74,6 @@ export default function RecipeGrid({ groups, showLocks, savedIds, onToggleSave, 
                       <span className="kp-rmeta">
                         {d.cooking_time_min != null && <><Clock {...META_ICON} />{d.cooking_time_min} min</>}
                         {DIFFICULTY_LABEL[d.difficulty ?? ''] && ` · ${DIFFICULTY_LABEL[d.difficulty ?? '']}`}
-                        {showLocks && !locked && <span className="kp-rfree">Free</span>}
                       </span>
                     </span>
                   </Link>
