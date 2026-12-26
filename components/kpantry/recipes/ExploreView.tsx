@@ -1,10 +1,9 @@
 'use client'
-import Link from 'next/link'
-import { Bookmark, Clock, Flame, Lock, UtensilsCrossed, X } from 'lucide-react'
-import { META_ICON, PLACEHOLDER_ICON } from '@/components/kpantry/ui/icon'
+import { Flame, Search, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import CategoryTabs from './CategoryTabs'
+import RecipeGrid from './RecipeGrid'
 import { getRecipes, toggleSaveRecipe } from '@/lib/kpantry/recipes'
 import { getSavedRecipeIds } from '@/lib/kpantry/saved'
 import { createClient } from '@/lib/kpantry/supabase'
@@ -12,16 +11,25 @@ import AuthModal from '@/components/kpantry/auth/AuthModal'
 import HomeLink from '@/components/kpantry/layout/HomeLink'
 import PageBanner from '@/components/kpantry/layout/PageBanner'
 import UnlockModal from '@/components/kpantry/paywall/UnlockModal'
-import { canOpenRecipe, FREE_RECIPE_SLUGS, RECIPE_LOCK_ENABLED, TOTAL_RECIPES } from '@/lib/kpantry/access'
+import { FREE_RECIPE_SLUGS, RECIPE_LOCK_ENABLED, TOTAL_RECIPES } from '@/lib/kpantry/access'
 import { useUnlocked } from '@/lib/kpantry/useUnlocked'
-import { pantryImg } from '@/lib/kpantry/image'
+import { FAMILIAR_COUNT, orderDishes, type Dish } from '@/lib/kpantry/dishes'
 
 type Sort = 'popular' | 'name'
+
+// 입력 글자는 16px — 그보다 작으면 아이폰이 누를 때 화면을 확대한다
+const SEARCH_CSS = `
+.kp-rsearch { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; background: #FFFFFF; border: 1px solid var(--kp-rule); border-radius: 12px; }
+.kp-rsearch:focus-within { border-color: #A8A29E; }
+.kp-rsearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-family: Inter, sans-serif; font-size: 16px; color: #1A1A1A; }
+.kp-rsearch input::placeholder { color: #78716C; font-size: 14px; }
+`
 
 /**
  * Recipes 탭 — 레시피 103개 카탈로그. 배너·인기·카테고리 카드·최근 추가 섹션은 홈·탭과 겹쳐서 없앴다.
  * 전체를 한 번 받아 두고 탭·정렬은 화면에서 거른다 — 탭을 눌러도 다시 불러오지 않아 바로 바뀐다.
- * 인기순은 is_popular 를 앞에 두고 그 안은 이름순(조회수 같은 숫자 컬럼이 없다).
+ * 인기순은 lib/kpantry/dishes 의 orderDishes(외국인에게 익숙한 순 → is_popular → 이름순).
+ * 옛 요리 고르기 화면(/kpantry/en/dishes)을 여기로 합쳤다 — 그 주소는 next.config 가 이리로 보낸다.
  *
  * URL: ?filter=popular — is_popular 레시피만(홈 'Popular Korean Dishes' 의 View all), 칩의 ✕ 로 해제.
  *      ?sort=name|popular — 처음 정렬.
@@ -32,7 +40,8 @@ export default function ExploreView() {
   const popularOnly = searchParams.get('filter') === 'popular'
   const [category, setCategory] = useState('all')
   const [sort, setSort] = useState<Sort>(searchParams.get('sort') === 'name' ? 'name' : 'popular')
-  const [recipes, setRecipes] = useState<any[]>([])
+  const [query, setQuery] = useState('')
+  const [recipes, setRecipes] = useState<Dish[]>([])
   const [loading, setLoading] = useState(true)
   const [userId, setUserId] = useState<string | null>(null)
   const [savedIds, setSavedIds] = useState<Set<string>>(new Set())
@@ -65,13 +74,18 @@ export default function ExploreView() {
   // 인기 필터가 켜져 있으면 탭 숫자(All)도 그 안에서 센다
   const base = useMemo(() => (popularOnly ? recipes.filter(r => r.is_popular) : recipes), [recipes, popularOnly])
 
+  const q = query.trim().toLowerCase()
   const list = useMemo(() => {
-    const rows = category === 'all' ? base : base.filter(r => r.category === category)
-    const byName = (a: any, b: any) => a.name_en.localeCompare(b.name_en)
-    return [...rows].sort(sort === 'name'
-      ? byName
-      : (a, b) => Number(!!b.is_popular) - Number(!!a.is_popular) || byName(a, b))
-  }, [base, category, sort])
+    const rows = base.filter(r =>
+      (category === 'all' || r.category === category)
+      && (!q || [r.name_en, r.name_ko, r.description].some(t => t?.toLowerCase().includes(q))))
+    return sort === 'name' ? rows.sort((a, b) => a.name_en.localeCompare(b.name_en)) : orderDishes(rows)
+  }, [base, category, sort, q])
+
+  // 아무것도 거르지 않은 인기순 첫 화면에서만 인기 요리와 나머지를 제목으로 나눈다
+  const groups = category === 'all' && sort === 'popular' && !q && !popularOnly
+    ? [{ title: 'Popular Korean dishes', items: list.slice(0, FAMILIAR_COUNT) }, { title: 'More recipes', items: list.slice(FAMILIAR_COUNT) }]
+    : [{ title: null, items: list }]
 
   const clearPopular = () => {
     const params = new URLSearchParams(searchParams.toString())
@@ -124,6 +138,15 @@ export default function ExploreView() {
             ? `${FREE_RECIPE_SLUGS.size} free recipes · unlock all ${TOTAL_RECIPES} with Lifetime Access`
             : 'Discover Korean recipes'}
         </p>
+      </div>
+
+      <div style={{ padding: '0 16px 4px' }}>
+        <style>{SEARCH_CSS}</style>
+        <label className="kp-rsearch">
+          <Search size={17} strokeWidth={2} color="#78716C" aria-hidden="true" />
+          <input type="search" placeholder="Search recipes, e.g. bulgogi" aria-label="Search recipes"
+            value={query} onChange={e => setQuery(e.target.value)} />
+        </label>
       </div>
 
       {/* 탭·개수·정렬은 위에 붙여 둔다 — 목록을 내려도 다른 카테고리로 바로 옮길 수 있다 */}
@@ -205,128 +228,18 @@ export default function ExploreView() {
         <p style={{ padding: '40px 20px', textAlign: 'center', fontFamily: 'Inter, sans-serif', color: '#9E9E9E' }}>
           Loading recipes...
         </p>
+      ) : list.length === 0 ? (
+        <p style={{ padding: '40px 20px', textAlign: 'center', fontFamily: 'Inter, sans-serif', fontSize: 14, color: '#6B6B6B' }}>
+          No recipes found. Try another name or category.
+        </p>
       ) : (
-        <ul style={{ listStyle: 'none', margin: 0, padding: '12px 16px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {list.map(r => {
-            const saved = savedIds.has(r.id)
-            const locked = showLocks && !canOpenRecipe(r.slug, false)
-            return (
-              <li key={r.id} style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 4,
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #F5F5F4',
-                borderRadius: 14,
-                boxShadow: '0 1px rgba(0,0,0,0.05)',
-              }}>
-                <Link
-                  href={`/kpantry/en/recipes/${r.slug}`}
-                  aria-label={locked ? `${r.name_en} — locked, unlock with Lifetime Access` : undefined}
-                  onClick={locked ? e => { e.preventDefault(); setUnlockFor(r.name_en) } : undefined}
-                  style={{
-                  flex: 1,
-                  minWidth: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                  padding: 10,
-                  textDecoration: 'none',
-                }}>
-                  <span style={{
-                    position: 'relative',
-                    width: 72,
-                    height: 72,
-                    flexShrink: 0,
-                    borderRadius: 12,
-                    overflow: 'hidden',
-                    backgroundColor: 'var(--kp-surface-muted)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}>
-                    {r.hero_image_url ? (
-                      <img {...pantryImg(r.hero_image_url, 72)} alt="" loading="lazy" width={72} height={72}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : (
-                      <UtensilsCrossed size={24} {...PLACEHOLDER_ICON} />
-                    )}
-                    {locked && (
-                      <span aria-hidden="true" style={{
-                        position: 'absolute', inset: 0,
-                        backgroundColor: 'rgba(28, 25, 23, 0.38)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      }}>
-                        <span style={{
-                          width: 28, height: 28, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.94)',
-                          display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        }}>
-                          <Lock size={14} strokeWidth={2.25} color="#1C1917" />
-                        </span>
-                      </span>
-                    )}
-                  </span>
-                  <span style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <span style={{
-                      fontFamily: 'Inter, sans-serif',
-                      fontSize: 14,
-                      fontWeight: 700,
-                      color: '#1C1917',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}>
-                      {r.name_en}
-                    </span>
-                    {r.name_ko && (
-                      <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, color: '#A8A29E' }}>
-                        {r.name_ko}
-                      </span>
-                    )}
-                    <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, color: '#78716C', marginTop: 2 }}>
-                      {r.cooking_time_min != null && <><Clock {...META_ICON} />{r.cooking_time_min} min</>}
-                      {r.calories != null && <span style={{ marginLeft: 10 }}><Flame {...META_ICON} />{r.calories} kcal</span>}
-                      {showLocks && !locked && (
-                        <span style={{
-                          marginLeft: 10, fontSize: 11, fontWeight: 600, color: '#15803D',
-                          backgroundColor: '#ECFDF3', borderRadius: 999, padding: '1px 7px',
-                        }}>
-                          Free
-                        </span>
-                      )}
-                    </span>
-                  </span>
-                </Link>
-                <button
-                  type="button"
-                  aria-pressed={saved}
-                  aria-label={saved ? `Remove ${r.name_en} from saved` : `Save ${r.name_en}`}
-                  onClick={() => handleToggleSave(r.id)}
-                  style={{
-                    width: 44,
-                    height: 44,
-                    marginRight: 6,
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: 'none',
-                    border: 'none',
-                    borderRadius: 12,
-                    cursor: 'pointer',
-                  }}
-                >
-                  <Bookmark
-                    size={20}
-                    strokeWidth={1.75}
-                    color={saved ? '#C8102E' : '#A8A29E'}
-                    fill={saved ? '#C8102E' : 'none'}
-                  />
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+        <RecipeGrid
+          groups={groups}
+          showLocks={showLocks}
+          savedIds={savedIds}
+          onToggleSave={handleToggleSave}
+          onLocked={setUnlockFor}
+        />
       )}
 
       {unlockFor && (

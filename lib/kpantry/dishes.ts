@@ -12,7 +12,7 @@ export interface Dish {
 }
 
 /**
- * 외국인에게 익숙한 순서 — 요리 고르기 화면(/kpantry/en/dishes) 맨 앞. 조회수 같은 숫자 컬럼이 없어 직접 정한다.
+ * 외국인에게 익숙한 순서 — 레시피 목록(/kpantry/en/recipes) 인기순의 맨 앞. 조회수 같은 숫자 컬럼이 없어 직접 정한다.
  * 슬러그가 DB 에서 사라지면 그 자리만 빠진다.
  */
 const FAMILIAR = [

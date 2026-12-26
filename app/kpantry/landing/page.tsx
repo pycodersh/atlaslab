@@ -235,13 +235,13 @@ export default function KPantryLandingPage() {
               </p>
               <ul className="lp-points">
                 <li>Pick from {INGREDIENTS} everyday ingredients, grouped by vegetables, meat &amp; seafood and more</li>
-                <li>See every recipe you can make, with cooking time and calories on each card</li>
+                <li>See every recipe you can make, with a photo and cooking time on each card</li>
                 <li>Browse by stews, rice, noodles and side dishes</li>
               </ul>
             </div>
             <Phones
               a="app-home" altA="K-Pantry home: 'I Have Ingredients' with the user's ingredients — kimchi, egg, rice, green onion, onion — and a Find Recipes button"
-              b="app-recipes" altB="K-Pantry recipes screen: category tabs and popular recipe cards with cooking time and calories"
+              b="app-recipes" altB="K-Pantry recipes screen: search box, category tabs and a photo grid with popular Korean dishes first"
             />
           </div>
 
@@ -282,7 +282,7 @@ export default function KPantryLandingPage() {
               <p className="lp-num">03 · Start from a craving</p>
               <h3>Pick the dish you want. Get the exact checklist.</h3>
               <p>
-                Already know what you&rsquo;re in the mood for? Choose it from the dish picker and K-Pantry gives you the precise
+                Already know what you&rsquo;re in the mood for? Choose it from the recipe grid and K-Pantry gives you the precise
                 ingredient list and a step-by-step cooking guide with photos.
               </p>
               <ul className="lp-points">
@@ -293,7 +293,7 @@ export default function KPantryLandingPage() {
             </div>
             <Phones
               a="app-want-to-cook" altA="K-Pantry 'I Want to Cook' card with Bulgogi selected and a View Recipe button"
-              b="app-dishes" altB="K-Pantry dish picker: search box, category tabs and a photo grid of popular Korean dishes"
+              b="app-dishes" altB="K-Pantry recipes screen with 'kimchi' typed in the search box and a photo grid of matching dishes"
             />
           </div>
 

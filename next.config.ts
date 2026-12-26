@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
       { source: '/tools/holiday-calendar', destination: '/tools/korea-holidays',       statusCode: 301 },
       { source: '/tools/size-units',       destination: '/tools/korea-size-converter', statusCode: 301 },
       { source: '/tools/world-time',       destination: '/tools/seoul-world-time',     statusCode: 301 },
+      // 2026-12-26 요리 고르기 화면을 레시피 목록으로 합쳤다
+      { source: '/kpantry/en/dishes',      destination: '/kpantry/en/recipes',         statusCode: 301 },
       // /kpatto/welcome → /kpatto (308 — 색인됐을 수 있으므로 permanent)
       {
         source:      '/kpatto/welcome',
