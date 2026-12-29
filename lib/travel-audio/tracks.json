@@ -1,0 +1,3880 @@
+[
+ {
+  "slug": "travel-01-airport",
+  "no": 1,
+  "title": "Airport & Arrival",
+  "short": "Airport",
+  "ko": "공항 · 입국",
+  "tracks": [
+   {
+    "slug": "travel-01-airport-dialogue-1",
+    "no": "01A",
+    "label": "SIM card and cash",
+    "src": "/audio/travel/01-airport-dialogue-1.mp3",
+    "duration": 24.6,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "안녕하세요. 무엇을 도와드릴까요?",
+      "roman": "Annyeonghaseyo. Mueoseul dowadeurilkkayo?",
+      "en": "Hello. How can I help you?",
+      "start": 0.3,
+      "end": 3.12
+     },
+     {
+      "who": "You",
+      "ko": "유심 *찾으러 왔어요*. 예약했어요.",
+      "roman": "Yusim chajeureo wasseoyo. Yeyakaesseoyo.",
+      "en": "I’m here to pick up a SIM card. I booked one.",
+      "start": 3.72,
+      "end": 5.91
+     },
+     {
+      "who": "Staff",
+      "ko": "여권하고 예약 번호 보여 주세요.",
+      "roman": "Yeogwonhago yeyak beonho boyeo juseyo.",
+      "en": "Your passport and booking number, please.",
+      "start": 6.51,
+      "end": 8.55
+     },
+     {
+      "who": "You",
+      "ko": "여기 있어요. 지금 바로 쓸 수 있어요?",
+      "roman": "Yeogi isseoyo. Jigeum baro sseul su isseoyo?",
+      "en": "Here you go. Can I use it right away?",
+      "start": 9.15,
+      "end": 11.44
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 개통됐어요. 휴대폰을 껐다 켜 주세요.",
+      "roman": "Ne, gaetongdwaesseoyo. Hyudaeponeul kkeotda kyeo juseyo.",
+      "en": "Yes, it’s active. Please restart your phone.",
+      "start": 12.04,
+      "end": 15.4
+     },
+     {
+      "who": "You",
+      "ko": "아, 잘 돼요. 환전소는 *어디예요?*",
+      "roman": "A, jal dwaeyo. Hwanjeonsoneun eodiyeyo?",
+      "en": "Oh, it works. Where’s the currency exchange?",
+      "start": 16.0,
+      "end": 18.56
+     },
+     {
+      "who": "Staff",
+      "ko": "1층 3번 출구 옆에 있어요.",
+      "roman": "Il cheung sam beon chulgu yeope isseoyo.",
+      "en": "It’s on the first floor, next to Exit 3.",
+      "start": 19.16,
+      "end": 21.67
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 수고하세요!",
+      "roman": "Gamsahamnida. Sugohaseyo!",
+      "en": "Thank you. Have a good day!",
+      "start": 22.27,
+      "end": 24.28
+     }
+    ]
+   },
+   {
+    "slug": "travel-01-airport-dialogue-2",
+    "no": "01B",
+    "label": "Train or bus to Seoul",
+    "src": "/audio/travel/01-airport-dialogue-2.mp3",
+    "duration": 22.2,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "서울역 *가는 표* 한 장 *주세요*.",
+      "roman": "Seoul-yeok ganeun pyo han jang juseyo.",
+      "en": "One ticket to Seoul Station, please.",
+      "start": 0.3,
+      "end": 2.46
+     },
+     {
+      "who": "Staff",
+      "ko": "직통열차요, 일반열차요?",
+      "roman": "Jiktongnyeolchayo, ilbannyeolchayo?",
+      "en": "The express train or the all-stop train?",
+      "start": 3.06,
+      "end": 5.56
+     },
+     {
+      "who": "You",
+      "ko": "직통열차로 할게요. 어디서 타요?",
+      "roman": "Jiktongnyeolcharo halgeyo. Eodiseo tayo?",
+      "en": "The express, please. Where do I board?",
+      "start": 6.16,
+      "end": 8.58
+     },
+     {
+      "who": "Staff",
+      "ko": "지하 1층에서 타시면 돼요.",
+      "roman": "Jiha il cheungeseo tasimyeon dwaeyo.",
+      "en": "You can board on basement level 1.",
+      "start": 9.18,
+      "end": 10.69
+     },
+     {
+      "who": "You",
+      "ko": "명동 가는 버스는 어디서 타요?",
+      "roman": "Myeongdong ganeun beoseuneun eodiseo tayo?",
+      "en": "And where do I catch the bus to Myeongdong?",
+      "start": 11.29,
+      "end": 13.18
+     },
+     {
+      "who": "Staff",
+      "ko": "리무진 버스는 6번 승강장이에요.",
+      "roman": "Rimujin beoseuneun yuk beon seunggangjangieyo.",
+      "en": "The limousine bus leaves from platform 6.",
+      "start": 13.78,
+      "end": 16.9
+     },
+     {
+      "who": "You",
+      "ko": "버스표는 어디서 사요?",
+      "roman": "Beoseupyoneun eodiseo sayo?",
+      "en": "Where do I buy a bus ticket?",
+      "start": 17.5,
+      "end": 18.86
+     },
+     {
+      "who": "Staff",
+      "ko": "저쪽 매표소나 기계에서 사세요.",
+      "roman": "Jeojjok maepyosona gigyeeseo saseyo.",
+      "en": "At the ticket office or the machine over there.",
+      "start": 19.46,
+      "end": 21.93
+     }
+    ]
+   },
+   {
+    "slug": "travel-01-airport-slow",
+    "no": "01C",
+    "label": "Slow: repeat your lines",
+    "src": "/audio/travel/01-airport-slow.mp3",
+    "duration": 82.0,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "유심 *찾으러 왔어요*. 예약했어요.",
+      "roman": "Yusim chajeureo wasseoyo. Yeyakaesseoyo.",
+      "en": "I’m here to pick up a SIM card. I booked one.",
+      "start": 0.3,
+      "end": 10.14
+     },
+     {
+      "who": "You",
+      "ko": "여기 있어요. 지금 바로 쓸 수 있어요?",
+      "roman": "Yeogi isseoyo. Jigeum baro sseul su isseoyo?",
+      "en": "Here you go. Can I use it right away?",
+      "start": 13.14,
+      "end": 20.32
+     },
+     {
+      "who": "You",
+      "ko": "아, 잘 돼요. 환전소는 *어디예요?*",
+      "roman": "A, jal dwaeyo. Hwanjeonsoneun eodiyeyo?",
+      "en": "Oh, it works. Where’s the currency exchange?",
+      "start": 23.32,
+      "end": 30.92
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 수고하세요!",
+      "roman": "Gamsahamnida. Sugohaseyo!",
+      "en": "Thank you. Have a good day!",
+      "start": 33.92,
+      "end": 40.24
+     },
+     {
+      "who": "You",
+      "ko": "서울역 *가는 표* 한 장 *주세요*.",
+      "roman": "Seoul-yeok ganeun pyo han jang juseyo.",
+      "en": "One ticket to Seoul Station, please.",
+      "start": 43.24,
+      "end": 49.94
+     },
+     {
+      "who": "You",
+      "ko": "직통열차로 할게요. 어디서 타요?",
+      "roman": "Jiktongnyeolcharo halgeyo. Eodiseo tayo?",
+      "en": "The express, please. Where do I board?",
+      "start": 52.94,
+      "end": 61.17
+     },
+     {
+      "who": "You",
+      "ko": "명동 가는 버스는 어디서 타요?",
+      "roman": "Myeongdong ganeun beoseuneun eodiseo tayo?",
+      "en": "And where do I catch the bus to Myeongdong?",
+      "start": 64.17,
+      "end": 71.25
+     },
+     {
+      "who": "You",
+      "ko": "버스표는 어디서 사요?",
+      "roman": "Beoseupyoneun eodiseo sayo?",
+      "en": "Where do I buy a bus ticket?",
+      "start": 74.25,
+      "end": 81.73
+     }
+    ]
+   },
+   {
+    "slug": "travel-01-airport-patterns",
+    "no": "01D",
+    "label": "Key patterns",
+    "src": "/audio/travel/01-airport-patterns.mp3",
+    "duration": 75.2,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "포켓 와이파이 *찾으러 왔어요*.",
+      "roman": "Poket waipai chajeureo wasseoyo.",
+      "en": "I’m here to pick up a pocket Wi-Fi.",
+      "start": 0.3,
+      "end": 2.55,
+      "group": "~ 찾으러 왔어요|I’m here to pick up ~."
+     },
+     {
+      "who": "You",
+      "ko": "유심 찾으러 왔어요.",
+      "roman": "",
+      "en": "a SIM card",
+      "start": 4.55,
+      "end": 6.07
+     },
+     {
+      "who": "You",
+      "ko": "포켓 와이파이 찾으러 왔어요.",
+      "roman": "",
+      "en": "pocket Wi-Fi",
+      "start": 8.07,
+      "end": 10.32
+     },
+     {
+      "who": "You",
+      "ko": "교통카드 찾으러 왔어요.",
+      "roman": "",
+      "en": "a transit card",
+      "start": 12.32,
+      "end": 14.04
+     },
+     {
+      "who": "You",
+      "ko": "예약한 표 찾으러 왔어요.",
+      "roman": "",
+      "en": "a booked ticket",
+      "start": 16.04,
+      "end": 18.45
+     },
+     {
+      "who": "You",
+      "ko": "짐 찾으러 왔어요.",
+      "roman": "",
+      "en": "my luggage",
+      "start": 20.45,
+      "end": 21.69
+     },
+     {
+      "who": "You",
+      "ko": "택배 찾으러 왔어요.",
+      "roman": "",
+      "en": "a parcel",
+      "start": 23.69,
+      "end": 25.25
+     },
+     {
+      "who": "You",
+      "ko": "안내 데스크가 *어디예요?*",
+      "roman": "Annae deseukeuga eodiyeyo?",
+      "en": "Where is the information desk?",
+      "start": 27.25,
+      "end": 28.53,
+      "group": "~ 어디예요?|Where is ~?"
+     },
+     {
+      "who": "You",
+      "ko": "환전소 어디예요?",
+      "roman": "",
+      "en": "currency exchange",
+      "start": 30.53,
+      "end": 31.79
+     },
+     {
+      "who": "You",
+      "ko": "화장실 어디예요?",
+      "roman": "",
+      "en": "the restroom",
+      "start": 33.79,
+      "end": 34.84
+     },
+     {
+      "who": "You",
+      "ko": "안내 데스크 어디예요?",
+      "roman": "",
+      "en": "the info desk",
+      "start": 36.84,
+      "end": 38.15
+     },
+     {
+      "who": "You",
+      "ko": "엘리베이터 어디예요?",
+      "roman": "",
+      "en": "the elevator",
+      "start": 40.15,
+      "end": 42.15
+     },
+     {
+      "who": "You",
+      "ko": "버스 타는 곳 어디예요?",
+      "roman": "",
+      "en": "the bus stop",
+      "start": 44.15,
+      "end": 45.58
+     },
+     {
+      "who": "You",
+      "ko": "공항철도 어디예요?",
+      "roman": "",
+      "en": "the airport train",
+      "start": 47.58,
+      "end": 48.72
+     },
+     {
+      "who": "You",
+      "ko": "부산 *가는 표* 두 장 *주세요*.",
+      "roman": "Busan ganeun pyo du jang juseyo.",
+      "en": "Two tickets to Busan, please.",
+      "start": 50.72,
+      "end": 52.83,
+      "group": "~ 가는 표 주세요|A ticket to ~, please."
+     },
+     {
+      "who": "You",
+      "ko": "서울역 가는 표 주세요.",
+      "roman": "",
+      "en": "Seoul Station",
+      "start": 54.83,
+      "end": 56.26
+     },
+     {
+      "who": "You",
+      "ko": "홍대입구 가는 표 주세요.",
+      "roman": "",
+      "en": "Hongdae",
+      "start": 58.26,
+      "end": 59.68
+     },
+     {
+      "who": "You",
+      "ko": "명동 가는 표 주세요.",
+      "roman": "",
+      "en": "Myeongdong",
+      "start": 61.68,
+      "end": 63.08
+     },
+     {
+      "who": "You",
+      "ko": "강남 가는 표 주세요.",
+      "roman": "",
+      "en": "Gangnam",
+      "start": 65.08,
+      "end": 66.78
+     },
+     {
+      "who": "You",
+      "ko": "부산 가는 표 주세요.",
+      "roman": "",
+      "en": "Busan",
+      "start": 68.78,
+      "end": 70.07
+     },
+     {
+      "who": "You",
+      "ko": "인천공항 가는 표 주세요.",
+      "roman": "",
+      "en": "Incheon Airport",
+      "start": 72.07,
+      "end": 74.94
+     }
+    ]
+   },
+   {
+    "slug": "travel-01-airport-hear",
+    "no": "01E",
+    "label": "You may also hear",
+    "src": "/audio/travel/01-airport-hear.mp3",
+    "duration": 13.2,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "입국 목적이 뭐예요?",
+      "roman": "Ipguk mokjeogi mwoyeyo?",
+      "en": "What’s the purpose of your visit?",
+      "start": 0.3,
+      "end": 1.48
+     },
+     {
+      "who": "You",
+      "ko": "관광이에요.",
+      "roman": "Gwangwangieyo.",
+      "en": "Sightseeing.",
+      "start": 2.08,
+      "end": 3.14
+     },
+     {
+      "who": "Staff",
+      "ko": "며칠 계실 거예요?",
+      "roman": "Myeochil gyesil geoyeyo?",
+      "en": "How long are you staying?",
+      "start": 5.14,
+      "end": 6.25
+     },
+     {
+      "who": "You",
+      "ko": "일주일이요.",
+      "roman": "Iljuiriyo.",
+      "en": "One week.",
+      "start": 6.85,
+      "end": 7.72
+     },
+     {
+      "who": "Staff",
+      "ko": "짐은 몇 개세요?",
+      "roman": "Jimeun myeot gaeseyo?",
+      "en": "How many bags do you have?",
+      "start": 9.72,
+      "end": 11.53
+     },
+     {
+      "who": "You",
+      "ko": "두 개예요.",
+      "roman": "Du gaeyeyo.",
+      "en": "Two.",
+      "start": 12.13,
+      "end": 12.87
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "travel-02-cafe",
+  "no": 2,
+  "title": "Café & Bakery",
+  "short": "Café",
+  "ko": "카페 · 베이커리",
+  "tracks": [
+   {
+    "slug": "travel-02-cafe-dialogue-1",
+    "no": "02A",
+    "label": "At the counter",
+    "src": "/audio/travel/02-cafe-dialogue-1.mp3",
+    "duration": 19.9,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "어서 오세요. 주문하시겠어요?",
+      "roman": "Eoseo oseyo. Jumunhasigesseoyo?",
+      "en": "Welcome. Are you ready to order?",
+      "start": 0.3,
+      "end": 2.7
+     },
+     {
+      "who": "You",
+      "ko": "아이스 아메리카노 한 잔 *주세요*.",
+      "roman": "Aiseu amerikano han jan juseyo.",
+      "en": "One iced Americano, please.",
+      "start": 3.3,
+      "end": 5.31
+     },
+     {
+      "who": "Staff",
+      "ko": "드시고 가세요, 가져가세요?",
+      "roman": "Deusigo gaseyo, gajyeogaseyo?",
+      "en": "For here or to go?",
+      "start": 5.91,
+      "end": 7.9
+     },
+     {
+      "who": "You",
+      "ko": "먹고 갈게요. 얼음은 조금만 넣어 주세요.",
+      "roman": "Meokgo galgeyo. Eoreumeun jogeumman neoeo juseyo.",
+      "en": "For here. Just a little ice, please.",
+      "start": 8.5,
+      "end": 10.82
+     },
+     {
+      "who": "Staff",
+      "ko": "시럽 넣어 드릴까요?",
+      "roman": "Sireop neoeo deurilkkayo?",
+      "en": "Would you like syrup?",
+      "start": 11.42,
+      "end": 12.63
+     },
+     {
+      "who": "You",
+      "ko": "아니요, 시럽은 *빼 주세요*. 이 빵도 하나 주세요.",
+      "roman": "Aniyo, sireobeun ppae juseyo. I ppangdo hana juseyo.",
+      "en": "No syrup, please. And one of these pastries, too.",
+      "start": 13.23,
+      "end": 16.09
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 7,500원입니다.",
+      "roman": "Ne, chilcheonobaek wonimnida.",
+      "en": "Sure. That’s 7,500 won.",
+      "start": 16.69,
+      "end": 18.19
+     },
+     {
+      "who": "You",
+      "ko": "카드*로 할게요*.",
+      "roman": "Kadeuro halgeyo.",
+      "en": "I’ll pay by card.",
+      "start": 18.79,
+      "end": 19.57
+     }
+    ]
+   },
+   {
+    "slug": "travel-02-cafe-dialogue-2",
+    "no": "02B",
+    "label": "Buzzer, receipt, restroom",
+    "src": "/audio/travel/02-cafe-dialogue-2.mp3",
+    "duration": 20.1,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "영수증 드릴까요?",
+      "roman": "Yeongsujeung deurilkkayo?",
+      "en": "Would you like your receipt?",
+      "start": 0.3,
+      "end": 1.51
+     },
+     {
+      "who": "You",
+      "ko": "네, *주세요*.",
+      "roman": "Ne, juseyo.",
+      "en": "Yes, please.",
+      "start": 2.11,
+      "end": 3.33
+     },
+     {
+      "who": "Staff",
+      "ko": "진동벨 울리면 찾으러 오세요.",
+      "roman": "Jindongbel ullimyeon chajeureo oseyo.",
+      "en": "Come pick it up when the buzzer goes off.",
+      "start": 3.93,
+      "end": 5.86
+     },
+     {
+      "who": "You",
+      "ko": "네, 감사합니다. 화장실은 어디예요?",
+      "roman": "Ne, gamsahamnida. Hwajangsireun eodiyeyo?",
+      "en": "Okay, thank you. Where’s the restroom?",
+      "start": 6.46,
+      "end": 8.68
+     },
+     {
+      "who": "Staff",
+      "ko": "나가서 왼쪽에 있어요.",
+      "roman": "Nagaseo oenjjoge isseoyo.",
+      "en": "Go out, and it’s on the left.",
+      "start": 9.28,
+      "end": 11.62
+     },
+     {
+      "who": "You",
+      "ko": "비밀번호가 뭐예요?",
+      "roman": "Bimilbeonhoga mwoyeyo?",
+      "en": "What’s the door code?",
+      "start": 12.22,
+      "end": 13.8
+     },
+     {
+      "who": "Staff",
+      "ko": "영수증 아래에 적혀 있어요.",
+      "roman": "Yeongsujeung araee jeokyeo isseoyo.",
+      "en": "It’s at the bottom of your receipt.",
+      "start": 14.4,
+      "end": 16.22
+     },
+     {
+      "who": "You",
+      "ko": "아, 여기 있네요. 감사합니다!",
+      "roman": "A, yeogi inneyo. Gamsahamnida!",
+      "en": "Oh, here it is. Thank you!",
+      "start": 16.82,
+      "end": 19.76
+     }
+    ]
+   },
+   {
+    "slug": "travel-02-cafe-slow",
+    "no": "02C",
+    "label": "Slow: repeat your lines",
+    "src": "/audio/travel/02-cafe-slow.mp3",
+    "duration": 80.6,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "아이스 아메리카노 한 잔 *주세요*.",
+      "roman": "Aiseu amerikano han jan juseyo.",
+      "en": "One iced Americano, please.",
+      "start": 0.3,
+      "end": 7.52
+     },
+     {
+      "who": "You",
+      "ko": "먹고 갈게요. 얼음은 조금만 넣어 주세요.",
+      "roman": "Meokgo galgeyo. Eoreumeun jogeumman neoeo juseyo.",
+      "en": "For here. Just a little ice, please.",
+      "start": 10.52,
+      "end": 19.66
+     },
+     {
+      "who": "You",
+      "ko": "아니요, 시럽은 *빼 주세요*. 이 빵도 하나 주세요.",
+      "roman": "Aniyo, sireobeun ppae juseyo. I ppangdo hana juseyo.",
+      "en": "No syrup, please. And one of these pastries, too.",
+      "start": 22.66,
+      "end": 31.92
+     },
+     {
+      "who": "You",
+      "ko": "카드*로 할게요*.",
+      "roman": "Kadeuro halgeyo.",
+      "en": "I’ll pay by card.",
+      "start": 34.92,
+      "end": 39.91
+     },
+     {
+      "who": "You",
+      "ko": "네, *주세요*.",
+      "roman": "Ne, juseyo.",
+      "en": "Yes, please.",
+      "start": 42.91,
+      "end": 49.45
+     },
+     {
+      "who": "You",
+      "ko": "네, 감사합니다. 화장실은 어디예요?",
+      "roman": "Ne, gamsahamnida. Hwajangsireun eodiyeyo?",
+      "en": "Okay, thank you. Where’s the restroom?",
+      "start": 52.45,
+      "end": 60.63
+     },
+     {
+      "who": "You",
+      "ko": "비밀번호가 뭐예요?",
+      "roman": "Bimilbeonhoga mwoyeyo?",
+      "en": "What’s the door code?",
+      "start": 63.63,
+      "end": 69.31
+     },
+     {
+      "who": "You",
+      "ko": "아, 여기 있네요. 감사합니다!",
+      "roman": "A, yeogi inneyo. Gamsahamnida!",
+      "en": "Oh, here it is. Thank you!",
+      "start": 72.31,
+      "end": 80.33
+     }
+    ]
+   },
+   {
+    "slug": "travel-02-cafe-patterns",
+    "no": "02D",
+    "label": "Key patterns",
+    "src": "/audio/travel/02-cafe-patterns.mp3",
+    "duration": 67.6,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "빨대 하나 *주세요*.",
+      "roman": "Ppaldae hana juseyo.",
+      "en": "One straw, please.",
+      "start": 0.3,
+      "end": 1.61,
+      "group": "~ 주세요|~, please."
+     },
+     {
+      "who": "You",
+      "ko": "물 주세요.",
+      "roman": "",
+      "en": "water",
+      "start": 3.61,
+      "end": 4.52
+     },
+     {
+      "who": "You",
+      "ko": "빨대 주세요.",
+      "roman": "",
+      "en": "a straw",
+      "start": 6.52,
+      "end": 7.22
+     },
+     {
+      "who": "You",
+      "ko": "영수증 주세요.",
+      "roman": "",
+      "en": "the receipt",
+      "start": 9.22,
+      "end": 10.28
+     },
+     {
+      "who": "You",
+      "ko": "냅킨 주세요.",
+      "roman": "",
+      "en": "napkins",
+      "start": 12.28,
+      "end": 14.09
+     },
+     {
+      "who": "You",
+      "ko": "포크 주세요.",
+      "roman": "",
+      "en": "a fork",
+      "start": 16.09,
+      "end": 17.41
+     },
+     {
+      "who": "You",
+      "ko": "뜨거운 물 주세요.",
+      "roman": "",
+      "en": "hot water",
+      "start": 19.41,
+      "end": 20.53
+     },
+     {
+      "who": "You",
+      "ko": "휘핑크림은 *빼 주세요*.",
+      "roman": "Hwipingkeurimeun ppae juseyo.",
+      "en": "No whipped cream, please.",
+      "start": 22.53,
+      "end": 24.47,
+      "group": "~ 빼 주세요|Leave out the ~, please."
+     },
+     {
+      "who": "You",
+      "ko": "시럽 빼 주세요.",
+      "roman": "",
+      "en": "syrup",
+      "start": 26.47,
+      "end": 28.16
+     },
+     {
+      "who": "You",
+      "ko": "얼음 빼 주세요.",
+      "roman": "",
+      "en": "ice",
+      "start": 30.16,
+      "end": 31.75
+     },
+     {
+      "who": "You",
+      "ko": "휘핑크림 빼 주세요.",
+      "roman": "",
+      "en": "whipped cream",
+      "start": 33.75,
+      "end": 35.03
+     },
+     {
+      "who": "You",
+      "ko": "설탕 빼 주세요.",
+      "roman": "",
+      "en": "sugar",
+      "start": 37.03,
+      "end": 38.94
+     },
+     {
+      "who": "You",
+      "ko": "시나몬 빼 주세요.",
+      "roman": "",
+      "en": "cinnamon",
+      "start": 40.94,
+      "end": 42.11
+     },
+     {
+      "who": "You",
+      "ko": "샷 하나 빼 주세요.",
+      "roman": "",
+      "en": "one shot",
+      "start": 44.11,
+      "end": 45.6
+     },
+     {
+      "who": "You",
+      "ko": "이걸*로 할게요*.",
+      "roman": "Igeollo halgeyo.",
+      "en": "I’ll take this one.",
+      "start": 47.6,
+      "end": 48.45,
+      "group": "~(으)로 할게요|I’ll go with ~."
+     },
+     {
+      "who": "You",
+      "ko": "카드로 할게요.",
+      "roman": "",
+      "en": "card",
+      "start": 50.45,
+      "end": 51.24
+     },
+     {
+      "who": "You",
+      "ko": "아이스로 할게요.",
+      "roman": "",
+      "en": "iced",
+      "start": 53.24,
+      "end": 54.11
+     },
+     {
+      "who": "You",
+      "ko": "라지로 할게요.",
+      "roman": "",
+      "en": "large",
+      "start": 56.11,
+      "end": 57.1
+     },
+     {
+      "who": "You",
+      "ko": "디카페인으로 할게요.",
+      "roman": "",
+      "en": "decaf",
+      "start": 59.1,
+      "end": 60.24
+     },
+     {
+      "who": "You",
+      "ko": "오트밀크로 할게요.",
+      "roman": "",
+      "en": "oat milk",
+      "start": 62.24,
+      "end": 63.46
+     },
+     {
+      "who": "You",
+      "ko": "현금으로 할게요.",
+      "roman": "",
+      "en": "cash",
+      "start": 65.46,
+      "end": 67.32
+     }
+    ]
+   },
+   {
+    "slug": "travel-02-cafe-hear",
+    "no": "02E",
+    "label": "You may also hear",
+    "src": "/audio/travel/02-cafe-hear.mp3",
+    "duration": 15.4,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "따뜻한 걸로 드릴까요?",
+      "roman": "Ttatteutan geollo deurilkkayo?",
+      "en": "Would you like it hot?",
+      "start": 0.3,
+      "end": 2.0
+     },
+     {
+      "who": "You",
+      "ko": "아이스로 주세요.",
+      "roman": "Aiseuro juseyo.",
+      "en": "Iced, please.",
+      "start": 2.6,
+      "end": 4.24
+     },
+     {
+      "who": "Staff",
+      "ko": "사이즈는 어떻게 해 드릴까요?",
+      "roman": "Saijeuneun eotteoke hae deurilkkayo?",
+      "en": "What size would you like?",
+      "start": 6.24,
+      "end": 7.9
+     },
+     {
+      "who": "You",
+      "ko": "작은 걸로 주세요.",
+      "roman": "Jageun geollo juseyo.",
+      "en": "A small, please.",
+      "start": 8.5,
+      "end": 9.66
+     },
+     {
+      "who": "Staff",
+      "ko": "빵 데워 드릴까요?",
+      "roman": "Ppang dewo deurilkkayo?",
+      "en": "Shall I warm up the bread?",
+      "start": 11.66,
+      "end": 13.32
+     },
+     {
+      "who": "You",
+      "ko": "네, 데워 주세요.",
+      "roman": "Ne, dewo juseyo.",
+      "en": "Yes, please.",
+      "start": 13.92,
+      "end": 15.15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "travel-03-restaurant",
+  "no": 3,
+  "title": "Korean Restaurant",
+  "short": "Restaurant",
+  "ko": "식당",
+  "tracks": [
+   {
+    "slug": "travel-03-restaurant-dialogue-1",
+    "no": "03A",
+    "label": "Sitting down and ordering",
+    "src": "/audio/travel/03-restaurant-dialogue-1.mp3",
+    "duration": 18.4,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "어서 오세요. 몇 분이세요?",
+      "roman": "Eoseo oseyo. Myeot buniseyo?",
+      "en": "Welcome. How many people?",
+      "start": 0.3,
+      "end": 2.46
+     },
+     {
+      "who": "You",
+      "ko": "두 명이에요.",
+      "roman": "Du myeongieyo.",
+      "en": "Two.",
+      "start": 3.06,
+      "end": 3.94
+     },
+     {
+      "who": "Staff",
+      "ko": "편한 자리에 앉으세요.",
+      "roman": "Pyeonhan jarie anjeuseyo.",
+      "en": "Sit wherever you like.",
+      "start": 4.54,
+      "end": 6.15
+     },
+     {
+      "who": "You",
+      "ko": "저기요, 주문할게요!",
+      "roman": "Jeogiyo, jumunhalgeyo!",
+      "en": "Excuse me, we’re ready to order!",
+      "start": 6.75,
+      "end": 7.89
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 뭐 드릴까요?",
+      "roman": "Ne, mwo deurilkkayo?",
+      "en": "Yes, what can I get you?",
+      "start": 8.49,
+      "end": 9.76
+     },
+     {
+      "who": "You",
+      "ko": "순두부찌개 하나, 비빔밥 하나 주세요.",
+      "roman": "Sundubujjigae hana, bibimbap hana juseyo.",
+      "en": "One soft tofu stew and one bibimbap, please.",
+      "start": 10.36,
+      "end": 12.99
+     },
+     {
+      "who": "Staff",
+      "ko": "찌개는 좀 매운데 괜찮으세요?",
+      "roman": "Jjigaeneun jom maeunde gwaenchaneuseyo?",
+      "en": "The stew is a bit spicy. Is that okay?",
+      "start": 13.59,
+      "end": 15.82
+     },
+     {
+      "who": "You",
+      "ko": "덜 맵*게 해 주세요*.",
+      "roman": "Deol maepge hae juseyo.",
+      "en": "Please make it less spicy.",
+      "start": 16.42,
+      "end": 18.08
+     }
+    ]
+   },
+   {
+    "slug": "travel-03-restaurant-dialogue-2",
+    "no": "03B",
+    "label": "Refills and the bill",
+    "src": "/audio/travel/03-restaurant-dialogue-2.mp3",
+    "duration": 18.6,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "저기요, 반찬 *좀 더 주세요*.",
+      "roman": "Jeogiyo, banchan jom deo juseyo.",
+      "en": "Excuse me, more side dishes, please.",
+      "start": 0.3,
+      "end": 1.58
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 금방 갖다 드릴게요.",
+      "roman": "Ne, geumbang gatda deurilgeyo.",
+      "en": "Sure, I’ll bring them right over.",
+      "start": 2.18,
+      "end": 4.01
+     },
+     {
+      "who": "You",
+      "ko": "물은 어디 있어요?",
+      "roman": "Mureun eodi isseoyo?",
+      "en": "Where is the water?",
+      "start": 4.61,
+      "end": 5.69
+     },
+     {
+      "who": "Staff",
+      "ko": "물은 셀프예요. 저쪽에 있어요.",
+      "roman": "Mureun selpeuyeyo. Jeojjoge isseoyo.",
+      "en": "Water is self-serve. It’s over there.",
+      "start": 6.29,
+      "end": 8.3
+     },
+     {
+      "who": "You",
+      "ko": "잘 먹었습니다. 계산할게요.",
+      "roman": "Jal meogeotseumnida. Gyesanhalgeyo.",
+      "en": "That was a great meal. We’d like to pay.",
+      "start": 8.9,
+      "end": 10.99
+     },
+     {
+      "who": "Staff",
+      "ko": "같이 계산해 드릴까요?",
+      "roman": "Gachi gyesanhae deurilkkayo?",
+      "en": "All on one bill?",
+      "start": 11.59,
+      "end": 13.24
+     },
+     {
+      "who": "You",
+      "ko": "네, 같이 할게요. 카드 *돼요?*",
+      "roman": "Ne, gachi halgeyo. Kadeu dwaeyo?",
+      "en": "Yes, together. Do you take cards?",
+      "start": 13.84,
+      "end": 15.52
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 됩니다. 22,000원입니다.",
+      "roman": "Ne, doemnida. Imanicheon wonimnida.",
+      "en": "Yes, we do. That’s 22,000 won.",
+      "start": 16.12,
+      "end": 18.3
+     }
+    ]
+   },
+   {
+    "slug": "travel-03-restaurant-slow",
+    "no": "03C",
+    "label": "Slow: repeat your lines",
+    "src": "/audio/travel/03-restaurant-slow.mp3",
+    "duration": 76.0,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "두 명이에요.",
+      "roman": "Du myeongieyo.",
+      "en": "Two.",
+      "start": 0.3,
+      "end": 5.28
+     },
+     {
+      "who": "You",
+      "ko": "저기요, 주문할게요!",
+      "roman": "Jeogiyo, jumunhalgeyo!",
+      "en": "Excuse me, we’re ready to order!",
+      "start": 8.28,
+      "end": 14.58
+     },
+     {
+      "who": "You",
+      "ko": "순두부찌개 하나, 비빔밥 하나 주세요.",
+      "roman": "Sundubujjigae hana, bibimbap hana juseyo.",
+      "en": "One soft tofu stew and one bibimbap, please.",
+      "start": 17.58,
+      "end": 27.02
+     },
+     {
+      "who": "You",
+      "ko": "덜 맵*게 해 주세요*.",
+      "roman": "Deol maepge hae juseyo.",
+      "en": "Please make it less spicy.",
+      "start": 30.02,
+      "end": 35.34
+     },
+     {
+      "who": "You",
+      "ko": "저기요, 반찬 *좀 더 주세요*.",
+      "roman": "Jeogiyo, banchan jom deo juseyo.",
+      "en": "Excuse me, more side dishes, please.",
+      "start": 38.34,
+      "end": 46.06
+     },
+     {
+      "who": "You",
+      "ko": "물은 어디 있어요?",
+      "roman": "Mureun eodi isseoyo?",
+      "en": "Where is the water?",
+      "start": 49.06,
+      "end": 54.18
+     },
+     {
+      "who": "You",
+      "ko": "잘 먹었습니다. 계산할게요.",
+      "roman": "Jal meogeotseumnida. Gyesanhalgeyo.",
+      "en": "That was a great meal. We’d like to pay.",
+      "start": 57.18,
+      "end": 65.48
+     },
+     {
+      "who": "You",
+      "ko": "네, 같이 할게요. 카드 *돼요?*",
+      "roman": "Ne, gachi halgeyo. Kadeu dwaeyo?",
+      "en": "Yes, together. Do you take cards?",
+      "start": 68.48,
+      "end": 75.68
+     }
+    ]
+   },
+   {
+    "slug": "travel-03-restaurant-patterns",
+    "no": "03D",
+    "label": "Key patterns",
+    "src": "/audio/travel/03-restaurant-patterns.mp3",
+    "duration": 68.8,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "김치 *좀 더 주세요*.",
+      "roman": "Gimchi jom deo juseyo.",
+      "en": "Some more kimchi, please.",
+      "start": 0.3,
+      "end": 2.48,
+      "group": "~ 좀 더 주세요|Some more ~, please."
+     },
+     {
+      "who": "You",
+      "ko": "반찬 좀 더 주세요.",
+      "roman": "",
+      "en": "side dishes",
+      "start": 4.48,
+      "end": 5.77
+     },
+     {
+      "who": "You",
+      "ko": "김치 좀 더 주세요.",
+      "roman": "",
+      "en": "kimchi",
+      "start": 7.77,
+      "end": 9.95
+     },
+     {
+      "who": "You",
+      "ko": "돼지고기 좀 더 주세요.",
+      "roman": "",
+      "en": "pork",
+      "start": 11.95,
+      "end": 13.96
+     },
+     {
+      "who": "You",
+      "ko": "소고기 좀 더 주세요.",
+      "roman": "",
+      "en": "beef",
+      "start": 15.96,
+      "end": 17.86
+     },
+     {
+      "who": "You",
+      "ko": "앞접시 좀 더 주세요.",
+      "roman": "",
+      "en": "small plates",
+      "start": 19.86,
+      "end": 21.2
+     },
+     {
+      "who": "You",
+      "ko": "물티슈 좀 더 주세요.",
+      "roman": "",
+      "en": "wet wipes",
+      "start": 23.2,
+      "end": 25.14
+     },
+     {
+      "who": "You",
+      "ko": "안 맵*게 해 주세요*.",
+      "roman": "An maepge hae juseyo.",
+      "en": "Not spicy, please.",
+      "start": 27.14,
+      "end": 28.17,
+      "group": "~게 해 주세요|Make it ~, please."
+     },
+     {
+      "who": "You",
+      "ko": "안 맵게 해 주세요.",
+      "roman": "",
+      "en": "not spicy",
+      "start": 30.17,
+      "end": 31.2
+     },
+     {
+      "who": "You",
+      "ko": "덜 맵게 해 주세요.",
+      "roman": "",
+      "en": "less spicy",
+      "start": 33.2,
+      "end": 34.46
+     },
+     {
+      "who": "You",
+      "ko": "덜 짜게 해 주세요.",
+      "roman": "",
+      "en": "less salty",
+      "start": 36.46,
+      "end": 37.55
+     },
+     {
+      "who": "You",
+      "ko": "안 달게 해 주세요.",
+      "roman": "",
+      "en": "not sweet",
+      "start": 39.55,
+      "end": 40.76
+     },
+     {
+      "who": "You",
+      "ko": "더 맵게 해 주세요.",
+      "roman": "",
+      "en": "spicier",
+      "start": 42.76,
+      "end": 43.86
+     },
+     {
+      "who": "You",
+      "ko": "따뜻하게 해 주세요.",
+      "roman": "",
+      "en": "warm",
+      "start": 45.86,
+      "end": 46.84
+     },
+     {
+      "who": "You",
+      "ko": "포장 *돼요?*",
+      "roman": "Pojang dwaeyo?",
+      "en": "Can I get this to go?",
+      "start": 48.84,
+      "end": 49.64,
+      "group": "~ 돼요?|Is ~ okay? / Can I ~?"
+     },
+     {
+      "who": "You",
+      "ko": "카드 돼요?",
+      "roman": "",
+      "en": "card",
+      "start": 51.64,
+      "end": 52.33
+     },
+     {
+      "who": "You",
+      "ko": "포장 돼요?",
+      "roman": "",
+      "en": "takeout",
+      "start": 54.33,
+      "end": 55.13
+     },
+     {
+      "who": "You",
+      "ko": "따로 계산 돼요?",
+      "roman": "",
+      "en": "separate bills",
+      "start": 57.13,
+      "end": 57.96
+     },
+     {
+      "who": "You",
+      "ko": "채식 돼요?",
+      "roman": "",
+      "en": "vegetarian",
+      "start": 59.96,
+      "end": 61.34
+     },
+     {
+      "who": "You",
+      "ko": "일 인분 돼요?",
+      "roman": "",
+      "en": "one serving",
+      "start": 63.34,
+      "end": 65.33
+     },
+     {
+      "who": "You",
+      "ko": "예약 돼요?",
+      "roman": "",
+      "en": "a reservation",
+      "start": 67.33,
+      "end": 68.55
+     }
+    ]
+   },
+   {
+    "slug": "travel-03-restaurant-hear",
+    "no": "03E",
+    "label": "You may also hear",
+    "src": "/audio/travel/03-restaurant-hear.mp3",
+    "duration": 13.6,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "좀 기다리셔야 돼요.",
+      "roman": "Jom gidarisyeoya dwaeyo.",
+      "en": "There’s a bit of a wait.",
+      "start": 0.3,
+      "end": 1.51
+     },
+     {
+      "who": "You",
+      "ko": "얼마나 기다려요?",
+      "roman": "Eolmana gidaryeoyo?",
+      "en": "How long is the wait?",
+      "start": 2.11,
+      "end": 3.2
+     },
+     {
+      "who": "Staff",
+      "ko": "2인분부터 돼요.",
+      "roman": "I inbunbuteo dwaeyo.",
+      "en": "The minimum is two servings.",
+      "start": 5.2,
+      "end": 6.61
+     },
+     {
+      "who": "You",
+      "ko": "그럼 2인분 주세요.",
+      "roman": "Geureom i inbun juseyo.",
+      "en": "Then two servings, please.",
+      "start": 7.21,
+      "end": 8.38
+     },
+     {
+      "who": "Staff",
+      "ko": "맛있게 드세요.",
+      "roman": "Masitge deuseyo.",
+      "en": "Enjoy your meal.",
+      "start": 10.38,
+      "end": 11.43
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다.",
+      "roman": "Gamsahamnida.",
+      "en": "Thank you.",
+      "start": 12.03,
+      "end": 13.27
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "travel-04-shopping",
+  "no": 4,
+  "title": "Convenience Store & Shopping",
+  "short": "Shopping",
+  "ko": "편의점 · 쇼핑",
+  "tracks": [
+   {
+    "slug": "travel-04-shopping-dialogue-1",
+    "no": "04A",
+    "label": "At the convenience store",
+    "src": "/audio/travel/04-shopping-dialogue-1.mp3",
+    "duration": 16.3,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "계산해 주세요.",
+      "roman": "Gyesanhae juseyo.",
+      "en": "I’d like to pay, please.",
+      "start": 0.3,
+      "end": 1.62
+     },
+     {
+      "who": "Staff",
+      "ko": "봉투 필요하세요?",
+      "roman": "Bongtu piryohaseyo?",
+      "en": "Do you need a bag?",
+      "start": 2.22,
+      "end": 3.38
+     },
+     {
+      "who": "You",
+      "ko": "네, 한 장 주세요.",
+      "roman": "Ne, han jang juseyo.",
+      "en": "Yes, one please.",
+      "start": 3.98,
+      "end": 5.09
+     },
+     {
+      "who": "Staff",
+      "ko": "봉투는 100원이에요.",
+      "roman": "Bongtuneun baek wonieyo.",
+      "en": "The bag is 100 won.",
+      "start": 5.69,
+      "end": 7.4
+     },
+     {
+      "who": "You",
+      "ko": "네. 이거 데워 주실 수 있어요?",
+      "roman": "Ne. Igeo dewo jusil su isseoyo?",
+      "en": "Okay. Could you heat this up for me?",
+      "start": 8.0,
+      "end": 10.07
+     },
+     {
+      "who": "Staff",
+      "ko": "전자레인지는 저쪽에 있어요.",
+      "roman": "Jeonjareinjineun jeojjoge isseoyo.",
+      "en": "The microwave is over there.",
+      "start": 10.67,
+      "end": 12.64
+     },
+     {
+      "who": "You",
+      "ko": "몇 분 돌려요?",
+      "roman": "Myeot bun dollyeoyo?",
+      "en": "How many minutes should I heat it?",
+      "start": 13.24,
+      "end": 14.26
+     },
+     {
+      "who": "Staff",
+      "ko": "2분만 돌리세요.",
+      "roman": "I bunman dolliseyo.",
+      "en": "Just two minutes.",
+      "start": 14.86,
+      "end": 16.04
+     }
+    ]
+   },
+   {
+    "slug": "travel-04-shopping-dialogue-2",
+    "no": "04B",
+    "label": "At the clothing store",
+    "src": "/audio/travel/04-shopping-dialogue-2.mp3",
+    "duration": 19.3,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "이거 미디엄 사이즈 *있어요?*",
+      "roman": "Igeo midieom saijeu isseoyo?",
+      "en": "Do you have this in a medium?",
+      "start": 0.3,
+      "end": 1.53
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 입어 보시겠어요?",
+      "roman": "Ne, ibeo bosigesseoyo?",
+      "en": "Yes. Would you like to try it on?",
+      "start": 2.13,
+      "end": 3.45
+     },
+     {
+      "who": "You",
+      "ko": "네. 피팅룸이 어디예요?",
+      "roman": "Ne. Pitingrumi eodiyeyo?",
+      "en": "Yes. Where’s the fitting room?",
+      "start": 4.05,
+      "end": 6.14
+     },
+     {
+      "who": "Staff",
+      "ko": "이쪽으로 오세요.",
+      "roman": "Ijjogeuro oseyo.",
+      "en": "This way, please.",
+      "start": 6.74,
+      "end": 7.75
+     },
+     {
+      "who": "You",
+      "ko": "잘 맞아요. 혹시 새 상품 *있어요?*",
+      "roman": "Jal majayo. Hoksi sae sangpum isseoyo?",
+      "en": "It fits. Do you have a brand-new one, by any chance?",
+      "start": 8.35,
+      "end": 10.53
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 새 상품으로 드릴게요.",
+      "roman": "Ne, sae sangpumeuro deurilgeyo.",
+      "en": "Yes, I’ll get you a new one.",
+      "start": 11.13,
+      "end": 13.58
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 택스 리펀드 돼요?",
+      "roman": "Gamsahamnida. Taekseu ripeondeu dwaeyo?",
+      "en": "Thank you. Can I get a tax refund?",
+      "start": 14.18,
+      "end": 16.29
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 여권 보여 주세요.",
+      "roman": "Ne, yeogwon boyeo juseyo.",
+      "en": "Yes, please show me your passport.",
+      "start": 16.89,
+      "end": 18.98
+     }
+    ]
+   },
+   {
+    "slug": "travel-04-shopping-slow",
+    "no": "04C",
+    "label": "Slow: repeat your lines",
+    "src": "/audio/travel/04-shopping-slow.mp3",
+    "duration": 75.9,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "계산해 주세요.",
+      "roman": "Gyesanhae juseyo.",
+      "en": "I’d like to pay, please.",
+      "start": 0.3,
+      "end": 6.87
+     },
+     {
+      "who": "You",
+      "ko": "네, 한 장 주세요.",
+      "roman": "Ne, han jang juseyo.",
+      "en": "Yes, one please.",
+      "start": 9.87,
+      "end": 15.35
+     },
+     {
+      "who": "You",
+      "ko": "네. 이거 데워 주실 수 있어요?",
+      "roman": "Ne. Igeo dewo jusil su isseoyo?",
+      "en": "Okay. Could you heat this up for me?",
+      "start": 18.35,
+      "end": 25.81
+     },
+     {
+      "who": "You",
+      "ko": "몇 분 돌려요?",
+      "roman": "Myeot bun dollyeoyo?",
+      "en": "How many minutes should I heat it?",
+      "start": 28.81,
+      "end": 34.87
+     },
+     {
+      "who": "You",
+      "ko": "이거 미디엄 사이즈 *있어요?*",
+      "roman": "Igeo midieom saijeu isseoyo?",
+      "en": "Do you have this in a medium?",
+      "start": 37.87,
+      "end": 43.61
+     },
+     {
+      "who": "You",
+      "ko": "네. 피팅룸이 어디예요?",
+      "roman": "Ne. Pitingrumi eodiyeyo?",
+      "en": "Yes. Where’s the fitting room?",
+      "start": 46.61,
+      "end": 53.47
+     },
+     {
+      "who": "You",
+      "ko": "잘 맞아요. 혹시 새 상품 *있어요?*",
+      "roman": "Jal majayo. Hoksi sae sangpum isseoyo?",
+      "en": "It fits. Do you have a brand-new one, by any chance?",
+      "start": 56.47,
+      "end": 64.53
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 택스 리펀드 돼요?",
+      "roman": "Gamsahamnida. Taekseu ripeondeu dwaeyo?",
+      "en": "Thank you. Can I get a tax refund?",
+      "start": 67.53,
+      "end": 75.65
+     }
+    ]
+   },
+   {
+    "slug": "travel-04-shopping-patterns",
+    "no": "04D",
+    "label": "Key patterns",
+    "src": "/audio/travel/04-shopping-patterns.mp3",
+    "duration": 62.1,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "다른 색 *있어요?*",
+      "roman": "Dareun saek isseoyo?",
+      "en": "Do you have another color?",
+      "start": 0.3,
+      "end": 1.33,
+      "group": "~ 있어요?|Do you have ~?"
+     },
+     {
+      "who": "You",
+      "ko": "큰 사이즈 있어요?",
+      "roman": "",
+      "en": "a large size",
+      "start": 3.33,
+      "end": 4.48
+     },
+     {
+      "who": "You",
+      "ko": "다른 색 있어요?",
+      "roman": "",
+      "en": "another color",
+      "start": 6.48,
+      "end": 7.51
+     },
+     {
+      "who": "You",
+      "ko": "새 상품 있어요?",
+      "roman": "",
+      "en": "a new one",
+      "start": 9.51,
+      "end": 10.48
+     },
+     {
+      "who": "You",
+      "ko": "작은 사이즈 있어요?",
+      "roman": "",
+      "en": "a small size",
+      "start": 12.48,
+      "end": 13.74
+     },
+     {
+      "who": "You",
+      "ko": "충전기 있어요?",
+      "roman": "",
+      "en": "a charger",
+      "start": 15.74,
+      "end": 16.76
+     },
+     {
+      "who": "You",
+      "ko": "우산 있어요?",
+      "roman": "",
+      "en": "an umbrella",
+      "start": 18.76,
+      "end": 19.65
+     },
+     {
+      "who": "You",
+      "ko": "신어 *봐도 돼요?*",
+      "roman": "Sineo bwado dwaeyo?",
+      "en": "May I try these shoes on?",
+      "start": 21.65,
+      "end": 22.64,
+      "group": "~ 봐도 돼요?|May I try ~?"
+     },
+     {
+      "who": "You",
+      "ko": "입어 봐도 돼요?",
+      "roman": "",
+      "en": "clothes",
+      "start": 24.64,
+      "end": 25.68
+     },
+     {
+      "who": "You",
+      "ko": "신어 봐도 돼요?",
+      "roman": "",
+      "en": "shoes",
+      "start": 27.68,
+      "end": 28.67
+     },
+     {
+      "who": "You",
+      "ko": "발라 봐도 돼요?",
+      "roman": "",
+      "en": "makeup",
+      "start": 30.67,
+      "end": 31.76
+     },
+     {
+      "who": "You",
+      "ko": "써 봐도 돼요?",
+      "roman": "",
+      "en": "hats, glasses",
+      "start": 33.76,
+      "end": 34.53
+     },
+     {
+      "who": "You",
+      "ko": "들어 봐도 돼요?",
+      "roman": "",
+      "en": "bags",
+      "start": 36.53,
+      "end": 37.32
+     },
+     {
+      "who": "You",
+      "ko": "먹어 봐도 돼요?",
+      "roman": "",
+      "en": "food",
+      "start": 39.32,
+      "end": 40.23
+     },
+     {
+      "who": "You",
+      "ko": "전부 *얼마예요?*",
+      "roman": "Jeonbu eolmayeyo?",
+      "en": "How much is it all together?",
+      "start": 42.23,
+      "end": 43.21,
+      "group": "~ 얼마예요?|How much is ~?"
+     },
+     {
+      "who": "You",
+      "ko": "이거 얼마예요?",
+      "roman": "",
+      "en": "this",
+      "start": 45.21,
+      "end": 46.12
+     },
+     {
+      "who": "You",
+      "ko": "저거 얼마예요?",
+      "roman": "",
+      "en": "that",
+      "start": 48.12,
+      "end": 49.07
+     },
+     {
+      "who": "You",
+      "ko": "전부 얼마예요?",
+      "roman": "",
+      "en": "everything",
+      "start": 51.07,
+      "end": 52.05
+     },
+     {
+      "who": "You",
+      "ko": "하나에 얼마예요?",
+      "roman": "",
+      "en": "one of these",
+      "start": 54.05,
+      "end": 55.46
+     },
+     {
+      "who": "You",
+      "ko": "큰 거 얼마예요?",
+      "roman": "",
+      "en": "the big one",
+      "start": 57.46,
+      "end": 58.36
+     },
+     {
+      "who": "You",
+      "ko": "이 티셔츠 얼마예요?",
+      "roman": "",
+      "en": "this T-shirt",
+      "start": 60.36,
+      "end": 61.78
+     }
+    ]
+   },
+   {
+    "slug": "travel-04-shopping-hear",
+    "no": "04E",
+    "label": "You may also hear",
+    "src": "/audio/travel/04-shopping-hear.mp3",
+    "duration": 14.9,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "하나 더 가져오세요.",
+      "roman": "Hana deo gajyeooseyo.",
+      "en": "Grab one more. (It’s 1+1.)",
+      "start": 0.3,
+      "end": 1.62
+     },
+     {
+      "who": "You",
+      "ko": "네, 감사합니다.",
+      "roman": "Ne, gamsahamnida.",
+      "en": "Okay, thank you.",
+      "start": 2.22,
+      "end": 3.35
+     },
+     {
+      "who": "Staff",
+      "ko": "포인트 카드 있으세요?",
+      "roman": "Pointeu kadeu isseuseyo?",
+      "en": "Do you have a points card?",
+      "start": 5.35,
+      "end": 6.97
+     },
+     {
+      "who": "You",
+      "ko": "아니요, 없어요.",
+      "roman": "Aniyo, eopseoyo.",
+      "en": "No, I don’t.",
+      "start": 7.57,
+      "end": 9.12
+     },
+     {
+      "who": "Staff",
+      "ko": "카드 여기 꽂아 주세요.",
+      "roman": "Kadeu yeogi kkoja juseyo.",
+      "en": "Please insert your card here.",
+      "start": 11.12,
+      "end": 12.38
+     },
+     {
+      "who": "You",
+      "ko": "네, 알겠습니다.",
+      "roman": "Ne, algetseumnida.",
+      "en": "Okay, got it.",
+      "start": 12.98,
+      "end": 14.58
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "travel-05-transit",
+  "no": 5,
+  "title": "Subway & Taxi",
+  "short": "Transit",
+  "ko": "지하철 · 택시",
+  "tracks": [
+   {
+    "slug": "travel-05-transit-dialogue-1",
+    "no": "05A",
+    "label": "At the subway station",
+    "src": "/audio/travel/05-transit-dialogue-1.mp3",
+    "duration": 16.9,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "실례합니다. 명동역*은 어떻게 가요?*",
+      "roman": "Sillyehamnida. Myeongdong-yeogeun eotteoke gayo?",
+      "en": "Excuse me. How do I get to Myeongdong Station?",
+      "start": 0.3,
+      "end": 2.57
+     },
+     {
+      "who": "Staff",
+      "ko": "4호선 타세요.",
+      "roman": "Sa hoseon taseyo.",
+      "en": "Take Line 4.",
+      "start": 3.17,
+      "end": 4.24
+     },
+     {
+      "who": "You",
+      "ko": "어느 쪽에서 타요?",
+      "roman": "Eoneu jjogeseo tayo?",
+      "en": "Which side do I board from?",
+      "start": 4.84,
+      "end": 5.99
+     },
+     {
+      "who": "Staff",
+      "ko": "오른쪽 계단으로 내려가세요.",
+      "roman": "Oreunjjok gyedaneuro naeryeogaseyo.",
+      "en": "Go down the stairs on the right.",
+      "start": 6.59,
+      "end": 8.29
+     },
+     {
+      "who": "You",
+      "ko": "교통카드 충전은 어디서 해요?",
+      "roman": "Gyotongkadeu chungjeoneun eodiseo haeyo?",
+      "en": "Where can I top up my transit card?",
+      "start": 8.89,
+      "end": 10.62
+     },
+     {
+      "who": "Staff",
+      "ko": "저기 기계에서 하시면 돼요.",
+      "roman": "Jeogi gigyeeseo hasimyeon dwaeyo.",
+      "en": "You can do it at that machine.",
+      "start": 11.22,
+      "end": 12.98
+     },
+     {
+      "who": "You",
+      "ko": "현금만 돼요?",
+      "roman": "Hyeongeumman dwaeyo?",
+      "en": "Is it cash only?",
+      "start": 13.58,
+      "end": 14.29
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 현금 준비해 주세요.",
+      "roman": "Ne, hyeongeum junbihae juseyo.",
+      "en": "Yes, please have cash ready.",
+      "start": 14.89,
+      "end": 16.59
+     }
+    ]
+   },
+   {
+    "slug": "travel-05-transit-dialogue-2",
+    "no": "05B",
+    "label": "In the taxi",
+    "src": "/audio/travel/05-transit-dialogue-2.mp3",
+    "duration": 18.0,
+    "lines": [
+     {
+      "who": "Driver",
+      "ko": "어디로 가세요?",
+      "roman": "Eodiro gaseyo?",
+      "en": "Where to?",
+      "start": 0.3,
+      "end": 1.28
+     },
+     {
+      "who": "You",
+      "ko": "홍대입구역으*로 가 주세요*.",
+      "roman": "Hongdaeipgu-yeogeuro ga juseyo.",
+      "en": "Hongik University Station, please.",
+      "start": 1.88,
+      "end": 3.87
+     },
+     {
+      "who": "Driver",
+      "ko": "네, 안전벨트 매 주세요.",
+      "roman": "Ne, anjeonbelteu mae juseyo.",
+      "en": "Okay. Please fasten your seat belt.",
+      "start": 4.47,
+      "end": 6.1
+     },
+     {
+      "who": "You",
+      "ko": "얼마나 걸려요?",
+      "roman": "Eolmana geollyeoyo?",
+      "en": "How long will it take?",
+      "start": 6.7,
+      "end": 7.77
+     },
+     {
+      "who": "Driver",
+      "ko": "20분 정도 걸려요.",
+      "roman": "Isip bun jeongdo geollyeoyo.",
+      "en": "About 20 minutes.",
+      "start": 8.37,
+      "end": 9.9
+     },
+     {
+      "who": "You",
+      "ko": "저기 편의점 앞*에서 내려 주세요*.",
+      "roman": "Jeogi pyeonuijeom apeseo naeryeo juseyo.",
+      "en": "Please drop me off in front of that convenience store.",
+      "start": 10.5,
+      "end": 12.18
+     },
+     {
+      "who": "Driver",
+      "ko": "네, 다 왔습니다. 12,000원입니다.",
+      "roman": "Ne, da watseumnida. Manicheon wonimnida.",
+      "en": "Here we are. That’s 12,000 won.",
+      "start": 12.78,
+      "end": 14.99
+     },
+     {
+      "who": "You",
+      "ko": "카드로 할게요. 영수증 주세요.",
+      "roman": "Kadeuro halgeyo. Yeongsujeung juseyo.",
+      "en": "I’ll pay by card. A receipt, please.",
+      "start": 15.59,
+      "end": 17.68
+     }
+    ]
+   },
+   {
+    "slug": "travel-05-transit-slow",
+    "no": "05C",
+    "label": "Slow: repeat your lines",
+    "src": "/audio/travel/05-transit-slow.mp3",
+    "duration": 76.3,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "실례합니다. 명동역*은 어떻게 가요?*",
+      "roman": "Sillyehamnida. Myeongdong-yeogeun eotteoke gayo?",
+      "en": "Excuse me. How do I get to Myeongdong Station?",
+      "start": 0.3,
+      "end": 8.56
+     },
+     {
+      "who": "You",
+      "ko": "어느 쪽에서 타요?",
+      "roman": "Eoneu jjogeseo tayo?",
+      "en": "Which side do I board from?",
+      "start": 11.56,
+      "end": 17.2
+     },
+     {
+      "who": "You",
+      "ko": "교통카드 충전은 어디서 해요?",
+      "roman": "Gyotongkadeu chungjeoneun eodiseo haeyo?",
+      "en": "Where can I top up my transit card?",
+      "start": 20.2,
+      "end": 26.8
+     },
+     {
+      "who": "You",
+      "ko": "현금만 돼요?",
+      "roman": "Hyeongeumman dwaeyo?",
+      "en": "Is it cash only?",
+      "start": 29.8,
+      "end": 36.46
+     },
+     {
+      "who": "You",
+      "ko": "홍대입구역으*로 가 주세요*.",
+      "roman": "Hongdaeipgu-yeogeuro ga juseyo.",
+      "en": "Hongik University Station, please.",
+      "start": 39.46,
+      "end": 45.82
+     },
+     {
+      "who": "You",
+      "ko": "얼마나 걸려요?",
+      "roman": "Eolmana geollyeoyo?",
+      "en": "How long will it take?",
+      "start": 48.82,
+      "end": 54.12
+     },
+     {
+      "who": "You",
+      "ko": "저기 편의점 앞*에서 내려 주세요*.",
+      "roman": "Jeogi pyeonuijeom apeseo naeryeo juseyo.",
+      "en": "Please drop me off in front of that convenience store.",
+      "start": 57.12,
+      "end": 63.98
+     },
+     {
+      "who": "You",
+      "ko": "카드로 할게요. 영수증 주세요.",
+      "roman": "Kadeuro halgeyo. Yeongsujeung juseyo.",
+      "en": "I’ll pay by card. A receipt, please.",
+      "start": 66.98,
+      "end": 76.0
+     }
+    ]
+   },
+   {
+    "slug": "travel-05-transit-patterns",
+    "no": "05D",
+    "label": "Key patterns",
+    "src": "/audio/travel/05-transit-patterns.mp3",
+    "duration": 71.4,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "이 주소*로 가 주세요*.",
+      "roman": "I jusoro ga juseyo.",
+      "en": "Take me to this address, please.",
+      "start": 0.3,
+      "end": 1.74,
+      "group": "~(으)로 가 주세요|Take me to ~, please."
+     },
+     {
+      "who": "You",
+      "ko": "이 주소로 가 주세요.",
+      "roman": "",
+      "en": "this address",
+      "start": 3.74,
+      "end": 5.18
+     },
+     {
+      "who": "You",
+      "ko": "공항으로 가 주세요.",
+      "roman": "",
+      "en": "the airport",
+      "start": 7.18,
+      "end": 9.4
+     },
+     {
+      "who": "You",
+      "ko": "호텔로 가 주세요.",
+      "roman": "",
+      "en": "the hotel",
+      "start": 11.4,
+      "end": 12.43
+     },
+     {
+      "who": "You",
+      "ko": "서울역으로 가 주세요.",
+      "roman": "",
+      "en": "Seoul Station",
+      "start": 14.43,
+      "end": 15.64
+     },
+     {
+      "who": "You",
+      "ko": "경복궁으로 가 주세요.",
+      "roman": "",
+      "en": "Gyeongbok Palace",
+      "start": 17.64,
+      "end": 19.07
+     },
+     {
+      "who": "You",
+      "ko": "가까운 역으로 가 주세요.",
+      "roman": "",
+      "en": "the nearest station",
+      "start": 21.07,
+      "end": 22.54
+     },
+     {
+      "who": "You",
+      "ko": "호텔 앞*에서 내려 주세요*.",
+      "roman": "Hotel apeseo naeryeo juseyo.",
+      "en": "Drop me off in front of the hotel, please.",
+      "start": 24.54,
+      "end": 26.0,
+      "group": "~에서 내려 주세요|Drop me off at ~, please."
+     },
+     {
+      "who": "You",
+      "ko": "저 앞에서 내려 주세요.",
+      "roman": "",
+      "en": "just up ahead",
+      "start": 28.0,
+      "end": 29.71
+     },
+     {
+      "who": "You",
+      "ko": "호텔 앞에서 내려 주세요.",
+      "roman": "",
+      "en": "in front of the hotel",
+      "start": 31.71,
+      "end": 33.17
+     },
+     {
+      "who": "You",
+      "ko": "입구에서 내려 주세요.",
+      "roman": "",
+      "en": "the entrance",
+      "start": 35.17,
+      "end": 36.48
+     },
+     {
+      "who": "You",
+      "ko": "여기에서 내려 주세요.",
+      "roman": "",
+      "en": "right here",
+      "start": 38.48,
+      "end": 39.76
+     },
+     {
+      "who": "You",
+      "ko": "지하철역에서 내려 주세요.",
+      "roman": "",
+      "en": "the subway station",
+      "start": 41.76,
+      "end": 43.39
+     },
+     {
+      "who": "You",
+      "ko": "횡단보도 앞에서 내려 주세요.",
+      "roman": "",
+      "en": "the crosswalk",
+      "start": 45.39,
+      "end": 47.13
+     },
+     {
+      "who": "You",
+      "ko": "2번 출구 *어떻게 가요?*",
+      "roman": "I beon chulgu eotteoke gayo?",
+      "en": "How do I get to Exit 2?",
+      "start": 49.13,
+      "end": 50.49,
+      "group": "~ 어떻게 가요?|How do I get to ~?"
+     },
+     {
+      "who": "You",
+      "ko": "명동 어떻게 가요?",
+      "roman": "",
+      "en": "Myeongdong",
+      "start": 52.49,
+      "end": 53.82
+     },
+     {
+      "who": "You",
+      "ko": "공항 어떻게 가요?",
+      "roman": "",
+      "en": "the airport",
+      "start": 55.82,
+      "end": 56.87
+     },
+     {
+      "who": "You",
+      "ko": "이 번 출구 어떻게 가요?",
+      "roman": "",
+      "en": "Exit 2",
+      "start": 58.87,
+      "end": 60.23
+     },
+     {
+      "who": "You",
+      "ko": "버스 정류장 어떻게 가요?",
+      "roman": "",
+      "en": "the bus stop",
+      "start": 62.23,
+      "end": 64.04
+     },
+     {
+      "who": "You",
+      "ko": "환승하는 곳 어떻게 가요?",
+      "roman": "",
+      "en": "the transfer area",
+      "start": 66.04,
+      "end": 67.61
+     },
+     {
+      "who": "You",
+      "ko": "한강공원 어떻게 가요?",
+      "roman": "",
+      "en": "Hangang Park",
+      "start": 69.61,
+      "end": 71.05
+     }
+    ]
+   },
+   {
+    "slug": "travel-05-transit-hear",
+    "no": "05E",
+    "label": "You may also hear",
+    "src": "/audio/travel/05-transit-hear.mp3",
+    "duration": 14.2,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "이쪽은 반대 방향이에요.",
+      "roman": "Ijjogeun bandae banghyangieyo.",
+      "en": "This is the opposite direction.",
+      "start": 0.3,
+      "end": 2.25
+     },
+     {
+      "who": "You",
+      "ko": "그럼 어디로 가요?",
+      "roman": "Geureom eodiro gayo?",
+      "en": "Then where do I go?",
+      "start": 2.85,
+      "end": 4.17
+     },
+     {
+      "who": "Staff",
+      "ko": "이번 역은 서울역입니다.",
+      "roman": "Ibeon yeogeun Seoul-yeogimnida.",
+      "en": "This stop is Seoul Station.",
+      "start": 6.17,
+      "end": 7.71
+     },
+     {
+      "who": "You",
+      "ko": "내릴게요.",
+      "roman": "Naerilgeyo.",
+      "en": "I’m getting off.",
+      "start": 8.31,
+      "end": 9.0
+     },
+     {
+      "who": "Driver",
+      "ko": "길이 많이 막혀요.",
+      "roman": "Giri mani makyeoyo.",
+      "en": "Traffic is really heavy.",
+      "start": 11.0,
+      "end": 12.42
+     },
+     {
+      "who": "You",
+      "ko": "괜찮아요.",
+      "roman": "Gwaenchanayo.",
+      "en": "That’s okay.",
+      "start": 13.02,
+      "end": 13.87
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "travel-06-pharmacy",
+  "no": 6,
+  "title": "Pharmacy & Olive Young",
+  "short": "Pharmacy",
+  "ko": "약국 · 올리브영",
+  "tracks": [
+   {
+    "slug": "travel-06-pharmacy-dialogue-1",
+    "no": "06A",
+    "label": "At the pharmacy",
+    "src": "/audio/travel/06-pharmacy-dialogue-1.mp3",
+    "duration": 22.5,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "어서 오세요. 어디가 불편하세요?",
+      "roman": "Eoseo oseyo. Eodiga bulpyeonhaseyo?",
+      "en": "Hello. What seems to be the problem?",
+      "start": 0.3,
+      "end": 2.68
+     },
+     {
+      "who": "You",
+      "ko": "두통이 *있어요*. 감기 같아요.",
+      "roman": "Dutongi isseoyo. Gamgi gatayo.",
+      "en": "I have a headache. I think it’s a cold.",
+      "start": 3.28,
+      "end": 5.37
+     },
+     {
+      "who": "Staff",
+      "ko": "열도 있으세요?",
+      "roman": "Yeoldo isseuseyo?",
+      "en": "Do you have a fever, too?",
+      "start": 5.97,
+      "end": 6.93
+     },
+     {
+      "who": "You",
+      "ko": "열은 없고, 기침이 나요.",
+      "roman": "Yeoreun eopgo, gichimi nayo.",
+      "en": "No fever, but I have a cough.",
+      "start": 7.53,
+      "end": 9.41
+     },
+     {
+      "who": "Staff",
+      "ko": "혹시 알레르기 있으세요?",
+      "roman": "Hoksi allereugi isseuseyo?",
+      "en": "Do you have any allergies?",
+      "start": 10.01,
+      "end": 12.25
+     },
+     {
+      "who": "You",
+      "ko": "없어요. 이 약은 하루에 몇 번 먹어요?",
+      "roman": "Eopseoyo. I yageun harue myeot beon meogeoyo?",
+      "en": "No. How many times a day do I take this?",
+      "start": 12.85,
+      "end": 15.23
+     },
+     {
+      "who": "Staff",
+      "ko": "하루 세 번, 식후 30분에 드세요.",
+      "roman": "Haru se beon, sikhu samsip bune deuseyo.",
+      "en": "Three times a day, 30 minutes after meals.",
+      "start": 15.83,
+      "end": 18.63
+     },
+     {
+      "who": "You",
+      "ko": "하루 세 번, 식후요. 감사합니다.",
+      "roman": "Haru se beon, sikhuyo. Gamsahamnida.",
+      "en": "Three times a day, after meals. Thank you.",
+      "start": 19.23,
+      "end": 22.23
+     }
+    ]
+   },
+   {
+    "slug": "travel-06-pharmacy-dialogue-2",
+    "no": "06B",
+    "label": "At Olive Young",
+    "src": "/audio/travel/06-pharmacy-dialogue-2.mp3",
+    "duration": 20.2,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "선크림 *찾고 있어요*. 추천해 주세요.",
+      "roman": "Seonkeurim chatgo isseoyo. Chucheonhae juseyo.",
+      "en": "I’m looking for sunscreen. What do you recommend?",
+      "start": 0.3,
+      "end": 2.34
+     },
+     {
+      "who": "Staff",
+      "ko": "이 제품이 제일 인기 많아요.",
+      "roman": "I jepumi jeil ingi manayo.",
+      "en": "This one is the most popular.",
+      "start": 2.94,
+      "end": 4.94
+     },
+     {
+      "who": "You",
+      "ko": "알코올 *들어 있어요?*",
+      "roman": "Alkool deureo isseoyo?",
+      "en": "Does it contain alcohol?",
+      "start": 5.54,
+      "end": 6.8
+     },
+     {
+      "who": "Staff",
+      "ko": "아니요, 민감한 피부에도 괜찮아요.",
+      "roman": "Aniyo, mingamhan pibuedo gwaenchanayo.",
+      "en": "No, it’s fine for sensitive skin, too.",
+      "start": 7.4,
+      "end": 10.15
+     },
+     {
+      "who": "You",
+      "ko": "테스터 있어요?",
+      "roman": "Teseuteo isseoyo?",
+      "en": "Is there a tester?",
+      "start": 10.75,
+      "end": 11.79
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 여기서 발라 보세요.",
+      "roman": "Ne, yeogiseo balla boseyo.",
+      "en": "Yes, you can try it on here.",
+      "start": 12.39,
+      "end": 13.78
+     },
+     {
+      "who": "You",
+      "ko": "좋아요. 이거 1+1이에요?",
+      "roman": "Joayo. Igeo won peulleoseu wonieyo?",
+      "en": "I like it. Is this buy one, get one free?",
+      "start": 14.38,
+      "end": 16.07
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 하나 더 고르세요. 샘플도 드릴게요.",
+      "roman": "Ne, hana deo goreuseyo. Saempeuldo deurilgeyo.",
+      "en": "Yes, pick one more. I’ll add some samples, too.",
+      "start": 16.67,
+      "end": 19.88
+     }
+    ]
+   },
+   {
+    "slug": "travel-06-pharmacy-slow",
+    "no": "06C",
+    "label": "Slow: repeat your lines",
+    "src": "/audio/travel/06-pharmacy-slow.mp3",
+    "duration": 83.0,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "두통이 *있어요*. 감기 같아요.",
+      "roman": "Dutongi isseoyo. Gamgi gatayo.",
+      "en": "I have a headache. I think it’s a cold.",
+      "start": 0.3,
+      "end": 8.71
+     },
+     {
+      "who": "You",
+      "ko": "열은 없고, 기침이 나요.",
+      "roman": "Yeoreun eopgo, gichimi nayo.",
+      "en": "No fever, but I have a cough.",
+      "start": 11.71,
+      "end": 18.83
+     },
+     {
+      "who": "You",
+      "ko": "없어요. 이 약은 하루에 몇 번 먹어요?",
+      "roman": "Eopseoyo. I yageun harue myeot beon meogeoyo?",
+      "en": "No. How many times a day do I take this?",
+      "start": 21.83,
+      "end": 30.05
+     },
+     {
+      "who": "You",
+      "ko": "하루 세 번, 식후요. 감사합니다.",
+      "roman": "Haru se beon, sikhuyo. Gamsahamnida.",
+      "en": "Three times a day, after meals. Thank you.",
+      "start": 33.05,
+      "end": 41.59
+     },
+     {
+      "who": "You",
+      "ko": "선크림 *찾고 있어요*. 추천해 주세요.",
+      "roman": "Seonkeurim chatgo isseoyo. Chucheonhae juseyo.",
+      "en": "I’m looking for sunscreen. What do you recommend?",
+      "start": 44.59,
+      "end": 53.25
+     },
+     {
+      "who": "You",
+      "ko": "알코올 *들어 있어요?*",
+      "roman": "Alkool deureo isseoyo?",
+      "en": "Does it contain alcohol?",
+      "start": 56.25,
+      "end": 61.69
+     },
+     {
+      "who": "You",
+      "ko": "테스터 있어요?",
+      "roman": "Teseuteo isseoyo?",
+      "en": "Is there a tester?",
+      "start": 64.69,
+      "end": 71.33
+     },
+     {
+      "who": "You",
+      "ko": "좋아요. 이거 1+1이에요?",
+      "roman": "Joayo. Igeo won peulleoseu wonieyo?",
+      "en": "I like it. Is this buy one, get one free?",
+      "start": 74.33,
+      "end": 82.67
+     }
+    ]
+   },
+   {
+    "slug": "travel-06-pharmacy-patterns",
+    "no": "06D",
+    "label": "Key patterns",
+    "src": "/audio/travel/06-pharmacy-patterns.mp3",
+    "duration": 69.1,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "알레르기가 *있어요*.",
+      "roman": "Allereugiga isseoyo.",
+      "en": "I have an allergy.",
+      "start": 0.3,
+      "end": 1.38,
+      "group": "~ 있어요|I have ~."
+     },
+     {
+      "who": "You",
+      "ko": "두통 있어요.",
+      "roman": "",
+      "en": "a headache",
+      "start": 3.38,
+      "end": 4.36
+     },
+     {
+      "who": "You",
+      "ko": "복통 있어요.",
+      "roman": "",
+      "en": "a stomachache",
+      "start": 6.36,
+      "end": 7.29
+     },
+     {
+      "who": "You",
+      "ko": "소화불량 있어요.",
+      "roman": "",
+      "en": "indigestion",
+      "start": 9.29,
+      "end": 10.51
+     },
+     {
+      "who": "You",
+      "ko": "기침 있어요.",
+      "roman": "",
+      "en": "a cough",
+      "start": 12.51,
+      "end": 13.54
+     },
+     {
+      "who": "You",
+      "ko": "열 있어요.",
+      "roman": "",
+      "en": "a fever",
+      "start": 15.54,
+      "end": 16.31
+     },
+     {
+      "who": "You",
+      "ko": "알레르기 있어요.",
+      "roman": "",
+      "en": "an allergy",
+      "start": 18.31,
+      "end": 19.96
+     },
+     {
+      "who": "You",
+      "ko": "향료 *들어 있어요?*",
+      "roman": "Hyangnyo deureo isseoyo?",
+      "en": "Does it contain fragrance?",
+      "start": 21.96,
+      "end": 23.55,
+      "group": "~ 들어 있어요?|Does it contain ~?"
+     },
+     {
+      "who": "You",
+      "ko": "알코올 들어 있어요?",
+      "roman": "",
+      "en": "alcohol",
+      "start": 25.55,
+      "end": 26.57
+     },
+     {
+      "who": "You",
+      "ko": "향료 들어 있어요?",
+      "roman": "",
+      "en": "fragrance",
+      "start": 28.57,
+      "end": 30.16
+     },
+     {
+      "who": "You",
+      "ko": "레티놀 들어 있어요?",
+      "roman": "",
+      "en": "retinol",
+      "start": 32.16,
+      "end": 33.56
+     },
+     {
+      "who": "You",
+      "ko": "카페인 들어 있어요?",
+      "roman": "",
+      "en": "caffeine",
+      "start": 35.56,
+      "end": 36.62
+     },
+     {
+      "who": "You",
+      "ko": "우유 들어 있어요?",
+      "roman": "",
+      "en": "milk",
+      "start": 38.62,
+      "end": 40.42
+     },
+     {
+      "who": "You",
+      "ko": "땅콩 들어 있어요?",
+      "roman": "",
+      "en": "peanuts",
+      "start": 42.42,
+      "end": 43.62
+     },
+     {
+      "who": "You",
+      "ko": "반창고 *찾고 있어요*.",
+      "roman": "Banchanggo chatgo isseoyo.",
+      "en": "I’m looking for bandages.",
+      "start": 45.62,
+      "end": 47.47,
+      "group": "~ 찾고 있어요|I’m looking for ~."
+     },
+     {
+      "who": "You",
+      "ko": "선크림 찾고 있어요.",
+      "roman": "",
+      "en": "sunscreen",
+      "start": 49.47,
+      "end": 50.79
+     },
+     {
+      "who": "You",
+      "ko": "마스크팩 찾고 있어요.",
+      "roman": "",
+      "en": "sheet masks",
+      "start": 52.79,
+      "end": 54.37
+     },
+     {
+      "who": "You",
+      "ko": "감기약 찾고 있어요.",
+      "roman": "",
+      "en": "cold medicine",
+      "start": 56.37,
+      "end": 57.81
+     },
+     {
+      "who": "You",
+      "ko": "소화제 찾고 있어요.",
+      "roman": "",
+      "en": "digestion pills",
+      "start": 59.81,
+      "end": 61.06
+     },
+     {
+      "who": "You",
+      "ko": "반창고 찾고 있어요.",
+      "roman": "",
+      "en": "bandages",
+      "start": 63.06,
+      "end": 64.91
+     },
+     {
+      "who": "You",
+      "ko": "선물 찾고 있어요.",
+      "roman": "",
+      "en": "a gift",
+      "start": 66.91,
+      "end": 68.75
+     }
+    ]
+   },
+   {
+    "slug": "travel-06-pharmacy-hear",
+    "no": "06E",
+    "label": "You may also hear",
+    "src": "/audio/travel/06-pharmacy-hear.mp3",
+    "duration": 14.1,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "언제부터 아프셨어요?",
+      "roman": "Eonjebuteo apeusyeosseoyo?",
+      "en": "When did it start?",
+      "start": 0.3,
+      "end": 1.83
+     },
+     {
+      "who": "You",
+      "ko": "어제부터요.",
+      "roman": "Eojebuteoyo.",
+      "en": "Since yesterday.",
+      "start": 2.43,
+      "end": 3.22
+     },
+     {
+      "who": "Staff",
+      "ko": "드시는 약 있으세요?",
+      "roman": "Deusineun yak isseuseyo?",
+      "en": "Are you taking any medicine?",
+      "start": 5.22,
+      "end": 6.29
+     },
+     {
+      "who": "You",
+      "ko": "아니요, 없어요.",
+      "roman": "Aniyo, eopseoyo.",
+      "en": "No, I’m not.",
+      "start": 6.89,
+      "end": 8.44
+     },
+     {
+      "who": "Staff",
+      "ko": "찾으시는 거 있으세요?",
+      "roman": "Chajeusineun geo isseuseyo?",
+      "en": "Looking for something?",
+      "start": 10.44,
+      "end": 11.68
+     },
+     {
+      "who": "You",
+      "ko": "그냥 볼게요.",
+      "roman": "Geunyang bolgeyo.",
+      "en": "I’m just looking.",
+      "start": 12.28,
+      "end": 13.82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "travel-07-waiting",
+  "no": 7,
+  "title": "Waiting, Delivery & Reservations",
+  "short": "Waiting",
+  "ko": "웨이팅 · 예약",
+  "tracks": [
+   {
+    "slug": "travel-07-waiting-dialogue-1",
+    "no": "07A",
+    "label": "Joining the waitlist",
+    "src": "/audio/travel/07-waiting-dialogue-1.mp3",
+    "duration": 26.6,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "지금 웨이팅이 있어요. 등록하시겠어요?",
+      "roman": "Jigeum weitingi isseoyo. Deungnokasigesseoyo?",
+      "en": "There’s a wait. Would you like to join the list?",
+      "start": 0.3,
+      "end": 3.77
+     },
+     {
+      "who": "You",
+      "ko": "네. 그런데 한국 전화번호가 *없어요*.",
+      "roman": "Ne. Geureonde Hanguk jeonhwabeonhoga eopseoyo.",
+      "en": "Yes, but I don’t have a Korean phone number.",
+      "start": 4.37,
+      "end": 7.45
+     },
+     {
+      "who": "Staff",
+      "ko": "그럼 성함으로 등록해 드릴게요.",
+      "roman": "Geureom seonghameuro deungnokae deurilgeyo.",
+      "en": "Then I’ll put you down by name.",
+      "start": 8.05,
+      "end": 10.61
+     },
+     {
+      "who": "You",
+      "ko": "스미스, 두 명이에요. 얼마나 기다려요?",
+      "roman": "Seumiseu, du myeongieyo. Eolmana gidaryeoyo?",
+      "en": "Smith, two people. How long is the wait?",
+      "start": 11.21,
+      "end": 13.72
+     },
+     {
+      "who": "Staff",
+      "ko": "30분 정도요. 앞에 다섯 팀 있어요.",
+      "roman": "Samsip bun jeongdoyo. Ape daseot tim isseoyo.",
+      "en": "About 30 minutes. There are five groups ahead.",
+      "start": 14.32,
+      "end": 17.07
+     },
+     {
+      "who": "You",
+      "ko": "죄송해요. 제 순서가 지났어요?",
+      "roman": "Joesonghaeyo. Je sunseoga jinasseoyo?",
+      "en": "(Later) Sorry, did I miss my turn?",
+      "start": 17.67,
+      "end": 19.8
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 방금 지났어요. 다음에 불러 드릴게요.",
+      "roman": "Ne, banggeum jinasseoyo. Daeume bulleo deurilgeyo.",
+      "en": "Yes, just now. I’ll call you next.",
+      "start": 20.4,
+      "end": 23.31
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 여기서 기다릴게요.",
+      "roman": "Gamsahamnida. Yeogiseo gidarilgeyo.",
+      "en": "Thank you. I’ll wait right here.",
+      "start": 23.91,
+      "end": 26.25
+     }
+    ]
+   },
+   {
+    "slug": "travel-07-waiting-dialogue-2",
+    "no": "07B",
+    "label": "Two calls: table, delivery",
+    "src": "/audio/travel/07-waiting-dialogue-2.mp3",
+    "duration": 22.7,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "네, 한강식당입니다.",
+      "roman": "Ne, Hangang-sikdangimnida.",
+      "en": "Hello, Hangang Restaurant.",
+      "start": 0.3,
+      "end": 2.54
+     },
+     {
+      "who": "You",
+      "ko": "스미스로 예약했는데요. 8시*로 바꿀 수 있어요?*",
+      "roman": "Seumiseuro yeyakaenneundeyo. Yeodeol siro bakkul su isseoyo?",
+      "en": "I have a booking under Smith. Can I change it to 8?",
+      "start": 3.14,
+      "end": 6.11
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 확인했습니다. 8시로 바꿔 드릴게요.",
+      "roman": "Ne, hwaginhaetseumnida. Yeodeol siro bakkwo deurilgeyo.",
+      "en": "Yes, I see it. I’ll move you to 8.",
+      "start": 6.71,
+      "end": 9.63
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 이따 봬요.",
+      "roman": "Gamsahamnida. Itta bwaeyo.",
+      "en": "Thank you. See you later.",
+      "start": 10.23,
+      "end": 12.0
+     },
+     {
+      "who": "Rider",
+      "ko": "배달 기사인데요. 몇 호세요?",
+      "roman": "Baedal gisaindeyo. Myeot hoseyo?",
+      "en": "(New call) It’s your delivery. Which room?",
+      "start": 12.6,
+      "end": 14.62
+     },
+     {
+      "who": "You",
+      "ko": "503호예요. 문 앞*에 놔 주세요*.",
+      "roman": "Obaeksam hoyeyo. Mun ape nwa juseyo.",
+      "en": "Room 503. Please leave it at the door.",
+      "start": 15.22,
+      "end": 17.55
+     },
+     {
+      "who": "Rider",
+      "ko": "네, 문 앞에 두고 갈게요.",
+      "roman": "Ne, mun ape dugo galgeyo.",
+      "en": "Okay, I’ll leave it at the door.",
+      "start": 18.15,
+      "end": 19.77
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 수고하세요!",
+      "roman": "Gamsahamnida. Sugohaseyo!",
+      "en": "Thank you. Take care!",
+      "start": 20.37,
+      "end": 22.38
+     }
+    ]
+   },
+   {
+    "slug": "travel-07-waiting-slow",
+    "no": "07C",
+    "label": "Slow: repeat your lines",
+    "src": "/audio/travel/07-waiting-slow.mp3",
+    "duration": 87.3,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "네. 그런데 한국 전화번호가 *없어요*.",
+      "roman": "Ne. Geureonde Hanguk jeonhwabeonhoga eopseoyo.",
+      "en": "Yes, but I don’t have a Korean phone number.",
+      "start": 0.3,
+      "end": 10.34
+     },
+     {
+      "who": "You",
+      "ko": "스미스, 두 명이에요. 얼마나 기다려요?",
+      "roman": "Seumiseu, du myeongieyo. Eolmana gidaryeoyo?",
+      "en": "Smith, two people. How long is the wait?",
+      "start": 13.34,
+      "end": 22.98
+     },
+     {
+      "who": "You",
+      "ko": "죄송해요. 제 순서가 지났어요?",
+      "roman": "Joesonghaeyo. Je sunseoga jinasseoyo?",
+      "en": "(Later) Sorry, did I miss my turn?",
+      "start": 25.98,
+      "end": 33.38
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 여기서 기다릴게요.",
+      "roman": "Gamsahamnida. Yeogiseo gidarilgeyo.",
+      "en": "Thank you. I’ll wait right here.",
+      "start": 36.38,
+      "end": 44.0
+     },
+     {
+      "who": "You",
+      "ko": "스미스로 예약했는데요. 8시*로 바꿀 수 있어요?*",
+      "roman": "Seumiseuro yeyakaenneundeyo. Yeodeol siro bakkul su isseoyo?",
+      "en": "I have a booking under Smith. Can I change it to 8?",
+      "start": 47.0,
+      "end": 56.5
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 이따 봬요.",
+      "roman": "Gamsahamnida. Itta bwaeyo.",
+      "en": "Thank you. See you later.",
+      "start": 59.5,
+      "end": 65.72
+     },
+     {
+      "who": "You",
+      "ko": "503호예요. 문 앞*에 놔 주세요*.",
+      "roman": "Obaeksam hoyeyo. Mun ape nwa juseyo.",
+      "en": "Room 503. Please leave it at the door.",
+      "start": 68.72,
+      "end": 77.64
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 수고하세요!",
+      "roman": "Gamsahamnida. Sugohaseyo!",
+      "en": "Thank you. Take care!",
+      "start": 80.64,
+      "end": 86.96
+     }
+    ]
+   },
+   {
+    "slug": "travel-07-waiting-patterns",
+    "no": "07D",
+    "label": "Key patterns",
+    "src": "/audio/travel/07-waiting-patterns.mp3",
+    "duration": 69.2,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "앱이 *없어요*.",
+      "roman": "Aebi eopseoyo.",
+      "en": "I don’t have the app.",
+      "start": 0.3,
+      "end": 1.09,
+      "group": "~ 없어요|I don’t have ~."
+     },
+     {
+      "who": "You",
+      "ko": "한국 전화번호 없어요.",
+      "roman": "",
+      "en": "a Korean number",
+      "start": 3.09,
+      "end": 4.82
+     },
+     {
+      "who": "You",
+      "ko": "예약 없어요.",
+      "roman": "",
+      "en": "a reservation",
+      "start": 6.82,
+      "end": 8.03
+     },
+     {
+      "who": "You",
+      "ko": "앱 없어요.",
+      "roman": "",
+      "en": "the app",
+      "start": 10.03,
+      "end": 11.05
+     },
+     {
+      "who": "You",
+      "ko": "카카오톡 없어요.",
+      "roman": "",
+      "en": "KakaoTalk",
+      "start": 13.05,
+      "end": 14.31
+     },
+     {
+      "who": "You",
+      "ko": "현금 없어요.",
+      "roman": "",
+      "en": "cash",
+      "start": 16.31,
+      "end": 17.63
+     },
+     {
+      "who": "You",
+      "ko": "신분증 없어요.",
+      "roman": "",
+      "en": "an ID",
+      "start": 19.63,
+      "end": 21.12
+     },
+     {
+      "who": "You",
+      "ko": "내일*로 바꿀 수 있어요?*",
+      "roman": "Naeillo bakkul su isseoyo?",
+      "en": "Can I change it to tomorrow?",
+      "start": 23.12,
+      "end": 24.39,
+      "group": "~(으)로 바꿀 수 있어요?|Can I change it to ~?"
+     },
+     {
+      "who": "You",
+      "ko": "여덟 시로 바꿀 수 있어요?",
+      "roman": "",
+      "en": "8 o’clock",
+      "start": 26.39,
+      "end": 27.99
+     },
+     {
+      "who": "You",
+      "ko": "내일로 바꿀 수 있어요?",
+      "roman": "",
+      "en": "tomorrow",
+      "start": 29.99,
+      "end": 31.26
+     },
+     {
+      "who": "You",
+      "ko": "토요일로 바꿀 수 있어요?",
+      "roman": "",
+      "en": "Saturday",
+      "start": 33.26,
+      "end": 34.66
+     },
+     {
+      "who": "You",
+      "ko": "점심으로 바꿀 수 있어요?",
+      "roman": "",
+      "en": "lunch",
+      "start": 36.66,
+      "end": 38.08
+     },
+     {
+      "who": "You",
+      "ko": "세 명으로 바꿀 수 있어요?",
+      "roman": "",
+      "en": "three people",
+      "start": 40.08,
+      "end": 41.4
+     },
+     {
+      "who": "You",
+      "ko": "창가 자리로 바꿀 수 있어요?",
+      "roman": "",
+      "en": "a window seat",
+      "start": 43.4,
+      "end": 45.14
+     },
+     {
+      "who": "You",
+      "ko": "프런트*에 놔 주세요*.",
+      "roman": "Peureonteue nwa juseyo.",
+      "en": "Please leave it at the front desk.",
+      "start": 47.14,
+      "end": 48.28,
+      "group": "~에 놔 주세요|Please leave it ~."
+     },
+     {
+      "who": "You",
+      "ko": "문 앞에 놔 주세요.",
+      "roman": "",
+      "en": "at the door",
+      "start": 50.28,
+      "end": 51.46
+     },
+     {
+      "who": "You",
+      "ko": "로비에 놔 주세요.",
+      "roman": "",
+      "en": "in the lobby",
+      "start": 53.46,
+      "end": 55.17
+     },
+     {
+      "who": "You",
+      "ko": "프런트에 놔 주세요.",
+      "roman": "",
+      "en": "at the front desk",
+      "start": 57.17,
+      "end": 58.31
+     },
+     {
+      "who": "You",
+      "ko": "여기에 놔 주세요.",
+      "roman": "",
+      "en": "here",
+      "start": 60.31,
+      "end": 61.7
+     },
+     {
+      "who": "You",
+      "ko": "테이블 위에 놔 주세요.",
+      "roman": "",
+      "en": "on the table",
+      "start": 63.7,
+      "end": 65.59
+     },
+     {
+      "who": "You",
+      "ko": "방 안에 놔 주세요.",
+      "roman": "",
+      "en": "in the room",
+      "start": 67.59,
+      "end": 68.87
+     }
+    ]
+   },
+   {
+    "slug": "travel-07-waiting-hear",
+    "no": "07E",
+    "label": "You may also hear",
+    "src": "/audio/travel/07-waiting-hear.mp3",
+    "duration": 13.0,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "예약하셨어요?",
+      "roman": "Yeyakasyeosseoyo?",
+      "en": "Do you have a reservation?",
+      "start": 0.3,
+      "end": 1.3
+     },
+     {
+      "who": "You",
+      "ko": "아니요, 안 했어요.",
+      "roman": "Aniyo, an haesseoyo.",
+      "en": "No, I don’t.",
+      "start": 1.9,
+      "end": 3.18
+     },
+     {
+      "who": "Staff",
+      "ko": "오늘은 마감됐어요.",
+      "roman": "Oneureun magamdwaesseoyo.",
+      "en": "We’re full for today.",
+      "start": 5.18,
+      "end": 6.65
+     },
+     {
+      "who": "You",
+      "ko": "내일은 돼요?",
+      "roman": "Naeireun dwaeyo?",
+      "en": "How about tomorrow?",
+      "start": 7.25,
+      "end": 8.12
+     },
+     {
+      "who": "Rider",
+      "ko": "지금 어디 계세요?",
+      "roman": "Jigeum eodi gyeseyo?",
+      "en": "Where are you right now?",
+      "start": 10.12,
+      "end": 11.16
+     },
+     {
+      "who": "You",
+      "ko": "로비에 있어요.",
+      "roman": "Robie isseoyo.",
+      "en": "I’m in the lobby.",
+      "start": 11.76,
+      "end": 12.67
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "travel-08-hotel",
+  "no": 8,
+  "title": "Hotel & Troubleshooting",
+  "short": "Hotel",
+  "ko": "호텔 · 상황 대처",
+  "tracks": [
+   {
+    "slug": "travel-08-hotel-dialogue-1",
+    "no": "08A",
+    "label": "At the front desk",
+    "src": "/audio/travel/08-hotel-dialogue-1.mp3",
+    "duration": 21.6,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "안녕하세요. 체크인하시겠어요?",
+      "roman": "Annyeonghaseyo. Chekeuinhasigesseoyo?",
+      "en": "Hello. Are you checking in?",
+      "start": 0.3,
+      "end": 2.36
+     },
+     {
+      "who": "You",
+      "ko": "네, 스미스로 예약했어요.",
+      "roman": "Ne, Seumiseuro yeyakaesseoyo.",
+      "en": "Yes, I have a reservation under Smith.",
+      "start": 2.96,
+      "end": 4.72
+     },
+     {
+      "who": "Staff",
+      "ko": "여권 보여 주시겠어요?",
+      "roman": "Yeogwon boyeo jusigesseoyo?",
+      "en": "May I see your passport?",
+      "start": 5.32,
+      "end": 6.9
+     },
+     {
+      "who": "You",
+      "ko": "여기 있어요. 몇 시부터 들어갈 수 있어요?",
+      "roman": "Yeogi isseoyo. Myeot sibuteo deureogal su isseoyo?",
+      "en": "Here you go. What time can I get into the room?",
+      "start": 7.5,
+      "end": 10.26
+     },
+     {
+      "who": "Staff",
+      "ko": "체크인은 3시부터입니다.",
+      "roman": "Chekeuineun se sibuteoimnida.",
+      "en": "Check-in starts at 3 p.m.",
+      "start": 10.86,
+      "end": 13.07
+     },
+     {
+      "who": "You",
+      "ko": "그럼 짐 좀 맡길 *수 있어요?*",
+      "roman": "Geureom jim jom matgil su isseoyo?",
+      "en": "Then could I leave my bags here?",
+      "start": 13.67,
+      "end": 15.17
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 이 보관증 가지고 계세요.",
+      "roman": "Ne, i bogwanjeung gajigo gyeseyo.",
+      "en": "Of course. Please keep this claim tag.",
+      "start": 15.77,
+      "end": 18.49
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 3시에 올게요.",
+      "roman": "Gamsahamnida. Se sie olgeyo.",
+      "en": "Thank you. I’ll be back at 3.",
+      "start": 19.09,
+      "end": 21.28
+     }
+    ]
+   },
+   {
+    "slug": "travel-08-hotel-dialogue-2",
+    "no": "08B",
+    "label": "Calling from your room",
+    "src": "/audio/travel/08-hotel-dialogue-2.mp3",
+    "duration": 22.2,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "여보세요, 503호인데요.",
+      "roman": "Yeoboseyo, obaeksam hoindeyo.",
+      "en": "Hello, this is room 503.",
+      "start": 0.3,
+      "end": 2.28
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 무엇을 도와드릴까요?",
+      "roman": "Ne, mueoseul dowadeurilkkayo?",
+      "en": "Yes, how can I help you?",
+      "start": 2.88,
+      "end": 4.96
+     },
+     {
+      "who": "You",
+      "ko": "와이파이가 *안 돼요*.",
+      "roman": "Waipaiga an dwaeyo.",
+      "en": "The Wi-Fi isn’t working.",
+      "start": 5.56,
+      "end": 6.93
+     },
+     {
+      "who": "Staff",
+      "ko": "죄송합니다. 바로 확인해 드리겠습니다.",
+      "roman": "Joesonghamnida. Baro hwaginhae deurigetseumnida.",
+      "en": "I’m sorry. I’ll check it right away.",
+      "start": 7.53,
+      "end": 10.86
+     },
+     {
+      "who": "You",
+      "ko": "수건도 두 장 더 주세요.",
+      "roman": "Sugeondo du jang deo juseyo.",
+      "en": "Two more towels as well, please.",
+      "start": 11.46,
+      "end": 13.42
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 방으로 가져다드리겠습니다.",
+      "roman": "Ne, bangeuro gajyeodadeurigetseumnida.",
+      "en": "Certainly. We’ll bring them to your room.",
+      "start": 14.02,
+      "end": 16.2
+     },
+     {
+      "who": "You",
+      "ko": "내일 아침 8시에 택시 좀 *불러 주세요*.",
+      "roman": "Naeil achim yeodeol sie taeksi jom bulleo juseyo.",
+      "en": "Please call me a taxi for 8 tomorrow morning.",
+      "start": 16.8,
+      "end": 19.36
+     },
+     {
+      "who": "Staff",
+      "ko": "네, 8시로 예약해 드리겠습니다.",
+      "roman": "Ne, yeodeol siro yeyakae deurigetseumnida.",
+      "en": "Certainly. I’ll book one for 8.",
+      "start": 19.96,
+      "end": 21.86
+     }
+    ]
+   },
+   {
+    "slug": "travel-08-hotel-slow",
+    "no": "08C",
+    "label": "Slow: repeat your lines",
+    "src": "/audio/travel/08-hotel-slow.mp3",
+    "duration": 77.7,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "네, 스미스로 예약했어요.",
+      "roman": "Ne, Seumiseuro yeyakaesseoyo.",
+      "en": "Yes, I have a reservation under Smith.",
+      "start": 0.3,
+      "end": 6.97
+     },
+     {
+      "who": "You",
+      "ko": "여기 있어요. 몇 시부터 들어갈 수 있어요?",
+      "roman": "Yeogi isseoyo. Myeot sibuteo deureogal su isseoyo?",
+      "en": "Here you go. What time can I get into the room?",
+      "start": 9.97,
+      "end": 18.35
+     },
+     {
+      "who": "You",
+      "ko": "그럼 짐 좀 맡길 *수 있어요?*",
+      "roman": "Geureom jim jom matgil su isseoyo?",
+      "en": "Then could I leave my bags here?",
+      "start": 21.35,
+      "end": 27.63
+     },
+     {
+      "who": "You",
+      "ko": "감사합니다. 3시에 올게요.",
+      "roman": "Gamsahamnida. Se sie olgeyo.",
+      "en": "Thank you. I’ll be back at 3.",
+      "start": 30.63,
+      "end": 38.28
+     },
+     {
+      "who": "You",
+      "ko": "여보세요, 503호인데요.",
+      "roman": "Yeoboseyo, obaeksam hoindeyo.",
+      "en": "Hello, this is room 503.",
+      "start": 41.28,
+      "end": 47.8
+     },
+     {
+      "who": "You",
+      "ko": "와이파이가 *안 돼요*.",
+      "roman": "Waipaiga an dwaeyo.",
+      "en": "The Wi-Fi isn’t working.",
+      "start": 50.8,
+      "end": 56.78
+     },
+     {
+      "who": "You",
+      "ko": "수건도 두 장 더 주세요.",
+      "roman": "Sugeondo du jang deo juseyo.",
+      "en": "Two more towels as well, please.",
+      "start": 59.78,
+      "end": 65.68
+     },
+     {
+      "who": "You",
+      "ko": "내일 아침 8시에 택시 좀 *불러 주세요*.",
+      "roman": "Naeil achim yeodeol sie taeksi jom bulleo juseyo.",
+      "en": "Please call me a taxi for 8 tomorrow morning.",
+      "start": 68.68,
+      "end": 77.45
+     }
+    ]
+   },
+   {
+    "slug": "travel-08-hotel-patterns",
+    "no": "08D",
+    "label": "Key patterns",
+    "src": "/audio/travel/08-hotel-patterns.mp3",
+    "duration": 70.9,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "에어컨이 *안 돼요*.",
+      "roman": "Eeokeoni an dwaeyo.",
+      "en": "The air conditioner isn’t working.",
+      "start": 0.3,
+      "end": 1.23,
+      "group": "~ 안 돼요|~ isn’t working."
+     },
+     {
+      "who": "You",
+      "ko": "와이파이 안 돼요.",
+      "roman": "",
+      "en": "Wi-Fi",
+      "start": 3.23,
+      "end": 4.43
+     },
+     {
+      "who": "You",
+      "ko": "에어컨 안 돼요.",
+      "roman": "",
+      "en": "the AC",
+      "start": 6.43,
+      "end": 7.58
+     },
+     {
+      "who": "You",
+      "ko": "카드키 안 돼요.",
+      "roman": "",
+      "en": "the key card",
+      "start": 9.58,
+      "end": 11.16
+     },
+     {
+      "who": "You",
+      "ko": "온수 안 돼요.",
+      "roman": "",
+      "en": "hot water",
+      "start": 13.16,
+      "end": 14.67
+     },
+     {
+      "who": "You",
+      "ko": "티비 안 돼요.",
+      "roman": "",
+      "en": "the TV",
+      "start": 16.67,
+      "end": 17.74
+     },
+     {
+      "who": "You",
+      "ko": "콘센트 안 돼요.",
+      "roman": "",
+      "en": "the outlet",
+      "start": 19.74,
+      "end": 20.69
+     },
+     {
+      "who": "You",
+      "ko": "늦게 체크아웃할 *수 있어요?*",
+      "roman": "Neutge chekeuautal su isseoyo?",
+      "en": "Can I check out late?",
+      "start": 22.69,
+      "end": 24.54,
+      "group": "~ 수 있어요?|Can I ~?"
+     },
+     {
+      "who": "You",
+      "ko": "짐 맡길 수 있어요?",
+      "roman": "",
+      "en": "leave my bags",
+      "start": 26.54,
+      "end": 27.61
+     },
+     {
+      "who": "You",
+      "ko": "일찍 체크인할 수 있어요?",
+      "roman": "",
+      "en": "check in early",
+      "start": 29.61,
+      "end": 31.54
+     },
+     {
+      "who": "You",
+      "ko": "늦게 체크아웃할 수 있어요?",
+      "roman": "",
+      "en": "check out late",
+      "start": 33.54,
+      "end": 35.39
+     },
+     {
+      "who": "You",
+      "ko": "방 바꿀 수 있어요?",
+      "roman": "",
+      "en": "change rooms",
+      "start": 37.39,
+      "end": 39.22
+     },
+     {
+      "who": "You",
+      "ko": "하루 더 묵을 수 있어요?",
+      "roman": "",
+      "en": "stay another night",
+      "start": 41.22,
+      "end": 42.65
+     },
+     {
+      "who": "You",
+      "ko": "택시 부를 수 있어요?",
+      "roman": "",
+      "en": "get a taxi",
+      "start": 44.65,
+      "end": 46.55
+     },
+     {
+      "who": "You",
+      "ko": "구급차 좀 *불러 주세요*.",
+      "roman": "Gugeupcha jom bulleo juseyo.",
+      "en": "Please call an ambulance.",
+      "start": 48.55,
+      "end": 49.87,
+      "group": "~ 불러 주세요|Please call ~."
+     },
+     {
+      "who": "You",
+      "ko": "택시 불러 주세요.",
+      "roman": "",
+      "en": "a taxi",
+      "start": 51.87,
+      "end": 53.14
+     },
+     {
+      "who": "You",
+      "ko": "구급차 불러 주세요.",
+      "roman": "",
+      "en": "an ambulance",
+      "start": 55.14,
+      "end": 57.32
+     },
+     {
+      "who": "You",
+      "ko": "경찰 불러 주세요.",
+      "roman": "",
+      "en": "the police",
+      "start": 59.32,
+      "end": 60.97
+     },
+     {
+      "who": "You",
+      "ko": "의사 불러 주세요.",
+      "roman": "",
+      "en": "a doctor",
+      "start": 62.97,
+      "end": 64.01
+     },
+     {
+      "who": "You",
+      "ko": "매니저 불러 주세요.",
+      "roman": "",
+      "en": "the manager",
+      "start": 66.01,
+      "end": 67.35
+     },
+     {
+      "who": "You",
+      "ko": "통역 불러 주세요.",
+      "roman": "",
+      "en": "an interpreter",
+      "start": 69.35,
+      "end": 70.55
+     }
+    ]
+   },
+   {
+    "slug": "travel-08-hotel-hear",
+    "no": "08E",
+    "label": "You may also hear",
+    "src": "/audio/travel/08-hotel-hear.mp3",
+    "duration": 14.8,
+    "lines": [
+     {
+      "who": "Staff",
+      "ko": "성함이 어떻게 되세요?",
+      "roman": "Seonghami eotteoke doeseyo?",
+      "en": "May I have your name?",
+      "start": 0.3,
+      "end": 2.28
+     },
+     {
+      "who": "You",
+      "ko": "스미스예요.",
+      "roman": "Seumiseuyeyo.",
+      "en": "It’s Smith.",
+      "start": 2.88,
+      "end": 3.77
+     },
+     {
+      "who": "Staff",
+      "ko": "보증금이 있습니다.",
+      "roman": "Bojeunggeumi itseumnida.",
+      "en": "There’s a deposit.",
+      "start": 5.77,
+      "end": 7.24
+     },
+     {
+      "who": "You",
+      "ko": "언제 돌려받아요?",
+      "roman": "Eonje dollyeobadayo?",
+      "en": "When do I get it back?",
+      "start": 7.84,
+      "end": 8.87
+     },
+     {
+      "who": "Staff",
+      "ko": "조식은 7시부터입니다.",
+      "roman": "Josigeun ilgop sibuteoimnida.",
+      "en": "Breakfast starts at 7.",
+      "start": 10.87,
+      "end": 12.77
+     },
+     {
+      "who": "You",
+      "ko": "어디서 먹어요?",
+      "roman": "Eodiseo meogeoyo?",
+      "en": "Where is it served?",
+      "start": 13.37,
+      "end": 14.47
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "travel-09-cheatsheet",
+  "no": 9,
+  "title": "Quick Survival Cheat Sheet",
+  "short": "Cheat Sheet",
+  "ko": "생존 표현 카드",
+  "tracks": [
+   {
+    "slug": "travel-09-cheatsheet",
+    "no": "09",
+    "label": "Point and show",
+    "src": "/audio/travel/09-cheatsheet.mp3",
+    "duration": 57.6,
+    "lines": [
+     {
+      "who": "You",
+      "ko": "한국어를 잘 못해요. 제가 가리키는 문장을 봐 주세요.",
+      "roman": "",
+      "en": "I don’t speak much Korean. Please look at the sentence I’m pointing to.",
+      "start": 0.3,
+      "end": 3.92
+     },
+     {
+      "who": "You",
+      "ko": "이거 주세요.",
+      "roman": "Igeo juseyo.",
+      "en": "This one, please.",
+      "start": 5.92,
+      "end": 6.7,
+      "group": "Anywhere"
+     },
+     {
+      "who": "You",
+      "ko": "얼마예요?",
+      "roman": "Eolmayeyo?",
+      "en": "How much is it?",
+      "start": 8.7,
+      "end": 9.99
+     },
+     {
+      "who": "You",
+      "ko": "카드 돼요?",
+      "roman": "Kadeu dwaeyo?",
+      "en": "Do you take cards?",
+      "start": 11.99,
+      "end": 12.66
+     },
+     {
+      "who": "You",
+      "ko": "화장실 어디예요?",
+      "roman": "Hwajangsil eodiyeyo?",
+      "en": "Where’s the restroom?",
+      "start": 14.66,
+      "end": 15.95
+     },
+     {
+      "who": "You",
+      "ko": "한국 전화번호가 없어요.",
+      "roman": "Hanguk jeonhwabeonhoga eopseoyo.",
+      "en": "I don’t have a Korean number.",
+      "start": 17.95,
+      "end": 19.9
+     },
+     {
+      "who": "You",
+      "ko": "안 맵게 해 주세요.",
+      "roman": "An maepge hae juseyo.",
+      "en": "Not spicy, please.",
+      "start": 21.9,
+      "end": 22.99,
+      "group": "Food"
+     },
+     {
+      "who": "You",
+      "ko": "땅콩 알레르기가 있어요.",
+      "roman": "Ttangkong allereugiga isseoyo.",
+      "en": "I’m allergic to peanuts.",
+      "start": 24.99,
+      "end": 26.86
+     },
+     {
+      "who": "You",
+      "ko": "포장해 주세요.",
+      "roman": "Pojanghae juseyo.",
+      "en": "To go, please.",
+      "start": 28.86,
+      "end": 29.7
+     },
+     {
+      "who": "You",
+      "ko": "이 주소로 가 주세요.",
+      "roman": "I jusoro ga juseyo.",
+      "en": "Take me to this address.",
+      "start": 31.7,
+      "end": 33.42,
+      "group": "Getting around"
+     },
+     {
+      "who": "You",
+      "ko": "여기서 내려 주세요.",
+      "roman": "Yeogiseo naeryeo juseyo.",
+      "en": "Let me out here, please.",
+      "start": 35.42,
+      "end": 37.69
+     },
+     {
+      "who": "You",
+      "ko": "길을 잃었어요.",
+      "roman": "Gireul ireosseoyo.",
+      "en": "I’m lost.",
+      "start": 39.69,
+      "end": 40.8
+     },
+     {
+      "who": "You",
+      "ko": "도와주세요!",
+      "roman": "Dowajuseyo!",
+      "en": "Please help me!",
+      "start": 42.8,
+      "end": 43.94,
+      "group": "Emergency"
+     },
+     {
+      "who": "You",
+      "ko": "약국 어디예요?",
+      "roman": "Yakguk eodiyeyo?",
+      "en": "Where’s a pharmacy?",
+      "start": 45.94,
+      "end": 47.31
+     },
+     {
+      "who": "You",
+      "ko": "병원에 가야 돼요.",
+      "roman": "Byeongwone gaya dwaeyo.",
+      "en": "I need to go to a hospital.",
+      "start": 49.31,
+      "end": 50.4
+     },
+     {
+      "who": "You",
+      "ko": "여권을 잃어버렸어요.",
+      "roman": "Yeogwoneul ireobeoryeosseoyo.",
+      "en": "I lost my passport.",
+      "start": 52.4,
+      "end": 53.78
+     },
+     {
+      "who": "You",
+      "ko": "영어 할 수 있는 분 있어요?",
+      "roman": "Yeongeo hal su inneun bun isseoyo?",
+      "en": "Does anyone speak English?",
+      "start": 55.78,
+      "end": 57.28
+     }
+    ]
+   }
+  ]
+ }
+]
