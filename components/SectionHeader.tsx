@@ -18,7 +18,7 @@ type Props = {
 export function SectionHeader({ label, axis, more, desc, id }: Props) {
   return (
     <>
-      <div className={`section-header${desc ? ' section-header--with-desc' : ''}`}>
+      <div className={`section-header${desc ? ' section-header--with-desc' : ''}${axis ? ' section-header--axis' : ''}`}>
         <h2 id={id} className="section-header__label">
           {/* 대분류 이름은 자동 번역에서 뺀다 — 브라우저 번역이 'Korean' 을 '한국인'으로 바꿔 뜻이 달라진다 */}
           {axis && <span className="section-header__axis notranslate" translate="no">{axis}</span>}

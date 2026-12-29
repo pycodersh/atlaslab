@@ -10,6 +10,8 @@ import { proseCss, PROSE_FONT } from '@/lib/blog/proseCss'
 import { ArticleAppBanner } from '@/components/blog/ArticleAppBanner'
 import { COOK_AT_HOME_SLUGS } from '@/lib/blog/appCta'
 import { groupKeyOf, topicSectionKey, TOPIC_APPS } from '@/lib/blog/sections'
+import { articleHomes } from '@/lib/blog/articleHome'
+import { ArticleCrumbs } from '@/components/blog/ArticleCrumbs'
 import { KlookBanner } from '@/components/affiliate/KlookBanner'
 import { ItalkiBanner } from '@/components/blog/ItalkiBanner'
 import { SaveActions } from '@/components/SaveActions'
@@ -230,6 +232,7 @@ export default async function AppBlogPostPage({
   const bodyFont = PROSE_FONT
 
   const info = getAppInfo(app)
+  const homes = articleHomes({ app, slug, title: post.title, category: post.category })
 
   // 카드와 같은 함수를 쓴다 — 대표 이미지가 있으면 그것을, 없으면 본문에서 뽑는다.
   // null 이면 히어로에 영역 자체를 만들지 않는다.
@@ -253,7 +256,9 @@ export default async function AppBlogPostPage({
         group={groupKeyOf(app, post.category)}
       />
       <style>{`
-        html, body { overflow-x: hidden; scrollbar-gutter: stable; }
+        /* 스크롤바 자리는 html 에만 잡는다 — body 에도 잡으면 오른쪽에 빈 띠(15px)가 하나 더 생긴다 */
+        html { overflow-x: hidden; scrollbar-gutter: stable; }
+        body { overflow-x: hidden; }
 
         /* ── Layout ──────────────────────────────────────────── */
         /* 블로그 INSIGHTS 와 같은 폭: 바깥 760px + 좌우 40px = 본문 680px
@@ -283,6 +288,9 @@ export default async function AppBlogPostPage({
           letter-spacing: 0.15em; text-transform: uppercase;
           color: #C8102E; margin: 0 0 14px;
         }
+        /* 누르는 영역만 넓히고 자리는 그대로 둔다 */
+        .art-kicker a { display: inline-block; color: inherit; text-decoration: none; padding: 8px 0; margin: -8px 0; }
+        .art-kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
         .art-h1 {
           font-family: ${SERIF};
@@ -355,13 +363,10 @@ export default async function AppBlogPostPage({
       {/* ── Hero ── */}
       <section style={{ background: '#121212', paddingBottom: 32 }}>
         <div className="art-wrap" style={{ paddingTop: 32 }}>
-          <Link href="/blog" className="art-back">← Articles</Link>
-
-          {post.category ? (
-            <p className="art-kicker">{post.category}</p>
-          ) : post.tags?.length > 0 ? (
-            <p className="art-kicker">{post.tags[0]}</p>
-          ) : null}
+          {/* 이 글이 실린 목록으로 돌아간다. 이름은 목록 탭 · 칩과 같은 것을 쓴다 */}
+          {homes.length > 0 ? <ArticleCrumbs homes={homes} /> : (
+            <Link href={`/blog/${locale}`} className="art-back">← Articles</Link>
+          )}
 
           <h1 className="art-h1">{post.title}</h1>
 

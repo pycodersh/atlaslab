@@ -167,7 +167,7 @@ export default async function AtlasLabHome() {
   const learnCards: GatewayCard[] = [
     {
       key: 'phrases', title: tabLabel('phrases'),
-      desc: 'Master useful Korean phrases for cafes, restaurants, and daily life.',
+      desc: 'The exact lines to say in cafes, restaurants, and daily life.',
       href: '/learn-korean/phrases', thumb: thumbOf('giving-seat-elderly-korea-bus'), thumbAlt: 'K-Patto webtoon scene of a student giving up his bus seat to an elderly woman in Seoul',
     },
     {
@@ -525,7 +525,7 @@ export default async function AtlasLabHome() {
       {/* ── Our Apps ── */}
       <div id="resources">
         <div className="wrap products-wrap">
-          <SectionHeader axis={AXIS_LABELS.apps} />
+          <SectionHeader axis={AXIS_LABELS.apps} desc="Interactive apps to practise Korean and cook Korean food at home." />
           <div className="products-grid">
             {PRODUCTS.map(p => (
               <div key={p.name} className={`pcard${p.visual ? ' has-visual' : ''}`}>
@@ -570,8 +570,8 @@ export default async function AtlasLabHome() {
 
       {/* ── 게이트웨이 — 최신 글 나열 대신 주제별 목록으로 들어가는 흰 카드(Learn Korean 2장 · Travel & Life 3장) ── */}
       <div className="wrap gw-wrap">
-        <GatewaySection id="learn-korean" variant="learn" title={AXIS_LABELS.korean} desc="Start with essential phrases and basics." cards={learnCards} />
-        <GatewaySection id="travel-life" variant="guide" title={AXIS_LABELS.guides} desc="Solve everyday problems and enjoy your trip." cards={guideCards} />
+        <GatewaySection id="learn-korean" variant="learn" title={AXIS_LABELS.korean} desc="Free reading guides to real-life phrases, Hangul and grammar." cards={learnCards} />
+        <GatewaySection id="travel-life" variant="guide" title={AXIS_LABELS.guides} desc="Practical articles on where to go, what to eat and how things work." cards={guideCards} />
         <ToolsHubBanner />
       </div>
 

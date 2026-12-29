@@ -134,6 +134,9 @@ export function HomeCategoryBar({ tabs }: { tabs: HomeTab[] }) {
           transition: transform .3s cubic-bezier(.4, 0, .2, 1), width .3s cubic-bezier(.4, 0, .2, 1), opacity .2s;
         }
         @media (max-width: 640px) { .hcat-scroll { gap: 24px; } .hcat-tab { font-size: 13.5px; } }
+        /* 폰에서는 네 탭이 스크롤 없이 한 줄에 다 보이게 양끝으로 나눠 놓는다 */
+        @media (max-width: 440px) { .hcat-scroll { gap: 6px; justify-content: space-between; } .hcat-tab { font-size: 13px; padding: 12px 0; letter-spacing: 0; } }
+        @media (max-width: 350px) { .hcat-tab { font-size: 11.5px; } }
         @media (prefers-reduced-motion: reduce) { .hcat-indicator, .hcat-tab { transition: none; } }
         /* 바로 이동한 섹션 머리가 메뉴 + 바 밑에 가리지 않게 */
         ${tabs.map(t => `#${t.id}`).join(', ')} { scroll-margin-top: ${NAV_H + BAR_H + 12}px; }

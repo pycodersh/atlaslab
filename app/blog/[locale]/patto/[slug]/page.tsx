@@ -145,7 +145,9 @@ export default async function BlogPostPage({
         image={ogImageForPost(thumbnailForPost(post.slug, post.content, post.thumbnail), post.title).url}
       />
       <style>{`
-        html, body { overflow-x: hidden; scrollbar-gutter: stable; }
+        /* 스크롤바 자리는 html 에만 잡는다 — body 에도 잡으면 오른쪽에 빈 띠(15px)가 하나 더 생긴다 */
+        html { overflow-x: hidden; scrollbar-gutter: stable; }
+        body { overflow-x: hidden; }
 
         /* ── Layout ──────────────────────────────────────────── */
         /* 블로그 INSIGHTS 와 같은 폭: 바깥 760px + 좌우 40px = 본문 680px
@@ -224,7 +226,7 @@ export default async function BlogPostPage({
       {/* ── Hero ── */}
       <section style={{ background: '#121212', paddingBottom: 32 }}>
         <div className="art-wrap" style={{ paddingTop: 32 }}>
-          <Link href="/blog" className="art-back">← Articles</Link>
+          <Link href={`/blog/${locale}`} className="art-back">← Articles</Link>
 
           {post.category ? (
             <p className="art-kicker">{post.category}</p>

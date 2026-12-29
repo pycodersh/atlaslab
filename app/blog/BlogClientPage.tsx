@@ -1,10 +1,11 @@
 'use client'
 
-import { Fragment, type CSSProperties } from 'react'
+import { Fragment, useEffect, type CSSProperties } from 'react'
 import { BASICS_ACCENTS, basicsSceneThumb } from '@/lib/blog/basicsScene'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { DEFAULT_TAB, familyOf, familyTabs, groupKeyOf, layoutForKey, tabDescription, tabLabel } from '@/lib/blog/sections'
+import { rememberList } from '@/lib/blog/lastList'
 import { SectionHeader } from '@/components/SectionHeader'
 import type { BlogThumbnail } from '@/lib/blog/thumbnail'
 import type { BlogCard } from '@/lib/blog/indexView'
@@ -92,6 +93,8 @@ export function BlogClientPage({
   const lang: 'EN' | 'KO' = activeLang === 'ko' ? 'KO' : 'EN'
   const router = useRouter()
   const isExplore = activeTab === 'explore-korea'
+  // 두 목록에 실린 글의 뒤로가기가 방금 본 목록으로 오게 한다(components/blog/ArticleCrumbs)
+  useEffect(() => { rememberList(activeTab) }, [activeTab])
   const goRegion = (region: string | null) => router.push(buildUrl(activeTab, { sub: activeSub, region, view: activeView }), { scroll: false })
   // 격자로 그릴지 세로 리스트로 그릴지는 홈과 같은 기준(sections.ts)을 본다
   const isList = layoutForKey(activeTab) === 'list'
@@ -126,8 +129,9 @@ export function BlogClientPage({
     <>
       <style>{`
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        /* 스크롤바 자리는 html 에만 잡는다 — body 에도 잡으면 오른쪽에 빈 띠(15px)가 하나 더 생긴다 */
         html { scroll-behavior: smooth; overflow-x: hidden; scrollbar-gutter: stable; }
-        body { background: #F9F8F6; color: #111; overflow-x: hidden; scrollbar-gutter: stable; }
+        body { background: #F9F8F6; color: #111; overflow-x: hidden; }
 
         /* ── Hero ──────────────────────────────────────────────────── */
         /* 아래 여백은 탭 바(.bl-filterbar, padding-top 32px)와 붙는 자리라
@@ -224,34 +228,30 @@ export function BlogClientPage({
         .bl-tab.active { color: #111; font-weight: 700; border-bottom-color: #C8102E; }
 
         /* ── Sub-category chips ────────────────────────────────────── */
-        /* 매거진식 텍스트 필터 — 테두리 · 배경 없이 글자와 얇은 밑줄로만 상태를 보인다.
-           가로로 스크롤되고 스크롤바는 숨긴다. 줄이 화면보다 길면 오른쪽 끝이 잘려 보여 더 있다는 걸 알려 준다.
-           위아래 패딩은 손가락 표적(높이 약 36px)을 위한 것이고, 활성 밑줄은 글자 바로 아래 오도록 border 로 그린다. */
+        /* 알약 필터 — 1차 탭(빨간 밑줄)과 모양을 달리해 어느 쪽이 큰 분류인지 바로 보이게 한다.
+           좁은 화면에서는 잘리지 않고 다음 줄로 넘어간다. */
         .bl-subbar {
-          display: flex; gap: 24px;
+          display: flex; flex-wrap: wrap; gap: 8px;
           margin: -16px 0 28px;
-          overflow-x: auto; -webkit-overflow-scrolling: touch;
-          scrollbar-width: none;
         }
-        .bl-subbar::-webkit-scrollbar { display: none; }
         .bl-chip {
           flex-shrink: 0; white-space: nowrap;
-          display: inline-flex; align-items: baseline;
+          display: inline-flex; align-items: center;
+          height: 34px; padding: 0 14px;
           font-family: ${BODY};
-          font-size: 14px; font-weight: 400; line-height: 1.2;
-          color: #737373; text-decoration: none;
-          padding: 8px 0 4px;
-          border-bottom: 2px solid transparent;
-          transition: color 0.15s, border-color 0.15s;
+          font-size: 13px; font-weight: 500; line-height: 1;
+          color: #57534E; text-decoration: none;
+          background: #fff; border: 1px solid #D6D3D1; border-radius: 999px;
+          transition: color 0.15s, border-color 0.15s, background 0.15s;
         }
-        .bl-chip:hover { color: #171717; }
-        .bl-chip.active { color: #171717; font-weight: 600; border-bottom-color: #171717; }
-        .bl-chip-n { margin-left: 4px; font-size: 12px; font-weight: 400; color: #A3A3A3; font-variant-numeric: tabular-nums; }
-        .bl-chip.active .bl-chip-n { color: #404040; font-weight: 500; }
+        .bl-chip:hover { color: #171717; border-color: #A8A29E; }
+        .bl-chip.active { color: #fff; font-weight: 600; background: #171717; border-color: #171717; }
+        .bl-chip:focus-visible { outline: 2px solid #9E2B25; outline-offset: 2px; }
+        .bl-chip-n { margin-left: 5px; font-size: 12px; font-weight: 400; color: #78716C; font-variant-numeric: tabular-nums; }
+        .bl-chip.active .bl-chip-n { color: #D6D3D1; }
         .bl-chip-short { display: none; }
         /* 폰은 짧은 이름만, 개수 없이 — 칩 2~3개와 All 이 스크롤 없이 한 줄에 들어온다 */
         @media (max-width: 700px) {
-          .bl-subbar { gap: 20px; }
           .bl-chip-full, .bl-chip-n { display: none; }
           .bl-chip-short { display: inline; }
         }
@@ -276,11 +276,10 @@ export function BlogClientPage({
         .bl-vbtn:hover { color: #111; background: #F5F5F4; }
         .bl-vbtn.active { background: #C8102E; color: #fff; }
         .bl-vbtn:focus-visible { outline: 2px solid #9E2B25; outline-offset: 2px; }
-        /* 폰: 칩은 이름만(위 규칙), 드롭다운은 개수 없이, Grid/Map 은 아이콘만 — 한 줄에 다 들어온다 */
+        /* 폰: 칩이 윗줄, 지역 드롭다운(왼쪽) + Grid/Map(오른쪽)이 아랫줄 — 한 줄에 넣으면 칩이 드롭다운에 가려 잘린다 */
         @media (max-width: 700px) {
-          .bl-xrow { gap: 10px; }
-          .bl-xrow .bl-subbar { gap: 16px; }
-          .bl-xctl { gap: 6px; }
+          .bl-xrow { flex-direction: column; align-items: stretch; gap: 10px; }
+          .bl-xctl { justify-content: space-between; }
           .bl-region { padding: 0 26px 0 10px; font-size: 12.5px; }
           .bl-region-chev { right: 9px; }
           .bl-region-full { display: none; }

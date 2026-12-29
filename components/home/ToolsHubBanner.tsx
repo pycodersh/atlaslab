@@ -78,7 +78,7 @@ export function ToolsHubBanner() {
         }
       `}</style>
 
-      <SectionHeader id="gw-tools" axis={AXIS_LABELS.tools} desc="Field-tested tools to solve everyday trip questions on the go." />
+      <SectionHeader id="gw-tools" axis={AXIS_LABELS.tools} desc="On-the-go utilities for transit, money, weather and more." />
 
       <div className="thb-grid">
         {FEATURED.map(tool => (

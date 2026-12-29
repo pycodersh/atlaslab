@@ -284,7 +284,7 @@ export function tabLabel(tabKey: string): string {
  */
 const TAB_DESCRIPTION: Record<string, string> = {
   korean: 'Start with Hangul and the basics, then practise the real-life phrases locals use every day.',
-  phrases: 'Essential real-life expressions used by locals in cafes, convenience stores, and daily life.',
+  phrases: 'The Korean lines to say in real situations, from ordering food to chatting with friends, with pronunciation and context.',
   basics: 'From Hangul syllable blocks to core grammar — foundational rules explained simply.',
   'explore-korea': "Hotels, destinations and hot spots — curated guides to the best of Korea.",
   food: 'Authentic culinary culture, seasonal dishes, and dining etiquette in Korea.',
