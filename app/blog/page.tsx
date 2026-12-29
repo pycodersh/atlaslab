@@ -58,8 +58,12 @@ export default async function BlogIndexPage() {
 
   // 쿼리를 읽기 전(정적 HTML · 크롤러)에는 기본 탭 화면을 그대로 보여 준다
   return (
-    <Suspense fallback={<BlogClientPage {...blogIndexView(cards, {})} headingTag="div" />}>
-      <BlogIndexFromQuery cards={cards} />
-    </Suspense>
+    <>
+      {/* 쿼리가 붙은 주소면 그리기 전에 표시해 둔다 — 기본 탭 글자를 감추는 CSS(BlogClientPage .bl-pending)가 이걸 본다 */}
+      <script dangerouslySetInnerHTML={{ __html: "if(/[?&](tab|lang|page)=/.test(location.search))document.documentElement.setAttribute('data-blog-query','')" }} />
+      <Suspense fallback={<BlogClientPage {...blogIndexView(cards, {})} headingTag="div" pending />}>
+        <BlogIndexFromQuery cards={cards} />
+      </Suspense>
+    </>
   )
 }

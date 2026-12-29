@@ -85,6 +85,9 @@ const CITY_WORDS: { id: CityId; re: RegExp }[] = HOTSPOT_CITIES.map(c => ({
 
 const spotWords = (s: PlacedSpot) => [s.name.replace(/ (?:&|and) .*/, ''), s.name.split(' & ')[1]].filter(Boolean) as string[]
 
+/** 제목 · 슬러그에 도시 이름이 없지만 한 도시 이야기인 글 */
+const REGION_OVERRIDES: Record<string, CityId[]> = { 'gwangjang-market-guide': ['seoul'] }
+
 /** <StayMap id="..."> — 본문에서 호텔 지도 id 를 뽑는다(서버에서 카드 만들 때 한 번) */
 export const stayMapIdOf = (content: string | null | undefined) => content?.match(/<StayMap\s+id="([^"]+)"/)?.[1] ?? null
 
@@ -110,7 +113,7 @@ export function exploreGeoOf(p: { slug: string; title: string; description: stri
   // 3) 제목의 도시 이름 + 제목 · 요약의 명소 이름
   // 슬러그도 본다 — 'gocheok-sky-dome-concert-guide-seoul' 처럼 제목에 없는 도시를 슬러그가 말하는 글이 있다
   const named0 = `${p.title} ${p.slug.replace(/-/g, ' ')}`
-  const regions = CITY_WORDS.filter(c => c.re.test(named0)).map(c => c.id)
+  const regions = REGION_OVERRIDES[p.slug] ?? CITY_WORDS.filter(c => c.re.test(named0)).map(c => c.id)
   if (!regions.length) return { regions: [], area: null, ll: null }
   const text = `${p.title} ${p.description ?? ''}`
   const named = PLACED_SPOTS.filter(s => s.ll && regions.includes(s.city) && spotWords(s).some(w => text.includes(w)))
@@ -121,4 +124,16 @@ export function exploreGeoOf(p: { slug: string; title: string; description: stri
     // 도시가 둘이면(Seoul vs Busan) 핀 하나로 대표할 수 없다
     ll: regions.length === 1 ? medoid(named.map(s => s.ll!)) : null,
   }
+}
+
+/** 도시가 정해지지 않은 글(전국 이야기)의 묶음 id */
+export const ACROSS_KOREA = 'across'
+
+/** 글을 도시별로 묶는다 — 도시 순서는 EXPLORE_REGIONS, 도시가 없는 글은 맨 끝 Across Korea.
+ *  두 도시 이야기(서울 vs 부산)는 양쪽에 다 넣는다 — 묶음의 글 수가 지역 필터 · 지도 숫자와 같아진다 */
+export function groupByRegion<T extends { geo?: ExploreGeo }>(posts: T[]): { id: string; name: string; posts: T[] }[] {
+  return [
+    ...EXPLORE_REGIONS.map(r => ({ id: r.id as string, name: r.name, posts: posts.filter(p => p.geo?.regions.includes(r.id)) })),
+    { id: ACROSS_KOREA, name: 'Across Korea', posts: posts.filter(p => !p.geo?.regions.length) },
+  ].filter(g => g.posts.length > 0)
 }

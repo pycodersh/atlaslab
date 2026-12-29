@@ -1,7 +1,7 @@
 import { DEFAULT_TAB, KOREAN_TAB, groupKeyOf, isValidTab, postMatchesTab, tabLabel } from '@/lib/blog/sections'
 import { KEEP_EMPTY_SUB_CHIPS, isCrossListed, isValidSubcategory, subcategoriesFor, subcategoriesOf } from '@/lib/blog/subcategories'
 import type { BlogThumbnail } from '@/lib/blog/thumbnail'
-import { EXPLORE_REGIONS, type ExploreGeo } from '@/lib/blog/exploreRegions'
+import { ACROSS_KOREA, EXPLORE_REGIONS, groupByRegion, type ExploreGeo } from '@/lib/blog/exploreRegions'
 
 /** 지역 필터 · 지도 보기는 Explore Korea 탭에서만 쓴다 */
 export const EXPLORE_TAB = 'explore-korea'
@@ -29,6 +29,25 @@ export type BlogCard = {
 export type BlogQuery = { page?: string | null; tab?: string | null; lang?: string | null; sub?: string | null; region?: string | null; view?: string | null }
 
 const POSTS_PER_PAGE = 20
+
+/** 목록 안의 구역 — region 이 있으면 'View all' 이 그 지역 필터로 간다 */
+export type IndexSection = { key: string; title: string; desc?: string; total: number; posts: BlogCard[]; region?: string }
+
+/** Explore Korea 격자의 도시 구역 — 도시마다 앞쪽 6편. 한 줄(3편)을 못 채우는 도시들은 More Cities 한 구역으로 모은다 */
+const PER_CITY = 6
+const MIN_CITY = 3
+function citySections(posts: BlogCard[]): IndexSection[] {
+  const groups = groupByRegion(posts)
+  const across = groups.filter(g => g.id === ACROSS_KOREA)
+  const cities = groups.filter(g => g.id !== ACROSS_KOREA)
+  const big = cities.filter(g => g.posts.length >= MIN_CITY)
+  const small = [...new Set(cities.filter(g => g.posts.length < MIN_CITY).flatMap(g => g.posts))]
+  return [
+    ...big.map(g => ({ key: g.id, title: g.name, total: g.posts.length, posts: g.posts.slice(0, PER_CITY), region: g.id })),
+    ...(small.length ? [{ key: 'more-cities', title: big.length ? 'More Cities' : 'Cities', total: small.length, posts: small }] : []),
+    ...across.map(g => ({ key: g.id, title: g.name, total: g.posts.length, posts: g.posts })),
+  ]
+}
 
 export function blogIndexView(cards: BlogCard[], q: BlogQuery) {
   const currentPage = Math.max(1, parseInt(q.page || '1') || 1)
@@ -67,18 +86,20 @@ export function blogIndexView(cards: BlogCard[], q: BlogQuery) {
   // Korean 탭은 한 목록이 아니라 Basics · Phrases 섹션 두 개다(최신순으로 섞지 않는다).
   // 섹션마다 앞쪽 몇 편만 그리고, 페이지 번호는 쓰지 않는다 — 나머지는 섹션의 'View all' 이 맡는다.
   const isKorean = activeTab === KOREAN_TAB.key
-  const sections = isKorean
+  // Explore Korea 격자도 지역을 고르기 전에는 도시별 구역으로 나눈다
+  const byCity = isExplore && activeView === 'grid' && !activeRegion
+  const sections: IndexSection[] = isKorean
     ? KOREAN_TAB.sections.map(s => {
         const all = matched.filter(p => groupKeyOf(p.app, p.category) === s.group)
         return { key: s.group, title: s.title, desc: s.desc, total: all.length, posts: all.slice(0, s.limit) }
       })
-    : []
+    : byCity ? citySections(matched) : []
 
-  const totalPages = isKorean || activeView === 'map' ? 0 : Math.ceil(matched.length / POSTS_PER_PAGE)
+  const totalPages = isKorean || byCity || activeView === 'map' ? 0 : Math.ceil(matched.length / POSTS_PER_PAGE)
   const from = (currentPage - 1) * POSTS_PER_PAGE
 
   return {
-    posts: isKorean ? [] : activeView === 'map' ? matched : matched.slice(from, from + POSTS_PER_PAGE),
+    posts: isKorean || byCity ? [] : activeView === 'map' ? matched : matched.slice(from, from + POSTS_PER_PAGE),
     sections,
     activeTab,
     activeLang,

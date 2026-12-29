@@ -21,6 +21,8 @@ export type PenPin = {
   /** 핀 옆 영문 이름 */
   label?: string
   active?: boolean
+  /** 도시 id(영문 이름 소문자) — groupCounts 를 주면 전국 지도에서 도시마다 숫자 핀 하나로 합친다 */
+  group?: string
 }
 export type PenArea = { id: string; name: string; ll: LL; active?: boolean }
 
@@ -49,6 +51,10 @@ export const PEN_ART_CSS = `
 type Cam = { cx: number; cy: number; upp: number } // 중심(지도 단위) · 화면 1px 당 지도 단위
 
 const MIN_UPP = 0.05
+/** 핀 합치기: 화면에서 이보다 가까우면 숫자 핀 하나로(px). 끝까지 확대하면(FAN_UPP) 합치지 않고 둘레로 벌린다 */
+const NEAR_PX = 20
+const FAN_UPP = 0.08
+const bubbleR = (n: number, small: boolean) => (n >= 10 ? 13 : 11) - (small ? 1.5 : 0)
 const ease = (t: number) => 1 - Math.pow(1 - t, 3)
 
 const CSS = `
@@ -87,6 +93,8 @@ ${PEN_ART_CSS}
 .pm-pin:focus { outline: none; }
 .pm-pin:focus-visible .pm-pin-dot { stroke: #9E2B25; stroke-width: 3; }
 .pm-pin-num { font: 700 10px "DM Sans", Inter, system-ui, sans-serif; fill: ${PAPER}; pointer-events: none; }
+.pm-bubble .pm-pin-num { font-size: 11px; }
+.pm-bubble:hover .pm-pin-dot { stroke: #9E2B25; }
 .pm-halo { fill: none; stroke: #9E2B25; stroke-width: 2; opacity: .45; }
 .pm-ctrl { position: absolute; left: 12px; top: 12px; z-index: 3; display: flex; flex-direction: column; border: 1px solid ${INK}; border-radius: 8px; overflow: hidden; background: ${PAPER}; }
 .pm-ctrl button { width: 34px; height: 34px; padding: 0; border: 0; background: transparent; color: ${INK}; font: 500 19px/1 "DM Sans", system-ui, sans-serif; cursor: pointer; }
@@ -103,8 +111,11 @@ ${PEN_ART_CSS}
 `
 
 export function PenMap({
-  view, pins = [], areas = [], onPin, onArea, interactive = true, popup, topRight, className = '', ariaLabel, focus, cities = [], onCity, highlight,
+  view, pins = [], areas = [], onPin, onArea, interactive = true, popup, topRight, className = '', ariaLabel, focus, cities = [], onCity, highlight, groupCounts,
 }: {
+  /** 도시별 글 수 — 주면 겹친 핀을 합친다. 전국에서는 도시마다 이 숫자, 확대하면 화면에서 가까운 핀끼리.
+   *  빈 객체면 도시로 묶지 않고 가까운 핀만 합친다(이미 한 지역을 보고 있을 때) */
+  groupCounts?: Record<string, number>
   /** 이 도시 이름표만 딥 레드로 강조(영문 이름 소문자) — 나머지 도시 이름은 옅게 */
   highlight?: string
   /** 전국 지도에서 누를 수 있는 도시 이름표(지역 id = 영문 이름 소문자) */
@@ -221,6 +232,60 @@ export function PenMap({
   const at = (ll: LL) => project(...ll)
   const toScreen = (ll: LL) => { const [x, y] = at(ll); return vb ? { left: (x - vb.x) / s, top: (y - vb.y) / s } : null }
 
+  // ── 겹친 핀 합치기 ──
+  const small = size.w > 0 && size.w < 500
+  type Bubble = { id: string; x: number; y: number; n: number; hotel: boolean; label: string; to?: Cam }
+  const bubbles: Bubble[] = []
+  const cityAt = new Map<string, { x: number; y: number; r: number }>()   // 도시 이름표가 따라갈 자리
+  const hidden = new Set<string>()
+  if (groupCounts && cam) {
+    const free = pins.filter(p => p.kind !== 'spot')
+    const mean = (ps: PenPin[]) => {
+      const xy = ps.map(p => at(p.ll))
+      return { x: xy.reduce((a, q) => a + q[0], 0) / xy.length, y: xy.reduce((a, q) => a + q[1], 0) / xy.length }
+    }
+    if (!detail && Object.keys(groupCounts).length) {
+      for (const [id, n] of Object.entries(groupCounts)) {
+        const mine = free.filter(p => p.group === id)
+        if (!mine.length) continue
+        const c = mean(mine)
+        if (n < 2) { cityAt.set(id, { ...c, r: 6 }); continue }
+        const r = bubbleR(n, small)
+        cityAt.set(id, { ...c, r })
+        mine.forEach(p => hidden.add(p.id))
+        const name = id.charAt(0).toUpperCase() + id.slice(1)
+        bubbles.push({ id, ...c, n, hotel: mine.every(p => p.kind === 'hotel'), label: `${name}: ${n} articles, zoom in` })
+      }
+    } else if (s > FAN_UPP) {
+      // 고른 핀은 합치지 않는다 — 말풍선이 가리키는 점이 보여야 한다
+      const left = free.filter(p => !p.active)
+      while (left.length) {
+        const mine = [left.shift()!]
+        for (let grew = true; grew;) {
+          grew = false
+          const c = mean(mine)
+          for (let i = left.length - 1; i >= 0; i--) {
+            const [x, y] = at(left[i].ll)
+            if (Math.hypot(x - c.x, y - c.y) / s < NEAR_PX) { mine.push(left.splice(i, 1)[0]); grew = true }
+          }
+        }
+        if (mine.length < 2) continue
+        const c = mean(mine)
+        mine.forEach(p => hidden.add(p.id))
+        const xs = mine.map(p => at(p.ll)[0]), ys = mine.map(p => at(p.ll)[1])
+        // 가장 가까운 두 핀이 갈라지는 만큼만 확대한다(그보다 더 들어가면 주변이 텅 빈다)
+        const gap = Math.min(...xs.flatMap((x, i) => xs.slice(i + 1).map((x2, j) => Math.hypot(x - x2, ys[i] - ys[i + 1 + j]))))
+        const need = Math.max((Math.max(...xs) - Math.min(...xs)) / (size.w * 0.6), (Math.max(...ys) - Math.min(...ys)) / (size.h * 0.6))
+        bubbles.push({
+          id: `near:${mine.map(p => p.id).sort()[0]}`, ...c, n: mine.length, hotel: mine.every(p => p.kind === 'hotel'),
+          label: `${mine.length} articles close together, zoom in`,
+          to: { cx: (Math.max(...xs) + Math.min(...xs)) / 2, cy: (Math.max(...ys) + Math.min(...ys)) / 2, upp: Math.max(MIN_UPP, Math.min(need || s, gap / (NEAR_PX * 1.3), s / 1.6)) },
+        })
+      }
+    }
+  }
+  const fan = !!groupCounts && s <= FAN_UPP
+
   const placeLabels = useMemo(() => PLACE_LABELS, [])
   const peaks = (peakLabels.peaks as { name: string; ll: LL; lod: 'n' | 'c' }[]).filter(p => p.lod === (detail ? 'c' : 'n'))
   const tap = (fn: () => void) => () => { if (!dragging) fn() }
@@ -244,6 +309,8 @@ export function PenMap({
           {areas.map(a => {
             const [x, y] = at(a.ll)
             const w = a.name.length * 7.6 + 18
+            // 누르지 않는 이름표는 핀 위로 띄운다 — 권역 가운데에 핀이 모여 이름을 가린다
+            const lift = a.active ? -34 : onArea ? 0 : -26
             return (
               <g key={a.id} className={`pm-area${a.active ? ' is-active' : ''}${onArea ? '' : ' is-static'}`} transform={`translate(${x} ${y}) scale(${s})`}
                 {...(onArea ? {
@@ -251,8 +318,8 @@ export function PenMap({
                   onClick: tap(() => onArea(a.id)),
                   onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onArea(a.id) } },
                 } : {})}>
-                <rect x={-w / 2} y={(a.active ? -34 : 0) - 11} width={w} height={22} rx={11} />
-                <text y={(a.active ? -34 : 0) + 4} textAnchor="middle">{a.name.toUpperCase()}</text>
+                <rect x={-w / 2} y={lift - 11} width={w} height={22} rx={11} />
+                <text y={lift + 4} textAnchor="middle">{a.name.toUpperCase()}</text>
               </g>
             )
           })}
@@ -263,7 +330,7 @@ export function PenMap({
             const placed: { x: number; y: number }[] = []
             const off = new Map<string, [number, number]>()
             for (const p of pins) {
-              if (p.num == null) continue
+              if (p.num == null && !(fan && p.kind !== 'spot')) continue
               const [x, y] = at(p.ll); const sx = x / s, sy = y / s
               let k = 0, ox = 0, oy = 0
               while (placed.some(q => Math.hypot(q.x - (sx + ox), q.y - (sy + oy)) < 19) && k < 12) {
@@ -272,7 +339,7 @@ export function PenMap({
               }
               placed.push({ x: sx + ox, y: sy + oy }); off.set(p.id, [ox, oy])
             }
-            return [...pins].sort((a, b) => Number(!!a.active) - Number(!!b.active)).map(p => {
+            return pins.filter(p => !hidden.has(p.id)).sort((a, b) => Number(!!a.active) - Number(!!b.active)).map(p => {
             const [x, y] = at(p.ll)
             const [ox, oy] = off.get(p.id) ?? [0, 0]
             const r = p.num ? 9 : p.kind === 'spot' ? 4.5 : p.kind === 'hotel' ? 6.5 : 6
@@ -292,13 +359,31 @@ export function PenMap({
             )
           })
           })()}
+          {/* 합친 핀 — 숫자 = 글 수. 누르면 그 도시로, 또는 핀이 갈라질 때까지 확대 */}
+          {bubbles.map(b => {
+            const r = bubbleR(b.n, small)
+            const go = () => { if (b.to) flyTo(b.to); else onCity?.(b.id) }
+            return (
+              <g key={b.id} className="pm-pin pm-bubble" transform={`translate(${b.x} ${b.y}) scale(${s})`} role="button" tabIndex={0} aria-label={b.label}
+                onClick={tap(go)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } }}>
+                <circle r={r + 4} fill="transparent" />
+                <circle className="pm-pin-dot" r={r} fill={b.hotel ? '#9E2B25' : INK} stroke={PAPER} strokeWidth="2" />
+                <text className="pm-pin-num" y="4" textAnchor="middle">{b.n}</text>
+              </g>
+            )
+          })}
           {/* 영문 지명 · 봉우리 — 화면 크기 고정, 핀보다 위(종이색 테두리로 핀 위에서도 읽힌다) */}
           {placeLabels.map(l => {
             if (detail) return null   // 확대하면 지역 그림 · 핀 · 권역 이름표가 말한다
-            const [x, y] = at(l.ll)
-            const a = l.anchor ?? 'start'
-            const dx = a === 'start' ? 11 : a === 'end' ? -11 : 0
             const id = l.name.toLowerCase()
+            // 핀이 있는 도시는 이름표가 핀 옆에 붙는다(도시 점은 숨긴다). 서울은 왼쪽에 인천 핀이 있어 이름을 위로 올린다
+            const pin = l.kind === 'city' ? cityAt.get(id) : undefined
+            const [x, y] = pin ? [pin.x, pin.y] : at(l.ll)
+            // 좁은 화면의 춘천은 오른쪽 강릉 이름과 겹쳐 역시 위로
+            const a = pin && (id === 'seoul' || (small && id === 'chuncheon')) ? 'middle' : l.anchor ?? 'start'
+            const gap = pin ? pin.r + 5 : 11
+            const dx = a === 'start' ? gap : a === 'end' ? -gap : 0
+            const ty = l.kind === 'city' && a === 'middle' ? (pin ? -pin.r - 5 : -9) : 3.5
             const go = l.kind === 'city' && onCity && cities.includes(id) ? () => onCity(id) : null
             return (
               <g key={l.name} transform={`translate(${x} ${y}) scale(${s})`} className={go ? 'pm-city' : undefined}
@@ -307,9 +392,9 @@ export function PenMap({
                   onClick: tap(go),
                   onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
                 } : {})}>
-                {go && <rect x={a === 'end' ? -l.name.length * 7.6 - 16 : a === 'middle' ? -l.name.length * 3.8 - 6 : -6} y={-12} width={l.name.length * 7.6 + 22} height={22} fill="transparent" />}
-                {l.kind === 'city' && !detail && <circle className="pm-dot-city" r="2.4" />}
-                <text className={`pm-lbl pm-lbl-${l.kind}${highlight && id === highlight ? ' is-hl' : ''}`} x={dx} y={l.kind === 'city' && a === 'middle' ? -9 : 3.5} textAnchor={a}>{l.name}</text>
+                {go && <rect x={a === 'end' ? dx - l.name.length * 9 - 4 : a === 'middle' ? -l.name.length * 4.5 - 4 : dx - 4} y={ty - 15} width={l.name.length * 9 + 8} height={22} fill="transparent" />}
+                {l.kind === 'city' && !pin && <circle className="pm-dot-city" r="2.4" />}
+                <text className={`pm-lbl pm-lbl-${l.kind}${highlight && id === highlight ? ' is-hl' : ''}`} x={dx} y={ty} textAnchor={a}>{l.name}</text>
               </g>
             )
           })}

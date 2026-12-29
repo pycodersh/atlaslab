@@ -3,12 +3,11 @@
 import { Fragment, useEffect, type CSSProperties } from 'react'
 import { BASICS_ACCENTS, basicsSceneThumb } from '@/lib/blog/basicsScene'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { DEFAULT_TAB, familyOf, familyTabs, groupKeyOf, layoutForKey, tabDescription, tabLabel } from '@/lib/blog/sections'
 import { rememberList } from '@/lib/blog/lastList'
 import { SectionHeader } from '@/components/SectionHeader'
 import type { BlogThumbnail } from '@/lib/blog/thumbnail'
-import type { BlogCard } from '@/lib/blog/indexView'
+import type { BlogCard, IndexSection } from '@/lib/blog/indexView'
 import { BlogThumb } from '@/components/blog/BlogThumb'
 import { PostListRow } from '@/components/blog/PostListRow'
 // 지도 보기(Explore Korea 기본) — 목록은 서버에서도 그려지고, 펜화 그림만 브라우저에서 받아 끼운다
@@ -36,9 +35,6 @@ type Post = {
   readMin: number
   geo?: BlogCard['geo']
 }
-
-/** Korean 탭의 섹션 하나(Basics · Phrases) — 앞쪽 몇 편과 전체 개수 */
-type Section = { key: string; title: string; desc: string; total: number; posts: Post[] }
 
 /** 탭은 화면상의 필터라 쿼리 파라미터로만 표현한다(새 라우트 없음). 기본 탭(Korean)은 /blog 그대로다. */
 function buildUrl(tab: string, opts: { lang?: 'en' | 'ko'; page?: number; sub?: string | null; region?: string | null; view?: 'grid' | 'map' } = {}) {
@@ -69,13 +65,16 @@ export function BlogClientPage({
   currentPage,
   pageTitle,
   headingTag = 'h1',
+  pending = false,
 }: {
+  /** 주소의 쿼리를 아직 못 읽은 화면(정적 HTML) — 다른 탭 주소로 들어왔으면 기본 탭 글자를 잠깐 감춘다(app/blog/page.tsx 의 스크립트) */
+  pending?: boolean
   /** 정적 HTML 에는 Suspense fallback 과 쿼리를 읽은 화면이 둘 다 실려 h1 이 두 번 나온다.
    *  fallback 쪽은 'div' 로 그려 문서의 h1 을 하나로 둔다(겉모양은 .bl-h1 그대로) */
   headingTag?: 'h1' | 'div'
   posts: Post[]
-  /** Korean 탭에서만 채워진다 — 있으면 posts 대신 섹션별로 그린다 */
-  sections: Section[]
+  /** Korean 개요 · Explore Korea 격자(도시별)에서 채워진다 — 있으면 posts 대신 섹션별로 그린다 */
+  sections: IndexSection[]
   activeTab: string
   activeLang: 'en' | 'ko'
   subChips: { key: string; label: string; short?: string; count: number }[]
@@ -91,11 +90,12 @@ export function BlogClientPage({
   pageTitle: string
 }) {
   const lang: 'EN' | 'KO' = activeLang === 'ko' ? 'KO' : 'EN'
-  const router = useRouter()
   const isExplore = activeTab === 'explore-korea'
   // 두 목록에 실린 글의 뒤로가기가 방금 본 목록으로 오게 한다(components/blog/ArticleCrumbs)
-  useEffect(() => { rememberList(activeTab) }, [activeTab])
-  const goRegion = (region: string | null) => router.push(buildUrl(activeTab, { sub: activeSub, region, view: activeView }), { scroll: false })
+  useEffect(() => { if (!pending) rememberList(activeTab) }, [activeTab, pending])
+  // 주소만 바꾸면 useSearchParams 가 따라와 화면이 다시 걸러진다(서버에 다시 물을 것이 없다).
+  // router.push 는 미리 받아 두지 않은 쿼리 주소에서 아무 일도 하지 않았다(Next 16.2.9, 2026-12-29 실측)
+  const goRegion = (region: string | null) => window.history.pushState(null, '', buildUrl(activeTab, { sub: activeSub, region, view: activeView }))
   // 격자로 그릴지 세로 리스트로 그릴지는 홈과 같은 기준(sections.ts)을 본다
   const isList = layoutForKey(activeTab) === 'list'
   // 탭 바는 지금 탭이 속한 가족(Learn Korean: Phrases · Basics / Travel & Life: Explore Korea · Food · Life)만 보여 준다.
@@ -126,8 +126,11 @@ export function BlogClientPage({
   }
 
   return (
-    <>
+    <div className={pending ? 'bl-pending' : undefined}>
       <style>{`
+        /* 다른 탭 주소로 들어온 첫 화면 — 기본 탭(Learn Korean) 글자가 스치지 않게 감춘다. 스크립트가 실패해도 4초 뒤에는 보인다 */
+        html[data-blog-query] .bl-pending .bl-wrap > * { visibility: hidden; animation: bl-reveal 0s 4s forwards; }
+        @keyframes bl-reveal { to { visibility: visible; } }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         /* 스크롤바 자리는 html 에만 잡는다 — body 에도 잡으면 오른쪽에 빈 띠(15px)가 하나 더 생긴다 */
         html { scroll-behavior: smooth; overflow-x: hidden; scrollbar-gutter: stable; }
@@ -560,13 +563,16 @@ export function BlogClientPage({
                   id={`bl-sec-${sec.key}`}
                   label={sec.title}
                   desc={sec.desc}
-                  more={sec.total > sec.posts.length ? { href: buildUrl(sec.key), text: `View all ${sec.total} ${sec.title} →` } : undefined}
+                  more={sec.total > sec.posts.length ? {
+                    href: sec.region ? buildUrl(activeTab, { sub: activeSub, region: sec.region, view: activeView }) : buildUrl(sec.key),
+                    text: sec.region ? `View all ${sec.total} in ${sec.title} →` : `View all ${sec.total} ${sec.title} →`,
+                  } : undefined}
                 />
                 <div className="bl-grid">{sec.posts.map(card)}</div>
               </section>
             ))
           ) : activeView === 'map' && posts.length > 0 ? (
-            <ExploreMap posts={posts as BlogCard[]} region={activeRegion} regions={regionChips.map(r => r.key)} onRegion={goRegion} />
+            <ExploreMap posts={posts as BlogCard[]} region={activeRegion} regions={regionChips} onRegion={goRegion} />
           ) : (!posts || posts.length === 0) ? (
             <div className="bl-empty">
               <h3 className="bl-empty-title">No articles yet for this filter</h3>
@@ -622,6 +628,6 @@ export function BlogClientPage({
 
         </div>
       </div>
-    </>
+    </div>
   )
 }

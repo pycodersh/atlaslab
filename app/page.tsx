@@ -362,6 +362,7 @@ export default async function AtlasLabHome() {
           .pmark  {
             grid-area: icon;
             width: 40px !important; height: 40px !important;
+            max-width: none !important;   /* 위 .has-visual 의 60% 가 40px 칸에 걸려 아이콘이 24px 로 눌린다 */
             border-radius: 11px !important;
             margin-bottom: 0 !important;
           }
